@@ -11,7 +11,7 @@ $$
 
 At first glance, there is no reason an extended erbium amplifier should obey (1):
 
-- **Local versus integrated saturation.** In a homogeneously broadened two-level medium held at a *fixed local pump rate*, it is the *local* gain coefficient $\gamma_{\rm s}(z) = \gamma_{\rm s,0}/[1 + P_{\rm s}(z)/P_{\rm sat,loc}]$, not the end-to-end gain $G$, that is a rational function of power. Integrating $\mathrm d P_{\rm s}/\mathrm d z = \gamma_{\rm s}(z)P_{\rm s}(z)$ along $z$ produces the implicit transcendental Rigrod law $\ln(G_0/G) = P(G - 1)/P_{\rm sat,loc}$, rather than (1).
+- **Local versus integrated saturation.** In a homogeneously broadened two-level medium held at a *fixed local pump rate*, it is the *local* per-unit-length power gain coefficient $\gamma_{\rm s}(z) = \gamma_{\rm s,0}/[1 + P_{\rm s}(z)/P_{\rm sat,loc}]$ (in $\mathrm{m^{-1}}$), not the end-to-end power ratio $G = P_{\rm s,out}/P$, that is a rational function of power. Integrating $\mathrm d P_{\rm s}/\mathrm d z = \gamma_{\rm s}(z)P_{\rm s}(z)$ along $z$ produces the implicit transcendental Rigrod law $\ln(G_0/G) = P(G - 1)/P_{\rm sat,loc}$, rather than (1).
 - **Dynamic longitudinal pump depletion.** In a real EDFA or EDWA, the pump rate is not fixed locally; instead, a fixed pump power is launched into one or both ends of the fiber or waveguide and attenuates along $z$. As an injected signal compresses the population inversion, the medium becomes *less* bleached for the pump, dynamically increasing pump absorption along the guide.
 
 Why, then, does (1) often fit measured and simulated erbium gain curves accurately over several decibels of compression—and how is the fitted *input* parameter $P_{\rm sat}$ related to the underlying cross sections, modal overlaps, upper-state lifetime, and residual pump power?
@@ -80,6 +80,20 @@ with no backward-injected signal ($P_{\rm s}^-(L) = 0$, hence $P_{\rm s}^-(z) = 
 2. **Fast optical transit and incoherent counterpropagation.** The single-pass optical transit time $n_{\rm g} L/c$ (picoseconds to nanoseconds) is negligible compared with population response times (microseconds to milliseconds), so at each instant $t$ the optical powers propagate quasi-statically through the instantaneous profile $f(z,t)$. Forward and backward pump waves add incoherently in driving the population.
 3. **Ideal two-level transitions in the baseline reduction.** The only population processes retained in Sections 2–6 are stimulated absorption, stimulated emission, and first-order upper-state relaxation at rate $1/\tau_2$ (spontaneous emission remains part of $1/\tau_2$). Passive background propagation loss is added in Section 7; ASE depletion, excited-state absorption, cooperative upconversion, and pair-induced quenching are omitted from the closed-form equations and summarized in Section 9.
 
+To keep local, integrated, active, and passive quantities unambiguous throughout the note (and prevent confusion between lowercase $\gamma_j$, uppercase $\Gamma_j$, and the Kerr nonlinear parameter $\gamma$ used in nonlinear optics), we summarize the gain and power symbols below for $j \in \{\mathrm p, \mathrm s\}$:
+
+| Symbol | Units | Physical meaning |
+|---|---|---|
+| $N_0$, $f(z,t)$, $\bar f(t)$ | $\mathrm{m^{-3}}$, —, — | Peak $\mathrm{Er^{3+}}$ density, local excited fraction ($0 \le f \le 1$), and length average |
+| $A_N$, $\Gamma_j$ | $\mathrm{m^2}$, — | Effective doping area and **transverse modal overlap factor** ($0 \le \Gamma_j \le 1$) |
+| $\sigma_{j,\rm a}$, $\sigma_{j,\rm e}$, $\Sigma_j$ | $\mathrm{m^2}$ | Effective $\mathrm{Er^{3+}}$ absorption and emission cross sections, and sum $\sigma_{j,\rm a} + \sigma_{j,\rm e}$ |
+| $\gamma_j(z,t)$ | $\mathrm{m^{-1}}$ | **Local active ($\mathrm{Er^{3+}}$-only) modal power gain coefficient** (Eq. (4); unrelated to Kerr $\gamma$) |
+| $\alpha_j$, $\ell_j = \alpha_j L$ | $\mathrm{m^{-1}}$, $\mathrm{Np}$ | **Passive** background power attenuation coefficient and single-pass passive loss depth (Section 7) |
+| $g(t)$, $g_{\rm p}(t)$ | $\mathrm{Np}$ (—) | **Integrated active** natural-log power gains, $\int_0^L \gamma_{\rm s}\,\mathrm d z$ and $\int_0^L \gamma_{\rm p}\,\mathrm d z$ |
+| $u(t) = g - \ell_{\rm s}$, $u_{\rm p}(t) = g_{\rm p} - \ell_{\rm p}$ | $\mathrm{Np}$ (—) | **Integrated net** terminal log gain and pump log transmission ($u = g$ when $\alpha_j = 0$) |
+| $G = e^u$, $G_0$, $\chi = 1 - G/G_0$ | — | Terminal linear power gain $P_{\rm s,out}/P$, small-signal limit, and fractional linear-gain drop |
+| $P'_{\rm sat}$, $K_0$, $P_{\rm sat}$ | $\mathrm{W}$ | Intrinsic cross-sectional saturation power (Eq. (7)), pumped restoring slope, and **input** saturation power in (1) |
+
 ### 1.3 Transverse overlap, effective doping area, and photon conservation
 
 To avoid ambiguity between effective mode area and doped core area, write the time-independent transverse erbium concentration profile as $N(x,y) = N_0 w(x,y)$ with dimensionless shape $0 \le w(x,y) \le 1$ normalized to $\max w = 1$ (for a uniformly doped core of area $A_{\rm core}$, $w = 1$ inside the core and $0$ outside). For each channel $j \in \{\mathrm p, \mathrm s\}$, let $\nu_j$ be the optical frequency, $h$ Planck's constant, and $\psi_j(x,y) \ge 0$ the normalized transverse modal intensity profile satisfying $\iint \psi_j(x,y)\,\mathrm d x\,\mathrm d y = 1$. Define the **effective doping area** $A_N$ and dimensionless **overlap factor** $\Gamma_j \in [0, 1]$ by
@@ -113,7 +127,7 @@ $$
 \tag{3}
 $$
 
-Integrating the local stimulated gain $N_0 w(x,y)[\Sigma_j f(z,t) - \sigma_{j,\rm a}]$ against the normalized mode intensity $\psi_j(x,y)$ yields the local modal **power** gain coefficient $\gamma_j(z,t)$ (in $\mathrm{m^{-1}}$) and the directional power-propagation equations:
+Integrating the local active medium gain $N_0 w(x,y)[\Sigma_j f(z,t) - \sigma_{j,\rm a}] = \sigma_{j,\rm e} N_2(x,y,z,t) - \sigma_{j,\rm a} N_1(x,y,z,t)$ against the normalized mode intensity $\psi_j(x,y)$ defines the **local active modal power gain coefficient** $\gamma_j(z,t)$ (in $\mathrm{m^{-1}}$) and the lossless directional power-propagation equations:
 
 $$
 \gamma_j(z,t) = \Gamma_j N_0\big[\Sigma_j f(z,t) - \sigma_{j,\rm a}\big],
@@ -124,7 +138,12 @@ $$
 \tag{4}
 $$
 
- Notice the minus sign in $\partial_z P_j^- = -\gamma_j P_j^-$: a backward wave propagates toward decreasing $z$, so positive gain ($\gamma_j > 0$) makes $P_j^-(z)$ grow as $z$ decreases (meaning $\partial_z P_j^- < 0$). In standard fiber-characterization (Giles) notation, $\alpha_{{\rm Er},j} = \Gamma_j N_0 \sigma_{j,\rm a}$ is the unpumped active absorption coefficient and $g_j^* = \Gamma_j N_0 \sigma_{j,\rm e}$ is the full-inversion gain coefficient, so $\gamma_j = (\alpha_{{\rm Er},j} + g_j^*)f - \alpha_{{\rm Er},j}$.
+Two sign conventions in (4) are worth noting explicitly:
+
+- **Signal gain vs. pump absorption in $\gamma_j$:** Above signal transparency ($f > \sigma_{\rm s,a}/\Sigma_{\rm s}$), $\gamma_{\rm s}(z,t) > 0$ gives local signal amplification per unit length. Below pump bleaching ($f < \sigma_{\rm p,a}/\Sigma_{\rm p}$), $\gamma_{\rm p}(z,t) < 0$, so $-\gamma_{\rm p}(z,t) > 0$ is the local active pump absorption coefficient (in $\mathrm{m^{-1}}$) due to $\mathrm{Er^{3+}}$. (Lowercase $\gamma_j$ is used for this local $\mathrm{m^{-1}}$ rate so that $g$ and $g_{\rm p}$ can denote the dimensionless length-integrated log gains; it is unrelated to the Kerr nonlinear coefficient $\gamma$.)
+- **Forward vs. backward propagation sign:** In $\partial_z P_j^- = -\gamma_j P_j^-$, a backward wave propagates toward decreasing $z$, so positive gain ($\gamma_j > 0$) makes $P_j^-(z)$ grow as $z$ decreases ($\partial_z P_j^- < 0$), while pump absorption ($\gamma_{\rm p} < 0$) makes $P_{\rm p}^-(z)$ decay as $z$ decreases ($\partial_z P_{\rm p}^- > 0$).
+
+In standard fiber-characterization (Giles) notation, $\alpha_{{\rm Er},j} = \Gamma_j N_0 \sigma_{j,\rm a}$ is the unpumped active absorption coefficient and $g_j^* = \Gamma_j N_0 \sigma_{j,\rm e}$ is the full-inversion gain coefficient (both in $\mathrm{m^{-1}}$), so $\gamma_j = (\alpha_{{\rm Er},j} + g_j^*)f - \alpha_{{\rm Er},j}$.
 
 Equations (3) and (4) conserve photons locally at every $z$. Multiplying the $j$-th stimulated term in (3) by the linear ion density $N_0 A_N$ cancels $A_N$ and gives
 
