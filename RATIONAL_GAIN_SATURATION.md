@@ -45,6 +45,68 @@ Below, we derive the exact $P_{\rm s,out}(\chi)$ curve from the coupled quasi-tw
 
 ---
 
+## Notation and symbol reference
+
+Throughout the note, subscript $j \in \{\mathrm p, \mathrm s\}$ indexes the pump and signal channels, and superscripts $+$ and $-$ denote waves traveling in the $+z$ and $-z$ directions.
+
+### Populations, transverse profiles, and spatial averages
+
+| Symbol | Units | Definition |
+|---|---|---|
+| $N_1(x,y,z,t)$, $N_2(x,y,z,t)$ | $\mathrm{m^{-3}}$ | Ground-manifold (${}^4I_{15/2}$) and upper-manifold (${}^4I_{13/2}$) $\mathrm{Er^{3+}}$ ion concentrations |
+| $N(x,y) = N_1 + N_2 = N_0 w(x,y)$ | $\mathrm{m^{-3}}$ | Total $\mathrm{Er^{3+}}$ concentration profile, with peak density $N_0$ and shape $0 \le w(x,y) \le 1$ ($\max w = 1$) |
+| $f_1(z,t) = 1 - f$, $f_2(z,t) \equiv f(z,t)$ | — | Cross-sectional ground and excited fractional populations ($f_1 + f_2 = 1$, $0 \le f \le 1$) |
+| $\bar f(t) = \dfrac{1}{L}\displaystyle\int_0^L f(z,t)\,\mathrm d z$ | — | Length-averaged excited-state fraction across the doped section ($0 \le \bar f \le 1$) |
+| $\langle v\rangle = \dfrac{1}{L}\displaystyle\int_0^L v(z)\,\mathrm d z$ | units of $v$ | Longitudinal spatial average of any axial profile $v(z)$ (e.g., $\langle P_{\rm p}\rangle$, $\langle P_{\rm s}^+\rangle$ in Section 7) |
+| $F(w) = \displaystyle\int_0^1 e^{w x}\,\mathrm d x = \dfrac{e^w - 1}{w}$ | — | Exponential spatial-average factor ($F(0) = 1$, $F'(w) = [e^w - F(w)]/w$, $F'(0) = 1/2$) |
+| $\mathcal N_2(t) = N_0 A_N L\bar f(t)$ | — | Total number of excited $\mathrm{Er^{3+}}$ ions in the entire doped volume |
+
+### Geometry, modal profiles, spectroscopy, and rates
+
+| Symbol | Units | Definition |
+|---|---|---|
+| $L$, $z \in [0, L]$, $x = z/L \in [0, 1]$ | $\mathrm{m}$, $\mathrm{m}$, — | Doped section length, axial coordinate, and normalized axial coordinate |
+| $\psi_j(x,y)$ | $\mathrm{m^{-2}}$ | Normalized transverse modal intensity profile of channel $j$, $\iint \psi_j(x,y)\,\mathrm d x\,\mathrm d y = 1$ |
+| $A_N = \iint w(x,y)\,\mathrm d x\,\mathrm d y$ | $\mathrm{m^2}$ | Effective doping area ($N_0 A_N$ is the exact number of $\mathrm{Er^{3+}}$ ions per unit length) |
+| $\Gamma_j = \iint \psi_j(x,y)\,w(x,y)\,\mathrm d x\,\mathrm d y$ | — | **Transverse modal overlap (confinement) factor** with the dopant profile ($0 \le \Gamma_j \le 1$) |
+| $\nu_j$, $\lambda_j$, $q = \nu_{\rm s}/\nu_{\rm p} = \lambda_{\rm p}/\lambda_{\rm s}$ | $\mathrm{Hz}$, $\mathrm{m}$, — | Optical frequency, vacuum wavelength, and quantum-defect photon-energy ratio |
+| $\sigma_{j,\rm a}$, $\sigma_{j,\rm e}$, $\Sigma_j = \sigma_{j,\rm a} + \sigma_{j,\rm e}$ | $\mathrm{m^2}$ | Effective absorption cross section, stimulated-emission cross section, and their sum |
+| $\phi_j(z,t) = \Gamma_j(P_j^+ + P_j^-)/(h\nu_j A_N)$ | $\mathrm{m^{-2}\,s^{-1}}$ | Dopant-averaged photon flux density driving the cross-sectional population $f(z,t)$ |
+| $\tau_2$, $\tau_{\rm rec} = E_{\rm sat}/K_0$ | $\mathrm{s}$ | Intrinsic pump-off upper-state lifetime and pump-accelerated small-signal gain recovery time |
+
+### Local coefficients, optical depths, and gain/compression variables
+
+| Symbol | Units | Definition |
+|---|---|---|
+| $\gamma_j(z,t) = \Gamma_j N_0[\Sigma_j f(z,t) - \sigma_{j,\rm a}]$ | $\mathrm{m^{-1}}$ | **Local active ($\mathrm{Er^{3+}}$-only) modal power gain coefficient** (Eq. (4); $\gamma_{\rm p} < 0$ is active pump absorption; unrelated to Kerr $\gamma$) |
+| $\alpha_{{\rm Er},j} = \Gamma_j N_0\sigma_{j,\rm a}$, $g_j^* = \Gamma_j N_0\sigma_{j,\rm e}$ | $\mathrm{m^{-1}}$ | Giles unpumped active absorption coefficient and full-inversion active gain coefficient |
+| $\alpha_j$, $\ell_j = \alpha_j L$ | $\mathrm{m^{-1}}$, $\mathrm{Np}$ | **Passive** background power-attenuation coefficient and single-pass passive loss depth (Section 7) |
+| $a_j = L\Gamma_j N_0\sigma_{j,\rm a}$, $b_j = L\Gamma_j N_0\Sigma_j$ | $\mathrm{Np}$ (—) | Single-pass active ground-state absorption depth and summed cross-section depth |
+| $r = b_{\rm p}/b_{\rm s} = (\Gamma_{\rm p}\Sigma_{\rm p})/(\Gamma_{\rm s}\Sigma_{\rm s})$ | — | Ratio of pump log-transmission response to signal log-gain change |
+| $g(t)$, $g_{\rm p}(t)$, $g_\infty$ | $\mathrm{Np}$ (—) | Integrated **active** signal log gain $\int_0^L \gamma_{\rm s}\,\mathrm d z$, pump log gain $\int_0^L \gamma_{\rm p}\,\mathrm d z$, and pump-bleaching signal gain limit |
+| $u(t) = g - \ell_{\rm s}$, $u_{\rm p}(t) = g_{\rm p} - \ell_{\rm p}$ | $\mathrm{Np}$ (—) | Integrated **net** terminal signal log gain and pump log transmission ($u = g$, $u_{\rm p} = g_{\rm p}$ when $\alpha_j = 0$) |
+| $G = e^u$, $G_0 = e^{u_0}$ | — | Terminal linear power gain $P_{\rm s,out}/P$ and unsaturated small-signal gain ($\lim_{P\to 0^+} G(P)$) |
+| $d = \ln(G_0/G)$, $D = (10/\ln 10)d$ | $\mathrm{Np}$, $\mathrm{dB}$ | Logarithmic gain compression in nepers and in decibels |
+| $\chi = 1 - G/G_0 = 1 - e^{-d}$, $X$ | — | Fractional reduction in linear power gain and target upper endpoint of $\chi$ |
+| $\epsilon(\chi) = \chi - W(\chi)/C$, $\Delta_{\rm dB}(\chi)$ | —, $\mathrm{dB}$ | Normalized chord deviation and signed rational-fit gain error $10\log_{10}[G_{\rm fit}(P)/G(P)]$ at fixed $P$ |
+
+### Optical powers and saturation scales
+
+| Symbol | Units | Definition |
+|---|---|---|
+| $P_j^+(z,t)$, $P_j^-(z,t)$, $P_{\rm p}(z) = P_{\rm p}^+ + P_{\rm p}^-$ | $\mathrm{W}$ | Forward, backward, and total local optical powers ($P_{\rm s}^- = 0$) |
+| $P_\Sigma = P_{\rm p}^+(0) + P_{\rm p}^-(L)$, $P_{\rm p,th}$ | $\mathrm{W}$ | Total incident pump power launched into the doped section and transparency threshold pump power |
+| $P_{\rm p,out}$, $P_{\rm p,out,0}$, $A = q P_{\rm p,out,0}$ | $\mathrm{W}$ | Total exiting pump power, signal-free residual pump power, and signal-equivalent residual pump power |
+| $P \equiv P_{\rm s}^+(0)$, $P_{\rm s,out} \equiv W(\chi) = PG$ | $\mathrm{W}$ | Signal input power and total signal output power parameterized by $\chi$ |
+| $H(\chi) = P(G - 1)$ | $\mathrm{W}$ | Net power extracted from the excited $\mathrm{Er^{3+}}$ ions by the signal (lossless baseline) |
+| $E_{\rm sat} = h\nu_{\rm s} A_N/(\Gamma_{\rm s}\Sigma_{\rm s})$ | $\mathrm{J}$ | Intrinsic saturation energy (stored signal-equivalent energy per neper of gain) |
+| $P'_{\rm sat} = E_{\rm sat}/\tau_2$ | $\mathrm{W}$ | **Intrinsic cross-sectional saturation power** of the signal mode (local material/waveguide scale) |
+| $K_0 = A r + P'_{\rm sat}$ | $\mathrm{W}$ | Small-signal restoring slope $-\mathcal S'(g_0)$ (watts per neper of gain) |
+| $P_{\rm sat}$, $P_{\rm sat}^{\rm slope}$, $P_{\rm sat}^{1/2}$, $P_{\rm sat}^{[X]}$ | $\mathrm{W}$ | **Amplifier input saturation power** in (1): generic, initial-slope ($X\to 0^+$), half-gain ($X = 1/2$), and secant on $[0, X]$ |
+| $P_{\rm s,out}^{1/2} = W(1/2) = (G_0/2)P_{\rm sat}^{1/2}$ | $\mathrm{W}$ | **3 dB output saturation power** (signal output power at half linear gain) |
+
+---
+
 ## 1. Physical model, waveguide/fiber context, and power conventions
 
 ### 1.1 Spectroscopic basis and waveguide versus fiber regimes
@@ -76,23 +138,9 @@ $$
 
 with no backward-injected signal ($P_{\rm s}^-(L) = 0$, hence $P_{\rm s}^-(z) = 0$ everywhere). The incident pump boundary powers $P_{\rm p}^+(0)$ and $P_{\rm p}^-(L)$ are held fixed. Three assumptions define the baseline analytical model:
 
-1. **Quasi-two-level ions without transverse spatial hole burning.** The active ions occupy two effective manifolds with ground fraction $1 - f(z,t)$ and excited fraction $f(z,t)$. Representing each cross section $z$ by a single $f(z,t)$ assumes the inversion is approximately uniform transversely across the doped region (exact when the dopant is confined near the mode peak or at weak saturation). Crucially, **both $f(z,t)$ and the optical powers may vary arbitrarily strongly along $z$**.
+1. **Quasi-two-level ions without transverse spatial hole burning.** The active ions occupy two effective manifolds with cross-sectional ground fraction $f_1(z,t) = 1 - f(z,t)$ and excited fraction $f_2(z,t) \equiv f(z,t)$ ($f_1 + f_2 = 1$). Representing each cross section $z$ by a single $f(z,t)$ assumes the inversion is approximately uniform transversely across the doped region (exact when the dopant is confined near the mode peak or at weak saturation). Crucially, **both $f(z,t)$ and the optical powers may vary arbitrarily strongly along $z$**.
 2. **Fast optical transit and incoherent counterpropagation.** The single-pass optical transit time $n_{\rm g} L/c$ (picoseconds to nanoseconds) is negligible compared with population response times (microseconds to milliseconds), so at each instant $t$ the optical powers propagate quasi-statically through the instantaneous profile $f(z,t)$. Forward and backward pump waves add incoherently in driving the population.
 3. **Ideal two-level transitions in the baseline reduction.** The only population processes retained in Sections 2–6 are stimulated absorption, stimulated emission, and first-order upper-state relaxation at rate $1/\tau_2$ (spontaneous emission remains part of $1/\tau_2$). Passive background propagation loss is added in Section 7; ASE depletion, excited-state absorption, cooperative upconversion, and pair-induced quenching are omitted from the closed-form equations and summarized in Section 9.
-
-To keep local, integrated, active, and passive quantities unambiguous throughout the note (and prevent confusion between lowercase $\gamma_j$, uppercase $\Gamma_j$, and the Kerr nonlinear parameter $\gamma$ used in nonlinear optics), we summarize the gain and power symbols below for $j \in \{\mathrm p, \mathrm s\}$:
-
-| Symbol | Units | Physical meaning |
-|---|---|---|
-| $N_0$, $f(z,t)$, $\bar f(t)$ | $\mathrm{m^{-3}}$, —, — | Peak $\mathrm{Er^{3+}}$ density, local excited fraction ($0 \le f \le 1$), and length average |
-| $A_N$, $\Gamma_j$ | $\mathrm{m^2}$, — | Effective doping area and **transverse modal overlap factor** ($0 \le \Gamma_j \le 1$) |
-| $\sigma_{j,\rm a}$, $\sigma_{j,\rm e}$, $\Sigma_j$ | $\mathrm{m^2}$ | Effective $\mathrm{Er^{3+}}$ absorption and emission cross sections, and sum $\sigma_{j,\rm a} + \sigma_{j,\rm e}$ |
-| $\gamma_j(z,t)$ | $\mathrm{m^{-1}}$ | **Local active ($\mathrm{Er^{3+}}$-only) modal power gain coefficient** (Eq. (4); unrelated to Kerr $\gamma$) |
-| $\alpha_j$, $\ell_j = \alpha_j L$ | $\mathrm{m^{-1}}$, $\mathrm{Np}$ | **Passive** background power attenuation coefficient and single-pass passive loss depth (Section 7) |
-| $g(t)$, $g_{\rm p}(t)$ | $\mathrm{Np}$ (—) | **Integrated active** natural-log power gains, $\int_0^L \gamma_{\rm s}\,\mathrm d z$ and $\int_0^L \gamma_{\rm p}\,\mathrm d z$ |
-| $u(t) = g - \ell_{\rm s}$, $u_{\rm p}(t) = g_{\rm p} - \ell_{\rm p}$ | $\mathrm{Np}$ (—) | **Integrated net** terminal log gain and pump log transmission ($u = g$ when $\alpha_j = 0$) |
-| $G = e^u$, $G_0$, $\chi = 1 - G/G_0$ | — | Terminal linear power gain $P_{\rm s,out}/P$, small-signal limit, and fractional linear-gain drop |
-| $P'_{\rm sat}$, $K_0$, $P_{\rm sat}$ | $\mathrm{W}$ | Intrinsic cross-sectional saturation power (Eq. (7)), pumped restoring slope, and **input** saturation power in (1) |
 
 ### 1.3 Transverse overlap, effective doping area, and photon conservation
 
