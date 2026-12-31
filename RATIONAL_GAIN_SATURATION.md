@@ -41,7 +41,7 @@ Every step is algebraically reversible for $P > 0$ and $0 < \chi < 1$ (recoverin
 Below, we derive the exact $P_{\rm s,out}(\chi)$ curve from the coupled quasi-two-level erbium rate and propagation equations, retaining arbitrary longitudinal pump depletion and signal growth (following the reservoir reduction of Saleh *et al.* and Bononi & Rusch). Two main results explain when and why the rational law works:
 
 1. **Dynamic pump depletion actually straightens the saturation curve toward (1).** Let $r$ denote the pump-to-signal ratio of modal total cross sections. When $r = 1$ and extra pump absorption dominates over changes in spontaneous decay, pump transmission and signal gain drop by the exact same fraction, and the **excess gain** $G - 1$ obeys a rational law at arbitrary compression; for $G \gg 1$, $G$ itself obeys (1). More broadly, for typical C-band erbium amplifiers where $0 < r < 1$, dynamic pump absorption bends the uniform-pump Rigrod curve *closer* to a straight line.
-2. **Secant matching over a target compression interval yields a closed-form $P_{\rm sat}$ and a rigorous error formula.** Replacing $P_{\rm s,out}(\chi)$ by the straight chord joining $\chi = 0$ and a maximum compression $\chi = X$ produces an explicit saturation power $P_{\rm sat}^{[X]}$ and an exact error formula requiring no second steady-state solve. In the 1480 nm/1550 nm example of Section 7 ($r \simeq 0.41$), matching $P_{\rm sat}$ at half gain ($3.01\ \mathrm{dB}$ compression) keeps the gain error below **$0.113\ \mathrm{dB}$** across the entire $0\text{--}3.01\ \mathrm{dB}$ range, whereas matching the initial small-signal slope underestimates the half-gain input power by $17\%$ and incurs **$0.43\ \mathrm{dB}$** error at half gain.
+2. **Secant matching over a target compression interval yields a closed-form $P_{\rm sat}$ and a rigorous error formula.** Replacing $P_{\rm s,out}(\chi)$ by the straight chord joining $\chi = 0$ and a maximum compression $\chi = X$ produces an explicit saturation power $P_{\rm sat}^{[X]}$ and an exact error formula requiring no second steady-state solve. In the 1480 nm/1550 nm example of Section 8 ($r \simeq 0.41$), matching $P_{\rm sat}$ at half gain ($3.01\ \mathrm{dB}$ compression) keeps the gain error below **$0.113\ \mathrm{dB}$** across the entire $0\text{--}3.01\ \mathrm{dB}$ range—both in the lossless baseline and in the presence of $10\ \mathrm{dB/m}$ distributed passive waveguide loss—whereas matching the initial small-signal slope underestimates the half-gain input power by $17\%$ and incurs **$0.43\ \mathrm{dB}$** error at half gain.
 
 ---
 
@@ -59,7 +59,7 @@ Two standard pumping schemes fit directly into the same two-level framework:
 The one-dimensional rate-and-propagation model below applies equally to single-mode erbium-doped fibers and integrated waveguides, though their physical parameter scales differ substantially:
 
 - **Silica EDFAs** typically use lengths $L \sim 1\text{--}30\ \mathrm{m}$, moderate ion concentrations $N_0 \sim 10^{24}\text{--}10^{25}\ \mathrm{m^{-3}}$ (chosen to avoid ion clustering), core areas $A_N \sim 10\text{--}50\ \mathrm{\mu m^2}$, confinement factors $\Gamma \sim 0.4\text{--}0.8$, and $\tau_2 \approx 10\ \mathrm{ms}$. Passive background attenuation is negligible ($\lesssim 0.01\ \mathrm{dB/m}$), so the lossless baseline model is directly applicable whenever gain is low enough ($\lesssim 20\ \mathrm{dB}$) that amplified spontaneous emission (ASE) does not significantly deplete the inversion.
-- **Integrated EDWAs** (e.g., $\mathrm{Er:Al_2O_3}$, $\mathrm{Er:Si_3N_4}$, $\mathrm{Er:Ta_2O_5}$, $\mathrm{Er:TeO_2}$, or $\mathrm{Er:LiNbO_3}$) compress the interaction length to $L \sim 1\text{--}50\ \mathrm{cm}$ by raising the erbium concentration to $N_0 \sim 10^{26}\text{--}10^{27}\ \mathrm{m^{-3}}$ in tightly confined modes ($A_N \sim 0.5\text{--}5\ \mathrm{\mu m^2}$, $\Gamma \sim 0.2\text{--}0.8$, $\tau_2 \sim 2\text{--}8\ \mathrm{ms}$). In these devices, passive waveguide scattering loss ($\sim 1\text{--}20\ \mathrm{dB/m}$) and high-concentration quenching (cooperative upconversion and pair-induced quenching) often play a major quantitative role alongside ASE; Section 7 and Section 8 discuss how those nonidealities modify absolute gain and saturation scales while preserving the model-free diagnostic (2).
+- **Integrated EDWAs** (e.g., $\mathrm{Er:Al_2O_3}$, $\mathrm{Er:Si_3N_4}$, $\mathrm{Er:Ta_2O_5}$, $\mathrm{Er:TeO_2}$, or $\mathrm{Er:LiNbO_3}$) compress the interaction length to $L \sim 1\text{--}50\ \mathrm{cm}$ by raising the erbium concentration to $N_0 \sim 10^{26}\text{--}10^{27}\ \mathrm{m^{-3}}$ in tightly confined modes ($A_N \sim 0.5\text{--}5\ \mathrm{\mu m^2}$, $\Gamma \sim 0.2\text{--}0.8$, $\tau_2 \sim 2\text{--}8\ \mathrm{ms}$). In these devices, passive waveguide scattering loss ($\sim 1\text{--}20\ \mathrm{dB/m}$) and high-concentration quenching (cooperative upconversion and pair-induced quenching) often play a major quantitative role alongside ASE; Section 7 treats passive loss explicitly, while Section 8 and Section 9 discuss how passive loss, ASE, and quenching shift absolute gain and saturation scales while preserving the model-free diagnostic (2).
 
 ### 1.2 Boundary powers and modeling assumptions
 
@@ -78,7 +78,7 @@ with no backward-injected signal ($P_{\rm s}^-(L) = 0$, hence $P_{\rm s}^-(z) = 
 
 1. **Quasi-two-level ions without transverse spatial hole burning.** The active ions occupy two effective manifolds with ground fraction $1 - f(z,t)$ and excited fraction $f(z,t)$. Representing each cross section $z$ by a single $f(z,t)$ assumes the inversion is approximately uniform transversely across the doped region (exact when the dopant is confined near the mode peak or at weak saturation). Crucially, **both $f(z,t)$ and the optical powers may vary arbitrarily strongly along $z$**.
 2. **Fast optical transit and incoherent counterpropagation.** The single-pass optical transit time $n_{\rm g} L/c$ (picoseconds to nanoseconds) is negligible compared with population response times (microseconds to milliseconds), so at each instant $t$ the optical powers propagate quasi-statically through the instantaneous profile $f(z,t)$. Forward and backward pump waves add incoherently in driving the population.
-3. **Ideal two-level transitions.** The only population processes retained in Sections 2–6 are stimulated absorption, stimulated emission, and first-order upper-state relaxation at rate $1/\tau_2$. Passive background propagation loss, ASE depletion, excited-state absorption, cooperative upconversion, and pair-induced quenching are omitted from the analytical reduction (spontaneous emission remains present as the radiative part of the pump-off decay rate $1/\tau_2$).
+3. **Ideal two-level transitions in the baseline reduction.** The only population processes retained in Sections 2–6 are stimulated absorption, stimulated emission, and first-order upper-state relaxation at rate $1/\tau_2$ (spontaneous emission remains part of $1/\tau_2$). Passive background propagation loss is added in Section 7; ASE depletion, excited-state absorption, cooperative upconversion, and pair-induced quenching are omitted from the closed-form equations and summarized in Section 9.
 
 ### 1.3 Transverse overlap, effective doping area, and photon conservation
 
@@ -460,7 +460,7 @@ Each of the first and third conditions only needs to be checked at the upper end
   increases strictly with $\chi$ on $[0, X]$ for every $r > 0$. By Cauchy's mean-value theorem (monotone L'Hôpital rule), $v(\chi)/u(\chi)$ is strictly increasing on $(0, X]$, reaching its maximum at $\chi = X$.
 - The second condition $|r - 1| \ll 1$ controls $u(\chi)/\chi$ uniformly across the entire unit interval $(0, 1]$: differentiating $u(\chi) = 1 - (1 - \chi)^r$ twice gives $u'(\chi) = r(1 - \chi)^{r - 1}$ and $u''(\chi) = r(1 - r)(1 - \chi)^{r - 2}$. At $\chi = 0$ the tangent line is $r\chi$, while the chord joining $(0, 0)$ and $(1, 1)$ is $\chi$. For $0 < r < 1$, $u'' > 0$ so $u$ is convex, lying above its tangent and below its chord: $r\chi \le u(\chi) \le \chi$. For $r > 1$, $u'' < 0$ so $u$ is concave and the inequalities reverse: $\chi \le u(\chi) \le r\chi$. Dividing by $\chi$ gives $|u(\chi)/\chi - 1| \le |r - 1|$ in both cases.
 
-What values of $r$ occur in real erbium waveguides and fibers? Raising the launched pump power suppresses the relative decay term $P'_{\rm sat}/A$, but leaves $r = (\Gamma_{\rm p}\Sigma_{\rm p})/(\Gamma_{\rm s}\Sigma_{\rm s})$ completely unchanged. For C-band amplification ($1530\text{--}1555\ \mathrm{nm}$) pumped at either $1480\ \mathrm{nm}$ or $980\ \mathrm{nm}$, erbium cross sections typically yield $r \approx 0.2\text{--}0.6$ (in the numerical example of Section 7, $r \simeq 0.41$; in the L-band above $1570\ \mathrm{nm}$, smaller signal cross sections can give $r \gtrsim 1$). Because $r$ is generally not close to $1$, (14) is only heuristic—yet notice that any $r \in (0, 1]$ makes $1 - (1 - \chi)^r$ *less* curved than the uniform-pump Rigrod logarithm $-\ln(1 - \chi)$ ($r \to 0^+$). Dynamic pump absorption therefore makes the rational gain law *more* accurate than in a uniformly pumped Rigrod amplifier, provided $P_{\rm sat}$ is chosen to match the operating compression interval rather than $A/G_0$.
+What values of $r$ occur in real erbium waveguides and fibers? Raising the launched pump power suppresses the relative decay term $P'_{\rm sat}/A$, but leaves $r = (\Gamma_{\rm p}\Sigma_{\rm p})/(\Gamma_{\rm s}\Sigma_{\rm s})$ completely unchanged. For C-band amplification ($1530\text{--}1555\ \mathrm{nm}$) pumped at either $1480\ \mathrm{nm}$ or $980\ \mathrm{nm}$, erbium cross sections typically yield $r \approx 0.2\text{--}0.6$ (in the numerical example of Section 8, $r \simeq 0.41$; in the L-band above $1570\ \mathrm{nm}$, smaller signal cross sections can give $r \gtrsim 1$). Because $r$ is generally not close to $1$, (14) is only heuristic—yet notice that any $r \in (0, 1]$ makes $1 - (1 - \chi)^r$ *less* curved than the uniform-pump Rigrod logarithm $-\ln(1 - \chi)$ ($r \to 0^+$). Dynamic pump absorption therefore makes the rational gain law *more* accurate than in a uniformly pumped Rigrod amplifier, provided $P_{\rm sat}$ is chosen to match the operating compression interval rather than $A/G_0$.
 
 ---
 
@@ -664,7 +664,133 @@ To verify the dB inequality in (22) for both signs of $\epsilon$: $-\eta \le \ep
 
 ---
 
-## 7. Numerical example and standalone verification
+## 7. What changes with passive waveguide or fiber loss?
+
+Sections 2–6 set passive propagation attenuation to zero—an excellent approximation for silica EDFAs ($\lesssim 0.01\ \mathrm{dB/m}$), but often too idealized for centimeter-scale integrated waveguides ($\sim 1\text{--}20\ \mathrm{dB/m}$). Separating lumped boundary losses from distributed propagation losses makes clear which parts of the formalism remain exact, where exact scalar closure breaks, and how to extend the closed-form curve when distributed loss is appreciable.
+
+### 7.1 Lumped boundary losses (exact rescaling)
+
+Passive coupling losses at facets, splices, or external WDM combiners outside the doped section ($0 \le z \le L$) leave the internal equations (3)–(22) **completely exact**. If the input pump, input signal, and output signal paths have passive power transmissions $T_{\rm p,in}, T_{\rm s,in}, T_{\rm s,out} \in (0, 1]$, one simply evaluates the internal model at $P_\Sigma = T_{\rm p,in} P_{\rm p,ext}$ and maps to external port quantities via
+
+$$
+G_{\rm ext}(P_{\rm s,ext}) = T_{\rm s,in} T_{\rm s,out}\,G(T_{\rm s,in} P_{\rm s,ext}),
+\qquad
+G_{0,\rm ext} = T_{\rm s,in} T_{\rm s,out}\,G_0,
+\qquad
+P_{\rm sat,ext} = \frac{P_{\rm sat}}{T_{\rm s,in}}.
+$$
+
+### 7.2 Distributed passive loss: what remains exact and where scalar closure breaks
+
+Now include distributed passive power attenuation coefficients $\alpha_{\rm p}, \alpha_{\rm s} \ge 0$ (in $\mathrm{m^{-1}}$, distinct from active ground-state erbium absorption $\alpha_{{\rm Er},j} = \Gamma_j N_0 \sigma_{j,\rm a}$) inside the doped section, with single-pass passive loss depths $\ell_{\rm p} = \alpha_{\rm p} L$ and $\ell_{\rm s} = \alpha_{\rm s} L$ (in nepers). Passive scattering and background host absorption do not excite $\mathrm{Er^{3+}}$, so the population equation (3) is unchanged while the propagation equations (4) become
+
+$$
+\partial_z P_j^+ = \big(\gamma_j - \alpha_j\big)P_j^+,
+\qquad
+\partial_z P_j^- = -\big(\gamma_j - \alpha_j\big)P_j^-.
+$$
+
+Three parts of the lossless formalism continue to hold **with zero spatial approximation**:
+
+1. **Straight-line diagnostic and error identity:** Equations (2) and (19) depend only on the terminal definition $G(P) = P_{\rm s,out}/P$ and $\chi = 1 - G/G_0$, so they remain exact.
+2. **Pump transmission versus net signal gain:** Integrating $\gamma_j(z,t) - \alpha_j$ across $[0, L]$ relates the **net** signal log gain $u(t) = \ln G(t) = g(t) - \ell_{\rm s} = b_{\rm s}\bar f(t) - a_{\rm s} - \ell_{\rm s}$ and the **net** pump log transmission $u_{\rm p}(t) = g_{\rm p}(t) - \ell_{\rm p}$ for *both* pump directions solely through $\bar f(t)$:
+
+   $$
+   u_{\rm p}(u) = r\big(u + \ell_{\rm s} - g_\infty\big) - \ell_{\rm p},
+   \qquad
+   P_{\rm p,out}(u) = P_\Sigma e^{u_{\rm p}(u)},
+   \qquad
+   P_{\rm s,out}(u) = P e^u.
+   $$
+
+   Under any gain compression $d = u_0 - u = g_0 - g = \ln(G_0/G)$, the passive offsets cancel in the pump-transmission ratio, preserving $P_{\rm p,out}(u)/P_{\rm p,out,0} = e^{-r d} = (1 - \chi)^r$ identically. Stored excitation energy likewise remains an exact function of $u$: $h\nu_{\rm s}\mathcal N_2 = E_{\rm sat}(u + \ell_{\rm s} + a_{\rm s})$.
+3. **Co- versus counter-pumped small-signal gain symmetry:** At zero injected signal ($P = 0$), reflecting the coordinate $z \leftrightarrow L - z$ maps pure co-pumping ($P_{\rm p}^-(L) = 0$) onto pure counter-pumping ($P_{\rm p}^+(0) = 0$) with the exact same spatial average $\bar f$, so **pure co-pumping and pure counter-pumping yield strictly identical small-signal gain $G_0$** even when $\alpha_{\rm p}, \alpha_{\rm s} > 0$.
+
+**Where exact scalar closure breaks.** Subtracting the backward from the forward propagation equation now gives
+
+$$
+\partial_z\big(P_j^+ - P_j^-\big) = \big(\gamma_j - \alpha_j\big)\big(P_j^+ + P_j^-\big)
+\quad\Longrightarrow\quad
+\gamma_j\big(P_j^+ + P_j^-\big)
+= \partial_z\big(P_j^+ - P_j^-\big) + \alpha_j\big(P_j^+ + P_j^-\big).
+$$
+
+Only the active transition rate $\gamma_j(P_j^+ + P_j^-)$ exchanges quanta with the erbium ions. Substituting this identity into the spatial integral of (3), writing $P_{\rm p}(z) = P_{\rm p}^+(z) + P_{\rm p}^-(z)$, and denoting longitudinal averages by $\langle v\rangle = L^{-1}\int_0^L v(z)\,\mathrm d z$ yields the **exact integrated power balance**:
+
+$$
+\boxed{
+E_{\rm sat}\dot u
+= q\Big[P_\Sigma - P_{\rm p,out}(u) - \ell_{\rm p}\langle P_{\rm p}\rangle\Big]
+- P'_{\rm sat}(u + \ell_{\rm s} + a_{\rm s})
+- \Big[P(e^u - 1) + \ell_{\rm s}\langle P_{\rm s}^+\rangle\Big].
+}
+\tag{23}
+$$
+
+Equation (23) ceases to close in $u$ alone because $\langle P_{\rm p}\rangle$ and $\langle P_{\rm s}^+\rangle$ depend on *where* along $z$ photons are amplified or absorbed:
+
+- **Signal-loss penalty:** A signal photon scattered near $z = L$ after substantial amplification already consumed many stimulated excitations, whereas one scattered near $z = 0$ consumed almost none.
+- **Co- versus counter-pumped saturation asymmetry:** Because an amplified forward signal is strongest near the output end $z \approx L$, signal-induced inversion drop is concentrated near $z \approx L$. Under **co-pumping** ($P_{\rm p}$ launched at $z = 0$), pump light reaching $z \approx L$ has already suffered passive attenuation $e^{-\ell_{\rm p}}$ along the full guide, so absorbing extra pump near $z \approx L$ barely reduces $\ell_{\rm p}\langle P_{\rm p}\rangle$. Under **counter-pumping** ($P_{\rm p}$ launched at $z = L$), the fresh pump enters directly into the saturated region near $z \approx L$ and is harvested by erbium ions *before* passive attenuation $\alpha_{\rm p}$ can dissipate it along the rest of the guide—substantially reducing $\ell_{\rm p}\langle P_{\rm p}\rangle$ and raising $P_{\rm sat}$ by up to a factor approaching $e^{\ell_{\rm p}}$, even though co- and counter-pumping share the exact same $G_0$!
+
+### 7.3 Closed-form mean-profile extension for distributed passive loss
+
+To obtain an analytic single-variable curve without solving a spatial boundary-value problem, approximate the local net gain coefficients $\gamma_j(z) - \alpha_j$ by their exact spatial means ($u/L$ and $u_{\rm p}/L$) **only when evaluating the two passive-loss averages** $\langle P_{\rm s}^+\rangle$ and $\langle P_{\rm p}\rangle$ in (23). With $x = z/L \in [0, 1]$ and the positive smooth auxiliary function
+
+$$
+F(w) = \int_0^1 e^{w x}\,\mathrm d x
+= \begin{cases}
+\dfrac{e^w - 1}{w}, & w \ne 0,\\[6pt]
+1, & w = 0,
+\end{cases}
+\qquad
+F'(w) = \begin{cases}
+\dfrac{e^w - F(w)}{w}, & w \ne 0,\\[6pt]
+\dfrac{1}{2}, & w = 0,
+\end{cases}
+$$
+
+both $P_{\rm p}^+(0)\int_0^1 e^{u_{\rm p} x}\,\mathrm d x$ and $P_{\rm p}^-(L)\int_0^1 e^{u_{\rm p}(1 - x)}\,\mathrm d x$ share the same factor $F(u_{\rm p})$, giving $\langle P_{\rm p}\rangle \simeq P_\Sigma F(u_{\rm p})$ and $\langle P_{\rm s}^+\rangle \simeq P F(u)$. Because $e^u - 1 = u F(u)$ and $1 - e^{u_{\rm p}} = -u_{\rm p} F(u_{\rm p})$, the active signal and pump brackets in (23) combine without division-by-zero singularities at $u = 0$ or $u_{\rm p} = 0$:
+
+$$
+\begin{aligned}
+P(e^u - 1) + \ell_{\rm s}\langle P_{\rm s}^+\rangle
+&\simeq u P F(u) + \ell_{\rm s} P F(u)
+ = (u + \ell_{\rm s})F(u)\,P,\\
+P_\Sigma - P_{\rm p,out}(u) - \ell_{\rm p}\langle P_{\rm p}\rangle
+&\simeq (-u_{\rm p} - \ell_{\rm p})P_\Sigma F(u_{\rm p})
+ = -g_{\rm p}(u)\,P_\Sigma F\big(u_{\rm p}(u)\big),
+\end{aligned}
+$$
+
+where $-g_{\rm p}(u) = r(g_\infty - \ell_{\rm s} - u)$. Physical transparency of the *active* ions ($g = u + \ell_{\rm s} = 0$) now corresponds to net passive transmission $u = -\ell_{\rm s}$ ($G = e^{-\ell_{\rm s}} < 1$): at net unit gain ($u = 0$, $G = 1$), the ions still supply positive stimulated power $\ell_{\rm s} P$ to offset passive waveguide loss, and only as $P \to \infty$ does $G(P) \to e^{-\ell_{\rm s}}$. Setting $\dot u = 0$ yields the closed steady-state curve for $-\ell_{\rm s} < u \le u_0$:
+
+$$
+\boxed{
+\begin{aligned}
+\mathcal S_{\rm loss}(u)
+&= q r\big(g_\infty - \ell_{\rm s} - u\big)P_\Sigma F\big(u_{\rm p}(u)\big)
+ - P'_{\rm sat}(u + \ell_{\rm s} + a_{\rm s}),\\
+P(u)
+&\simeq \frac{\mathcal S_{\rm loss}(u)}{(u + \ell_{\rm s})F(u)},
+\end{aligned}
+}
+\tag{24}
+$$
+
+where the small-signal net log gain $u_0 = \ln G_0$ solves $\mathcal S_{\rm loss}(u_0) = 0$. Setting $\ell_{\rm p} = \ell_{\rm s} = 0$ reduces (24) identically to (11). Under this mean-profile closure (which naturally represents symmetric **bidirectional pumping**, lying between co- and counter-pumping), the output curve is $W(\chi) = e^u P(u)$ at $u = u_0 + \ln(1 - \chi)$, the half-gain input power is $P_{\rm sat}^{1/2} \simeq P(u_0 - \ln 2)$, and differentiating $\mathcal S_{\rm loss}(u) = (u + \ell_{\rm s})F(u)P$ at $P = 0$ gives the exact analytical initial-slope scale
+
+$$
+P_{\rm sat}^{\rm slope}
+\simeq \frac{-\mathcal S'_{\rm loss}(u_0)}{(u_0 + \ell_{\rm s})F(u_0)}
+= \frac{q r P_\Sigma\big[F(u_{\rm p,0}) + g_{\rm p,0} F'(u_{\rm p,0})\big] + P'_{\rm sat}}
+       {(u_0 + \ell_{\rm s})F(u_0)}.
+$$
+
+---
+
+## 8. Numerical example and standalone verification
+
+### 8.1 Lossless baseline ($\alpha_{\rm p} = \alpha_{\rm s} = 0$)
 
 Consider an illustrative heavily doped erbium waveguide section with internal powers and cross sections representative of integrated $1480\ \mathrm{nm}$-pumped $\mathrm{Er^{3+}}$ waveguides:
 
@@ -677,7 +803,7 @@ Consider an illustrative heavily doped erbium waveguide section with internal po
 | Pump cross sections, $(\sigma_{\rm p,a}, \sigma_{\rm p,e})$ | $(3.60, 1.14)\times 10^{-25}\ \mathrm{m^2}$ |
 | Signal cross sections, $(\sigma_{\rm s,a}, \sigma_{\rm s,e})$ | $(4.78, 6.79)\times 10^{-25}\ \mathrm{m^2}$ |
 
-These parameters give optical depths $(a_{\rm p}, b_{\rm p}) = (11.7936, 15.5282)$ and $(a_{\rm s}, b_{\rm s}) = (15.6593, 37.9033)$, dimensionless ratios $r = 0.40968$ and $q = 0.95484$, pump-bleaching limit $g_\infty = 13.1281$ ($57.014\ \mathrm{dB}$), saturation energy $E_{\rm sat} = 1.187\ \mathrm{\mu J}$, intrinsic cross-sectional saturation power $P'_{\rm sat} = 0.3956\ \mathrm{mW}$, and signal-transparency pump threshold $P_{\rm p,th} = 6.518\ \mathrm{mW}$.
+These parameters give optical depths $(a_{\rm p}, b_{\rm p}) = (11.7936, 15.5282)$ and $(a_{\rm s}, b_{\rm s}) = (15.6593, 37.9033)$, dimensionless ratios $r = 0.40968$ and $q = 0.95484$, pump-bleaching limit $g_\infty = 13.1281$ ($57.014\ \mathrm{dB}$), saturation energy $E_{\rm sat} = 1.187\ \mathrm{\mu J}$, intrinsic cross-sectional saturation power $P'_{\rm sat} = 0.3956\ \mathrm{mW}$, and lossless signal-transparency pump threshold $P_{\rm p,th} = 6.518\ \mathrm{mW}$.
 
 Solving the signal-free balance (9) once at each pump power, then evaluating (16), (17), and the exact peak-error condition (21) with the full $W(\chi)$ from (12), yields:
 
@@ -693,9 +819,7 @@ Solving the signal-free balance (9) once at each pump power, then evaluating (16
 | Peak error of half-gain fit over $[0, 3.01\ \mathrm{dB}]$ | $+0.11214\ \mathrm{dB}$ | $+0.11167\ \mathrm{dB}$ |
 | True compression at that peak error | $1.3837\ \mathrm{dB}$ | $1.3833\ \mathrm{dB}$ |
 
-*(Why the ideal small-signal gain is so large—and what changes in a real 36 cm waveguide or long fiber:)* Without loss or ASE, $150\ \mathrm{mW}$ of pump already bleaches this $36\ \mathrm{cm}$ waveguide close to $g_\infty$ ($57.0\ \mathrm{dB}$), making $G_0 \sim 4\times 10^5$ and pushing the input saturation powers down below $0.5\ \mathrm{\mu W}$. In an actual heavily doped waveguide of this length, passive background loss (e.g., $\sim 3.6\ \mathrm{dB}$ at $10\ \mathrm{dB/m}$), bidirectional ASE self-saturation, and pair-induced quenching hold the realized small-signal gain closer to $35\text{--}40\ \mathrm{dB}$ and raise the measured input saturation power into the $5\text{--}25\ \mathrm{\mu W}$ range (while in a moderate-gain $15\text{--}25\ \mathrm{dB}$ EDFA or short EDWA where ASE depletion is weak, the ideal model predicts $G_0$ and $P_{\rm sat}$ directly). The benchmark here tests the rational approximation (1) against the exact distributed two-level equations (3)–(4) with zero fitting fudge factors.
-
-**Signed gain error $\Delta_{\rm dB}$ evaluated at the same input power $P$.** Each column holds $P_{\rm sat}$ fixed across all rows; the $6\ \mathrm{dB}$ row deliberately extrapolates the half-gain fit past its $[0, 3.0103\ \mathrm{dB}]$ matching interval:
+**Signed gain error $\Delta_{\rm dB}$ evaluated at the same input power $P$ (lossless baseline).** Each column holds $P_{\rm sat}$ fixed across all rows; the $6\ \mathrm{dB}$ row deliberately extrapolates the half-gain fit past its $[0, 3.0103\ \mathrm{dB}]$ matching interval:
 
 | True compression | Slope fit, $150\ \mathrm{mW}$ | Half-gain fit, $150\ \mathrm{mW}$ | Slope fit, $500\ \mathrm{mW}$ | Half-gain fit, $500\ \mathrm{mW}$ |
 |---|---:|---:|---:|---:|
@@ -704,39 +828,122 @@ Solving the signal-free balance (9) once at each pump power, then evaluating (16
 | $10\log_{10} 2\ \mathrm{dB}$ | $-0.430\ \mathrm{dB}$ | $0$ | $-0.428\ \mathrm{dB}$ | $0$ |
 | $6.000\ \mathrm{dB}$ | $-1.168\ \mathrm{dB}$ | $-0.517\ \mathrm{dB}$ | $-1.162\ \mathrm{dB}$ | $-0.514\ \mathrm{dB}$ |
 
-The Python script below uses only the standard library. The bisection solver expects a monotonically increasing function with a bracketed root: the first call solves $-\mathcal S(g_0) = 0$ on $[0, g_\infty]$, and the second solves $W'(\chi_{\rm peak}) - C_{1/2} = 0$ on $[0, 1/2]$. Built-in assertions substitute every sampled point back into the steady-state balance of (8) and verify that the curve-error identity (19) agrees with a direct evaluation of $G_{\rm fit}(P)/G(P)$ to machine precision.
+### 8.2 Effect of distributed passive waveguide loss ($10\ \mathrm{dB/m}$, or $3.6\ \mathrm{dB}$ per pass)
+
+Now turn on distributed background loss of $10\ \mathrm{dB/m}$ at both wavelengths ($\ell_{\rm p} = \ell_{\rm s} = 0.82893\ \mathrm{Np}$, or $3.600\ \mathrm{dB}$ over $L = 0.36\ \mathrm{m}$), comparing the closed-form mean-profile model (24) against exact $z$-resolved steady-state propagation solves for co-pumping ($P_{\rm p}^+(0) = P_\Sigma$), symmetric bidirectional pumping ($P_{\rm p}^+(0) = P_{\rm p}^-(L) = P_\Sigma/2$), and counter-pumping ($P_{\rm p}^-(L) = P_\Sigma$):
+
+| Pump & model | $10\log_{10} G_0$ | $P_{\rm sat}^{\rm slope}$ | $P_{\rm sat}^{1/2}$ | Peak error of $P_{\rm sat}^{1/2}$ fit on $[0, 3.01\ \mathrm{dB}]$ |
+|---|---:|---:|---:|---:|
+| **$150\ \mathrm{mW}$, mean-profile scalar (24)** | $52.122\ \mathrm{dB}$ | $0.20839\ \mathrm{\mu W}$ | $0.25597\ \mathrm{\mu W}$ | $+0.12187\ \mathrm{dB}$ |
+| $150\ \mathrm{mW}$, exact spatial co-pumped | $52.031\ \mathrm{dB}$ | $0.14316\ \mathrm{\mu W}$ | $0.17314\ \mathrm{\mu W}$ | $+0.11274\ \mathrm{dB}$ |
+| $150\ \mathrm{mW}$, exact spatial bidirectional ($50/50$) | $52.120\ \mathrm{dB}$ | $0.21600\ \mathrm{\mu W}$ | $0.25583\ \mathrm{\mu W}$ | $+0.10068\ \mathrm{dB}$ |
+| $150\ \mathrm{mW}$, exact spatial counter-pumped | $52.031\ \mathrm{dB}$ | $0.28372\ \mathrm{\mu W}$ | $0.33042\ \mathrm{\mu W}$ | $+0.09078\ \mathrm{dB}$ |
+| **$500\ \mathrm{mW}$, mean-profile scalar (24)** | $53.038\ \mathrm{dB}$ | $0.60177\ \mathrm{\mu W}$ | $0.73804\ \mathrm{\mu W}$ | $+0.12095\ \mathrm{dB}$ |
+| $500\ \mathrm{mW}$, exact spatial co-pumped | $53.015\ \mathrm{dB}$ | $0.41255\ \mathrm{\mu W}$ | $0.49817\ \mathrm{\mu W}$ | $+0.11183\ \mathrm{dB}$ |
+| $500\ \mathrm{mW}$, exact spatial bidirectional ($50/50$) | $53.038\ \mathrm{dB}$ | $0.62228\ \mathrm{\mu W}$ | $0.73523\ \mathrm{\mu W}$ | $+0.09927\ \mathrm{dB}$ |
+| $500\ \mathrm{mW}$, exact spatial counter-pumped | $53.015\ \mathrm{dB}$ | $0.82335\ \mathrm{\mu W}$ | $0.95499\ \mathrm{\mu W}$ | $+0.08831\ \mathrm{dB}$ |
+
+Three physical lessons stand out from this comparison:
+
+1. **Co- versus counter-pumping split in $P_{\rm sat}$ at identical $G_0$:** As predicted in Section 7.2, co-pumping and counter-pumping have *identical* small-signal gains ($52.031\ \mathrm{dB}$ at $150\ \mathrm{mW}$; $53.015\ \mathrm{dB}$ at $500\ \mathrm{mW}$), yet counter-pumping nearly **doubles** $P_{\rm sat}^{1/2}$ ($0.330$ vs. $0.173\ \mathrm{\mu W}$, and $0.955$ vs. $0.498\ \mathrm{\mu W}$) because saturated ions near $z \approx L$ harvest the counter-launched pump before passive waveguide loss $\alpha_{\rm p}$ can attenuate it.
+2. **Accuracy of the closed-form mean-profile reduction (24):** Equation (24) reproduces the exact bidirectionally pumped $G_0$ to $< 0.002\ \mathrm{dB}$ and $P_{\rm sat}^{1/2}$ within $0.4\%$ without a spatial ODE solve.
+3. **Robustness of the rational gain law (1) under passive loss:** Across all three exact spatial pump configurations, the half-gain rational fit keeps the maximum gain error over $[0, 3.01\ \mathrm{dB}]$ at or below **$0.113\ \mathrm{dB}$** (and down to **$0.088\ \mathrm{dB}$** for counter-pumping).
+
+*(Remark on ASE and ion quenching in long, high-gain waveguides:)* Even with $3.6\ \mathrm{dB}$ passive loss, a $52\text{--}53\ \mathrm{dB}$ small-signal gain remains high enough that, in an actual $36\ \mathrm{cm}$ heavily doped waveguide, bidirectional ASE self-saturation and pair-induced quenching further reduce the realized small-signal gain to $\sim 35\text{--}40\ \mathrm{dB}$ and raise $P_{\rm sat}$ into the $5\text{--}25\ \mathrm{\mu W}$ range (whereas in moderate-gain $15\text{--}25\ \mathrm{dB}$ EDFAs or shorter waveguides where ASE depletion is minor, the models above apply directly).
+
+### 8.3 Standalone Python verification (lossless and distributed-loss benchmarks)
+
+The script below uses **only the Python standard library** and finishes in under one second. It verifies all lossless tables and curve-error identities (Part 1), evaluates the closed-form distributed-loss approximation (24), and integrates the exact $z$-resolved steady-state propagation equations via fourth-order Runge–Kutta shooting for co-, bidirectional-, and counter-pumping (Part 2). Built-in assertions check that every spatial solution satisfies the exact integrated photon/power balance (23) and collapses onto the lossless scalar reduction for all pump splits when $\ell_{\rm p} = \ell_{\rm s} = 0$.
 
 ```python
 from math import exp, expm1, log, log1p, log10
 
-def root(fun, lo, hi):
-    assert fun(lo) <= 0 <= fun(hi)
-    for _ in range(80):
-        mid = (lo + hi) / 2
-        if fun(mid) < 0:
-            lo = mid
+def root(fun, a, b, tol=1e-13):
+    """Bracketed secant/bisection (Dekker-Brent) root finder, stdlib only."""
+    fa, fb = fun(a), fun(b)
+    assert (fa <= 0.0 <= fb) or (fb <= 0.0 <= fa)
+    if fa == 0.0:
+        return a
+    if fb == 0.0:
+        return b
+    c, fc = a, fa
+    d = e = b - a
+    for _ in range(100):
+        if (fb > 0.0) == (fc > 0.0):
+            c, fc = a, fa
+            d = e = b - a
+        if abs(fc) < abs(fb):
+            a, b, c = b, c, b
+            fa, fb, fc = fb, fc, fb
+        tol1 = 2e-16 * abs(b) + 0.5 * tol
+        xm = 0.5 * (c - b)
+        if abs(xm) <= tol1 or fb == 0.0:
+            return b
+        if abs(e) >= tol1 and abs(fa) > abs(fb):
+            s = fb / fa
+            if a == c:
+                p, q_ = 2.0 * xm * s, 1.0 - s
+            else:
+                q_, r_ = fa / fc, fb / fc
+                p = s * (2.0 * xm * q_ * (q_ - r_) - (b - a) * (r_ - 1.0))
+                q_ = (q_ - 1.0) * (r_ - 1.0) * (s - 1.0)
+            if p > 0.0:
+                q_ = -q_
+            p = abs(p)
+            if 2.0 * p < min(3.0 * xm * q_ - abs(tol1 * q_), abs(e * q_)):
+                e, d = d, p / q_
+            else:
+                d = e = xm
         else:
-            hi = mid
-    return (lo + hi) / 2
+            d = e = xm
+        a, fa = b, fb
+        b += d if abs(d) > tol1 else (tol1 if xm > 0.0 else -tol1)
+        fb = fun(b)
+    return b
+
+def F(w):
+    return expm1(w) / w if abs(w) > 1e-8 else 1.0 + w / 2.0 + w * w / 6.0
+
+def Fprime(w):
+    return (exp(w) - F(w)) / w if abs(w) > 1e-6 else 0.5 + w / 3.0 + w * w / 8.0
 
 # SI units throughout. Cross-section pairs are (absorption, emission).
 h, c = 6.62607015e-34, 299792458.0
 lp, ls = 1480e-9, 1550e-9
+npump, ns = c / lp, c / ls
 L, N, area, tau = 0.36, 3.25e26, 3e-12, 3e-3
 Gp, Gs = 0.28, 0.28  # modal overlaps
 pa, pe = 3.60e-25, 1.14e-25
 sa, se = 4.78e-25, 6.79e-25
 a, b = L * Gs * N * sa, L * Gs * N * (sa + se)
-q, r = lp / ls, Gp * (pa + pe) / (Gs * (sa + se))
+ap, bp = L * Gp * N * pa, L * Gp * N * (pa + pe)
+q, r = lp / ls, bp / b
 ginf = b * pa / (pa + pe) - a
-Esat = h * (c / ls) * area / (Gs * (sa + se))
+Esat = h * ns * area / (Gs * (sa + se))
 Pprime = Esat / tau  # intrinsic saturation power P'_sat in W
 
-def check(pump):
+def max_on_interval(fn, lo, hi):
+    gr = (5.0 ** 0.5 - 1.0) / 2.0
+    x1, x2 = hi - gr * (hi - lo), lo + gr * (hi - lo)
+    f1, f2 = fn(x1), fn(x2)
+    for _ in range(32):
+        if f1 < f2:
+            lo, x1, f1 = x1, x2, f2
+            x2 = lo + gr * (hi - lo)
+            f2 = fn(x2)
+        else:
+            hi, x2, f2 = x2, x1, f1
+            x1 = hi - gr * (hi - lo)
+            f1 = fn(x1)
+    xm = 0.5 * (lo + hi)
+    return xm, fn(xm)
+
+# Part 1: Exact lossless scalar reduction
+def check_lossless(pump):
     def supply(g):
         return -q * pump * expm1(r * (g - ginf)) - Pprime * (g + a)
 
-    g0 = root(lambda g: -supply(g), 0.0, ginf)
+    g0 = root(supply, 0.0, ginf)
     G0 = exp(g0)
     residual = pump * exp(r * (g0 - ginf))
     A = q * residual
@@ -772,8 +979,9 @@ def check(pump):
         assert abs(direct - via_curve) < 1e-11
         return direct
 
-    print("Pump (mW), gain (dB), residual (mW), K0 (mW):",
-          1e3 * pump, 10 * log10(G0), 1e3 * residual, 1e3 * K0)
+    print(f"=== Lossless scalar: pump = {1e3*pump:.0f} mW ===")
+    print("Gain (dB), residual (mW), K0 (mW):",
+          10 * log10(G0), 1e3 * residual, 1e3 * K0)
     print("Recovery time (us), 3 dB output sat power (mW):",
           1e6 * tau_rec, 1e3 * pout_half)
     print("Slope and half-gain input powers (uW):", 1e6 * slope, 1e6 * half)
@@ -783,16 +991,98 @@ def check(pump):
     for D in (1.0, 3.0, 10 * log10(2), 6.0):
         x = 1 - 10 ** (-D / 10)
         print(D, error(x, slope), error(x, half))
+    return g0, half
+
+# Part 2: Distributed passive loss (closed-form Eq. (24) vs. exact 1D spatial ODEs)
+def spatial_propagate(pump, Pin, ellp, ells, split=0.5, steps=200):
+    pp_f0, pp_bL = split * pump, (1.0 - split) * pump
+    dx = 1.0 / steps
+
+    def march(up_total):
+        # Since d(ln Pp-)/dx = -d(ln Pp+)/dx, Pp-(x) = Pp-(0)*exp(-lp_f(x)).
+        pp_b0 = pp_bL * exp(up_total)
+        lp_v = us_v = avg_pp = avg_ps = 0.0
+
+        def deriv(lp_x, us_x):
+            pp = pp_f0 * exp(lp_x) + pp_b0 * exp(-lp_x)
+            ps = Pin * exp(us_x)
+            phip = Gp * pp / (h * npump * area)
+            phis = Gs * ps / (h * ns * area)
+            f = (pa * phip + sa * phis) / (1.0 / tau + (pa + pe) * phip + (sa + se) * phis)
+            return bp * f - ap - ellp, b * f - a - ells, pp, ps
+
+        for _ in range(steps):
+            k1p, k1s, pp1, ps1 = deriv(lp_v, us_v)
+            k2p, k2s, pp2, ps2 = deriv(lp_v + 0.5 * dx * k1p, us_v + 0.5 * dx * k1s)
+            k3p, k3s, pp3, ps3 = deriv(lp_v + 0.5 * dx * k2p, us_v + 0.5 * dx * k2s)
+            k4p, k4s, pp4, ps4 = deriv(lp_v + dx * k3p, us_v + dx * k3s)
+            lp_v += (dx / 6.0) * (k1p + 2 * k2p + 2 * k3p + k4p)
+            us_v += (dx / 6.0) * (k1s + 2 * k2s + 2 * k3s + k4s)
+            avg_pp += (dx / 6.0) * (pp1 + 2 * pp2 + 2 * pp3 + pp4)
+            avg_ps += (dx / 6.0) * (ps1 + 2 * ps2 + 2 * ps3 + ps4)
+        return lp_v, us_v, avg_pp, avg_ps
+
+    if split == 1.0:
+        up, u, avg_pp, avg_ps = march(0.0)
+    else:
+        up_sol = root(lambda up: up - march(up)[0], -ap - ellp, -ellp)
+        up, u, avg_pp, avg_ps = march(up_sol)
+
+    # Assert exact integrated balance Eq. (23) and pump-gain relation
+    lhs = Pin * expm1(u) + ells * avg_ps
+    rhs = q * (pump * (1.0 - exp(up)) - ellp * avg_pp) - Pprime * (u + ells + a)
+    assert abs(lhs - rhs) < 1e-8 * pump
+    assert abs(up - (r * (u + ells - ginf) - ellp)) < 1e-11
+    return u
+
+def check_passive_loss(pump, loss_db_m=10.0):
+    ell = L * loss_db_m * log(10.0) / 10.0  # 3.6 dB for L = 0.36 m
+
+    def supply_loss(u):
+        gp = r * (u + ell - ginf)
+        return q * pump * (-gp) * F(gp - ell) - Pprime * (u + ell + a)
+
+    u0_m = root(supply_loss, -ell, ginf - ell)
+    gp0 = r * (u0_m + ell - ginf)
+    up0 = gp0 - ell
+    K0_m = q * r * pump * (F(up0) + gp0 * Fprime(up0)) + Pprime
+    pslope_m = K0_m / ((u0_m + ell) * F(u0_m))
+    P_of_u = lambda u: supply_loss(u) / ((u + ell) * F(u))
+    phalf_m = P_of_u(u0_m - log(2.0))
+    W_m = lambda x: 0.0 if x == 0.0 else exp(u0_m + log1p(-x)) * P_of_u(u0_m + log1p(-x))
+    C_m = 2.0 * W_m(0.5)
+    _, peak_err_m = max_on_interval(lambda x: -10 * log10(1 - x + W_m(x) / C_m), 0.0, 0.5)
+
+    print(f"=== Distributed loss ({loss_db_m:.0f} dB/m = {10*ell/log(10):.1f} dB): pump = {1e3*pump:.0f} mW ===")
+    print(f"  Mean-profile Eq.(24) : G0={10*u0_m/log(10):.3f} dB, P_slope={1e6*pslope_m:.5f} uW, P_half={1e6*phalf_m:.5f} uW, peak_err={peak_err_m:+.5f} dB")
+
+    for label, sp in (("Co-pumped (s=1)", 1.0), ("Bidirectional (s=0.5)", 0.5), ("Counter-pumped (s=0)", 0.0)):
+        u0_s = spatial_propagate(pump, 0.0, ell, ell, split=sp)
+        G0_s = exp(u0_s)
+        phalf_s = root(lambda P: (u0_s - spatial_propagate(pump, P, ell, ell, split=sp)) - log(2.0),
+                       0.0, 3.0 * phalf_m)
+        eps = 1e-5 * phalf_s
+        d1 = u0_s - spatial_propagate(pump, eps, ell, ell, split=sp)
+        d2 = u0_s - spatial_propagate(pump, 2 * eps, ell, ell, split=sp)
+        pslope_s = (2.0 * eps) / (4.0 * d1 - d2)
+        _, peak_err_s = max_on_interval(
+            lambda P: 10.0 * log10((G0_s / (1.0 + P / phalf_s)) / exp(spatial_propagate(pump, P, ell, ell, split=sp))),
+            0.0, phalf_s,
+        )
+        print(f"  Spatial {label:21s}: G0={10*u0_s/log(10):.3f} dB, P_slope={1e6*pslope_s:.5f} uW, P_half={1e6*phalf_s:.5f} uW, peak_err={peak_err_s:+.5f} dB")
 
 for pump in (0.150, 0.500):
-    check(pump)
+    g0_ideal, ph_ideal = check_lossless(pump)
+    for sp in (1.0, 0.5, 0.0):
+        assert abs(spatial_propagate(pump, ph_ideal, 0.0, 0.0, split=sp) - (g0_ideal - log(2.0))) < 1e-8
+    check_passive_loss(pump, loss_db_m=10.0)
 ```
 
 ---
 
-## 8. Practical modeling guide for erbium waveguides and fibers
+## 9. Practical modeling guide for erbium waveguides and fibers
 
-- **Small-signal perturbations and transient recovery near $P = 0$:** Use $P_{\rm sat}^{\rm slope} = K_0/(G_0 - 1)$ from (16) for the initial saturation slope and $\tau_{\rm rec} = E_{\rm sat}/K_0$ for the pump-accelerated gain recovery time. Remember that a steady-state gain-vs.-power curve alone cannot separate $P'_{\rm sat}$ (and thus $\tau_2$) from the pump-restoring term $A r$.
-- **Steady-state gain over a specified compression window $[0, D_{\max}]$:** Use the endpoint-matched scale $P_{\rm sat}^{[X]}$ in (15) (or $P_{\rm sat}^{1/2}$ in (17) for a $3\ \mathrm{dB}$ window) and evaluate (19) or (21) to verify the interior accuracy.
-- **Deep saturation ($G \to 1$), pulse/comb amplification, or slow transients:** Do not extrapolate (1) toward transparency, where $G_{\rm fit} \to 0$ whereas the physical gain approaches $1$. Instead, use the exact steady-state parameterization (11) or integrate the scalar reservoir ODE (8) (with multi-line photon extraction when amplifying WDM channels or electro-optic/Kerr combs).
-- **Real waveguides and fibers with passive loss, ASE, or concentration quenching:** Distributed background attenuation ($\alpha_j$ in integrated waveguides), strong bidirectional ASE (in $>20\text{--}25\ \mathrm{dB}$ EDFAs and EDWAs, where signal injection redirects power previously consumed by ASE), and nonlinear ion-ion decay (cooperative upconversion $\propto f^2$ and pair-induced quenching at high $N_0$) break the exact spatial closure of (8) because the spatial integrals no longer depend solely on $\bar f$ and co- versus counter-pumping cease to be equivalent. **Even when the scalar two-level reduction fails, the straight-line diagnostic (2) and the exact error identity (19) remain completely valid:** measure or simulate $G(P)$ at fixed pump power with background ASE subtracted from the signal channel, determine $G_0 = \lim_{P\to 0^+} G(P)$, plot $P_{\rm s,out}$ linearly against $\chi = 1 - G/G_0$, set $P_{\rm sat}^{[X]} = P_{\rm s,out}(X)/(G_0 X)$, and read off the exact dB fit error across $[0, X]$ directly from $\Delta_{\rm dB}(\chi) = -10\log_{10}[1 - \chi + P_{\rm s,out}(\chi)/(G_0 P_{\rm sat}^{[X]})]$.
+- **Small-signal perturbations and transient recovery near $P = 0$:** In low-loss fibers and waveguides, use $P_{\rm sat}^{\rm slope} = K_0/(G_0 - 1)$ from (16) for the initial saturation slope and $\tau_{\rm rec} = E_{\rm sat}/K_0$ for the pump-accelerated gain recovery time. Remember that a steady-state gain-vs.-power curve alone cannot separate $P'_{\rm sat}$ (and thus $\tau_2$) from the pump-restoring term $A r$.
+- **Steady-state gain over a specified compression window $[0, D_{\max}]$:** Use the endpoint-matched scale $P_{\rm sat}^{[X]}$ in (15) (or $P_{\rm sat}^{1/2}$ in (17) for a $3\ \mathrm{dB}$ window) and evaluate (19) or (21) to verify the interior accuracy. When distributed passive waveguide loss is appreciable ($\ell_j = \alpha_j L \gtrsim 0.1$), use (24) for bidirectionally pumped sections or a 1D spatial solve when distinguishing co- from counter-pumped saturation powers.
+- **Deep saturation ($G \to 1$ or $e^{-\ell_{\rm s}}$), pulse/comb amplification, or slow transients:** Do not extrapolate (1) toward active transparency, where $G_{\rm fit} \to 0$ whereas the physical gain approaches $1$ (or $e^{-\ell_{\rm s}}$ with passive loss). Instead, use the steady-state parameterizations (11) or (24), or integrate the reservoir ODE (8) (with multi-line photon extraction when amplifying WDM channels or electro-optic/Kerr combs).
+- **Real waveguides and fibers with passive loss, ASE, or concentration quenching:** Distributed background attenuation ($\alpha_j$ in integrated waveguides), strong bidirectional ASE (in $>20\text{--}25\ \mathrm{dB}$ EDFAs and EDWAs, where signal injection redirects power previously consumed by ASE), and nonlinear ion-ion decay (cooperative upconversion $\propto f^2$ and pair-induced quenching at high $N_0$) break the exact spatial closure of (8) because the spatial integrals no longer depend solely on $\bar f$ and co- versus counter-pumping cease to be equivalent under saturation. **Even when the scalar two-level reduction fails, the straight-line diagnostic (2) and the exact error identity (19) remain completely valid:** measure or simulate $G(P)$ at fixed pump power with background ASE subtracted from the signal channel, determine $G_0 = \lim_{P\to 0^+} G(P)$, plot $P_{\rm s,out}$ linearly against $\chi = 1 - G/G_0$, set $P_{\rm sat}^{[X]} = P_{\rm s,out}(X)/(G_0 X)$, and read off the exact dB fit error across $[0, X]$ directly from $\Delta_{\rm dB}(\chi) = -10\log_{10}[1 - \chi + P_{\rm s,out}(\chi)/(G_0 P_{\rm sat}^{[X]})]$.
