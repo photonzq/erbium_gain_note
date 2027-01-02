@@ -50,6 +50,12 @@ NOTE_82 = {0.150: {"mean profile": (52.122, 0.20839, 0.25597, 0.12187), "co": (5
                    "bidirectional": (52.120, 0.21600, 0.25583, 0.10068), "counter": (52.031, 0.28372, 0.33042, 0.09078)},
            0.500: {"mean profile": (53.038, 0.60177, 0.73804, 0.12095), "co": (53.015, 0.41255, 0.49817, 0.11183),
                    "bidirectional": (53.038, 0.62228, 0.73523, 0.09927), "counter": (53.015, 0.82335, 0.95499, 0.08831)}}
+# Remark of Section 8.2, ASE and paired ions together: G0 (dB), P_s,sat^{1/2} (uW), peak error (dB);
+# and G0 (dB) with ASE alone or pairs alone, co- or counter-pumped.
+NOTE_82_REMARK = {0.150: {"co": (37.638, 4.348, 0.042), "bidirectional": (38.933, 6.211, 0.010),
+                          "counter": (37.638, 10.664, 0.025), "ASE only": 40.084, "pairs only": 46.257},
+                  0.500: {"co": (42.209, 4.976, 0.055), "bidirectional": (43.083, 7.572, 0.032),
+                          "counter": (42.209, 12.510, 0.037), "ASE only": 45.064, "pairs only": 47.513}}
 
 SPLITS = [("co", 1.0, COLORS["primary"], "o"), ("counter", 0.0, COLORS["warm_accent"], "s"),
           ("bidirectional", 0.5, COLORS["cool_accent"], "^")]
@@ -419,6 +425,32 @@ def print_section_82(results):
                   + " ".join(f"{n:10.5f}" for n in note))
 
 
+def print_section_82_remark(loss_db_per_m=10.0, n_pairs=0.1, ase_width=40e-9):
+    """The remark closing Section 8.2: the same lossy waveguide with ASE in one band (both
+    polarizations) and paired ions, the settings of Figure 6."""
+    alpha = float(core.db_per_m_to_alpha(loss_db_per_m))
+    lossy = dict(PRM, alpha_p=alpha, alpha_s=alpha)
+    paired = dict(lossy, n_pairs=n_pairs)
+    ase = core.lumped_ase_band(lossy, width=ase_width)
+    print(f"\nSection 8.2 remark ({loss_db_per_m:g} dB/m, ASE in {ase_width*1e9:g} nm, n_pairs = {n_pairs}): "
+          "G0 (dB), P_s,sat^1/2 (uW), peak error (dB), then the signal-free ASE output and residual pump (mW); "
+          "this code | note")
+    for P, note in NOTE_82_REMARK.items():
+        print(f"  pump {P*1e3:.0f} mW, ASE and pairs")
+        for name, share, _, _ in SPLITS:
+            P_fwd, P_bwd = share*P, (1.0 - share)*P
+            res = sweep_with_half(paired, P_fwd, P_bwd, np.logspace(-11, -3, 33), ase=ase)
+            zero = core.solve_z(paired, [0.0], P_fwd, P_bwd, ase=ase)
+            P_ase = zero["P_ase_fwd"][:, 0, -1].sum() + zero["P_ase_bwd"][:, 0, 0].sum()
+            mine = (core.db(res["G0"]), 1e6*res["P_half"], res["err_peak"])
+            print(f"    {name:14s} " + " ".join(f"{m:10.5f}" for m in mine)
+                  + f" {1e3*P_ase:8.2f} {1e3*zero['P_p_out'][0]:8.2f}  |  "
+                  + " ".join(f"{n:10.5f}" for n in note[name]))
+        for name, prm, band in (("ASE only", lossy, ase), ("pairs only", paired, None)):
+            G0 = core.solve_z(prm, [0.0], P, 0.0, ase=band)["G"][0, 0]
+            print(f"    {name:14s} {core.db(G0):10.5f} (co- or counter-pumped G0)  |  {note[name]:10.5f}")
+
+
 def figure_beyond_ideal(P_Sigma=0.150):
     """Upconversion, paired ions and ASE break the closure; the diagnostic still applies."""
     cases = [("Ideal two-level", PRM, None, COLORS["primary"]),
@@ -550,6 +582,7 @@ def main():
     print_section_81()
     loss = {P: passive_loss_data(P) for P in (0.150, 0.500)}
     print_section_82(loss)
+    print_section_82_remark()
     print(f"\nTables: {time.perf_counter() - start:.1f} s", flush=True)
     for name, make in [("exact_reduction", figure_exact_reduction),
                        ("straight_line", figure_straight_line),

@@ -186,16 +186,17 @@ def single_ion_fractions(W12, W21, W13, W31, prm):
     return n1_s, n2_s, n3_s
 
 
-def quenched_excited_fraction(W_a, W21, m):
+def quenched_excited_fraction(R_a, W21, m):
     """Excited fraction per ion in pairs (m = 2) or m-ion clusters, which hold at most one
-    excitation: a cluster without one is excited at m W_a (any of its m ions absorbs) and
+    excitation: a cluster without one is excited at m R_a (any of its m ions absorbs) and
     relaxes at W21, while a photon absorbed by a cluster that already holds one is lost.
-    The excited clusters are m W_a/(m W_a + W21) of all, so each ion is excited with
-    probability W_a/(m W_a + W21); m = inf gives 0 (optically inactive clusters)."""
-    W_a = np.asarray(W_a, float)
+    The excited clusters are m R_a/(m R_a + W21) of all, so each ion is excited with
+    probability R_a/(m R_a + W21); m = inf gives 0 (optically inactive clusters).
+    R_a is the absorption rate per ion of note eq. (27), and W21 = R_e + Gamma_21."""
+    R_a = np.asarray(R_a, float)
     if np.isinf(m):
-        return np.zeros_like(W_a)
-    return W_a/(m*W_a + W21)
+        return np.zeros_like(R_a)
+    return R_a/(m*R_a + W21)
 
 
 def level_fractions(W12, W21, W13, W31, prm):
@@ -210,9 +211,9 @@ def level_fractions(W12, W21, W13, W31, prm):
     n1_s, n2_s, n3_s = single_ion_fractions(W12, W21, W13, W31, prm)
     n_pairs, n_cluster = prm["n_pairs"], prm["n_cluster"]
     n_single = 1.0 - n_pairs - n_cluster
-    W_a = W12 + W13
-    x_pair = quenched_excited_fraction(W_a, W21, 2.0)
-    x_cluster = quenched_excited_fraction(W_a, W21, prm["m_cluster"])
+    R_a = W12 + W13                         # absorption rate per ion, R_a of note eq. (27)
+    x_pair = quenched_excited_fraction(R_a, W21, 2.0)
+    x_cluster = quenched_excited_fraction(R_a, W21, prm["m_cluster"])
     n1 = n_single*n1_s + n_pairs*(1.0 - x_pair) + n_cluster*(1.0 - x_cluster)
     n2 = n_single*n2_s + n_pairs*x_pair + n_cluster*x_cluster
     n3 = n_single*n3_s
