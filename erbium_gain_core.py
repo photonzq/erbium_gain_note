@@ -3,12 +3,15 @@ and the lumped reservoir of RATIONAL_GAIN_SATURATION.md.
 
 Symbols follow that note. Every optical power carries its channel as the first
 subscript, s for signal and p for pump (P_s_in, P_s_out, P_p_Sigma, P_p_out, ...).
+The local gain coefficient, g_lambda(z) in the note, is called gamma here, and the
+length-integrated log gains, calligraphic G in the note, are called g, g0 and g_inf.
 SI units throughout (W, m, s, m^2, m^-3).
 
 Sections
   1. Parameters and unit helpers
   2. Spectroscopy helpers (McCumber, Fuchtbauer-Ladenburg)
-  3. Local steady-state populations (two- and three-level ions, pairs, clusters, upconversion)
+  3. Local steady-state populations (two- and three-level ions, ion pairs and m-ion clusters,
+     upconversion)
   4. Channel tables and the z-resolved steady state (SciPy solve_ivp and solve_bvp)
   5. Lumped two-level reservoir of the note (exact closure, eqs. (5)-(24))
   6. Reservoir dynamics (eq. (8) in time)
@@ -50,8 +53,12 @@ def note_example_params():
       C_up                  homogeneous cooperative upconversion coefficient (m^3/s)
       sigma_p_esa           pump excited-state absorption cross section (m^2)
       esa_level             level the pump ESA starts from (2 or 3)
-      k_pair                fraction of ions in pairs that quench when both are excited
-      k_cluster             fraction of ions that absorb but never emit
+      n_pairs               fraction of all ions in pairs: at most one ion of a pair is excited,
+                            and a photon absorbed by its partner is lost (pair-induced quenching)
+      n_cluster             fraction of all ions in clusters of m_cluster ions, with the same
+                            rule: every ground-state ion absorbs, at most one ion is excited
+      m_cluster             ions per cluster; np.inf makes the clustered ions optically inactive
+                            absorbers that are never excited
 
     A high-index-contrast correction of the modal gain (group index over material index)
     belongs inside Gamma_j, so that the same factor enters the rates and the propagation.
@@ -60,7 +67,7 @@ def note_example_params():
                 tau_2=3.0e-3, Gamma_p=0.28, Gamma_s=0.28,
                 sigma_pa=3.60e-25, sigma_pe=1.14e-25, sigma_sa=4.78e-25, sigma_se=6.79e-25,
                 alpha_p=0.0, alpha_s=0.0, pump_level=2, tau_32=0.0, C_up=0.0,
-                sigma_p_esa=0.0, esa_level=2, k_pair=0.0, k_cluster=0.0)
+                sigma_p_esa=0.0, esa_level=2, n_pairs=0.0, n_cluster=0.0, m_cluster=np.inf)
 
 
 def pump_980_params(tau_32=20e-6):
@@ -177,27 +184,48 @@ def single_ion_fractions(W12, W21, W13, W31, prm):
     return n1, n2, n3
 
 
-def pair_excited_fraction(W_up, W21):
-    """Fraction of ion pairs holding one excitation. A second excitation quenches at once,
-    so pairs have two states: 00 -> 10 at 2 W_up, 10 -> 00 at W21."""
-    return 2.0*W_up/(2.0*W_up + W21)
+def quenched_excited_fraction(W_a, W21, m):
+    """Excited fraction per ion in pairs (m = 2) or m-ion clusters, which hold at most one
+    excitation: a cluster without one is excited at m W_a (any of its m ions absorbs) and
+    relaxes at W21, while a photon absorbed by a cluster that already holds one is lost.
+    The excited clusters are m W_a/(m W_a + W21) of all, so each ion is excited with
+    probability W_a/(m W_a + W21); m = inf gives 0 (optically inactive clusters)."""
+    W_a = np.asarray(W_a, float)
+    if np.isinf(m):
+        return np.zeros_like(W_a)
+    return W_a/(m*W_a + W21)
 
 
 def level_fractions(W12, W21, W13, W31, prm):
-    """Level fractions f1, f2, f3 averaged over single, paired and clustered ions.
+    """Level fractions f1, f2, f3 averaged over isolated, paired and clustered ions.
 
-    Singles follow single_ion_fractions. Pairs (fraction k_pair of all ions) have one ion
-    excited with probability x/2 per ion, relaxing through level 3 instantly. Clusters
-    (fraction k_cluster) stay in level 1 and only absorb.
+    Isolated ions (fraction 1 - n_pairs - n_cluster) follow single_ion_fractions. Ions in pairs
+    (fraction n_pairs) and in clusters of m_cluster ions (fraction n_cluster) hold at most one
+    excitation per pair or cluster (quenched_excited_fraction); all their other ions stay in
+    level 1 and absorb. Pumping into level 3 of a paired or clustered ion relaxes to level 2
+    at once.
     """
     n1, n2, n3 = single_ion_fractions(W12, W21, W13, W31, prm)
-    k_pair, k_cluster = prm["k_pair"], prm["k_cluster"]
-    k_single = 1.0 - k_pair - k_cluster
-    x = pair_excited_fraction(W12 + W13, W21)
-    f1 = k_single*n1 + k_pair*(1.0 - 0.5*x) + k_cluster
-    f2 = k_single*n2 + k_pair*0.5*x
-    f3 = k_single*n3
+    n_pairs, n_cluster = prm["n_pairs"], prm["n_cluster"]
+    n_single = 1.0 - n_pairs - n_cluster
+    W_a = W12 + W13
+    x_pair = quenched_excited_fraction(W_a, W21, 2.0)
+    x_cluster = quenched_excited_fraction(W_a, W21, prm["m_cluster"])
+    f1 = n_single*n1 + n_pairs*(1.0 - x_pair) + n_cluster*(1.0 - x_cluster)
+    f2 = n_single*n2 + n_pairs*x_pair + n_cluster*x_cluster
+    f3 = n_single*n3
     return f1, f2, f3
+
+
+def quenched_residual_loss(sigma_a, sigma_e, Gamma, N0, n_q, m):
+    """Unbleachable loss (1/m) that ions in pairs (m = 2) or m-ion clusters, a fraction n_q of
+    all ions, keep under one strong field of cross sections sigma_a, sigma_e:
+    Gamma n_q N0 (m - 1) sigma_a^2/(m sigma_a + sigma_e). Isolated ions bleach to
+    transparency. m = inf gives Gamma n_q N0 sigma_a, the passive loss of inactive clusters."""
+    m = np.asarray(m, float)
+    finite = np.where(np.isinf(m), 1.0, m)
+    loss = Gamma*n_q*N0*(finite - 1.0)*sigma_a**2/(finite*sigma_a + sigma_e)
+    return np.where(np.isinf(m), Gamma*n_q*N0*sigma_a, loss)
 
 
 # ----------------------------------------------------------------------------------------
@@ -291,9 +319,9 @@ def net_gain(f1, f2, f3, ch, prm):
     """Net coefficient k = gamma - alpha (1/m), ASE source (W/m) and active gain gamma (1/m)
     for every channel of table ch.
 
-        gamma_j = Gamma_j N0 (sigma_je f_upper - sigma_ja f1) - Gamma_j N0 sigma_esa f_esa
+        gamma = Gamma N0 (sigma_e f_upper - sigma_a f1) - Gamma N0 sigma_esa f_esa
 
-    The first term is eq. (4) of the note. f_upper is f2, or f3 for a three-level pump.
+    The first term is the note's g_lambda(z), eq. (4). f_upper is f2, or f3 for a three-level pump.
     ESA is a pure pump loss: the excited ion relaxes back to the level it started from.
     """
     GN = (ch["Gamma"]*prm["N0"])[:, None]

@@ -5,7 +5,7 @@ Run with the Anaconda interpreter (about a minute):
     python replicate_note.py
 
 It prints the tables of the note's Section 8 next to the values reported there, and writes
-six figures to ./figures (600 dpi PNG and PDF, named replicate_note_*):
+seven figures to ./figures (600 dpi PNG and PDF, named replicate_note_*):
   exact_reduction     co-, counter- and bidirectional pumping give different inversion
                       profiles but the same gain, and the pump-gain relation (6) holds
   straight_line       the diagnostic P_s,out against chi (eq. (2)), its curvature set by r,
@@ -14,6 +14,7 @@ six figures to ./figures (600 dpi PNG and PDF, named replicate_note_*):
   universal_r         P_s,sat^{1/2}/P_s,sat^slope (eq. (18)) and the peak fit error against r
   passive_loss        10 dB/m: co- against counter-pumping at identical G0, and eq. (24)
   beyond_ideal        upconversion, paired ions and ASE: the closure fails, the diagnostic stays
+  clusters            ion pairs and m-ion clusters (Section 10): the loss no pump bleaches, and G0
 All values are for the note's illustrative waveguide (Section 8).
 """
 from pathlib import Path
@@ -23,7 +24,7 @@ import matplotlib
 matplotlib.use("Agg")
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.ticker import LogFormatterMathtext
+from matplotlib.ticker import LogFormatterMathtext, NullFormatter, ScalarFormatter
 from scipy.optimize import minimize_scalar
 
 import erbium_gain_core as core
@@ -253,7 +254,7 @@ def figure_saturation_scaling():
     ax_g.plot(mW, core.db(ss["G0"]), color=COLORS["primary"], linewidth=LINEWIDTH["primary"],
               label=r"(a) $G_0$")
     ax_g.axhline(core.db(np.exp(NC["g_inf"])), color=COLORS["annotation"], linestyle=DASHED,
-                 linewidth=LINEWIDTH["reference"], label=r"(a) $e^{g_\infty}$, bleaching limit")
+                 linewidth=LINEWIDTH["reference"], label=r"(a) $e^{\mathcal{G}_\infty}$, bleaching limit")
     ax_o.plot(mW, 1e3*ss["K_s0"], color=COLORS["primary"], linewidth=LINEWIDTH["primary"],
               label=r"(b) $K_{\rm s,0}$, restoring slope")
     ax_o.plot(mW, 1e3*W_half, color=COLORS["warm_accent"], linewidth=LINEWIDTH["primary"],
@@ -422,13 +423,13 @@ def figure_beyond_ideal(P_Sigma=0.150):
     """Upconversion, paired ions and ASE break the closure; the diagnostic still applies."""
     cases = [("Ideal two-level", PRM, None, COLORS["primary"]),
              ("Upconversion", dict(PRM, C_up=3e-24), None, COLORS["warm_accent"]),
-             ("Paired ions", dict(PRM, k_pair=0.1), None, COLORS["cool_accent"]),
+             ("Paired ions", dict(PRM, n_pairs=0.1), None, COLORS["cool_accent"]),
              ("ASE", PRM, core.lumped_ase_band(PRM), COLORS["purple_accent"])]
     fig, (ax_w, ax_e), notes_ax = create_panels(2, axes_size=(2.9, 2.2), panel_size=1.35, side="bottom")
     ax_w.plot([0.0, 0.62], [0.0, 0.62/0.5], color=COLORS["neutral"], linestyle=DASHED,
               linewidth=LINEWIDTH["reference"], label="Rational law (chord)")
     lines = [rf"Co-pumped, lossless, $P_{{\rm p,\Sigma}}$ = {P_Sigma*1e3:g} mW",
-             r"$C_{\rm up} = 3 \times 10^{-24}$ m$^3$/s; $k_{\rm pair}$ = 0.1; ASE: 40 nm, 2 pol.",
+             r"$C_{\rm up} = 3 \times 10^{-24}$ m$^3$/s; $n_{\rm pairs}$ = 0.1; ASE: 40 nm, 2 pol.",
              r"$G_0$ (dB) / $P_{\rm s,sat}^{1/2}$ (µW) / peak error (dB):"]
     identity = 0.0
     for label, prm, ase, color in cases:
@@ -461,6 +462,88 @@ def figure_beyond_ideal(P_Sigma=0.150):
     return fig
 
 
+def figure_clusters(n_q=0.1):
+    """Ion pairs and m-ion clusters (note Section 10): the loss that no pump bleaches, against
+    m, and the small-signal gain against pump power for several m."""
+    p = PRM
+    to_db = 10.0*np.log10(np.e)                      # power coefficient 1/m -> dB/m
+    dotted = (0, (1, 1.5))
+
+    def pump_formula(m):
+        """Pump absorption left under a strong pump: eq. (28) with the pump cross sections."""
+        return core.quenched_residual_loss(p["sigma_pa"], p["sigma_pe"], p["Gamma_p"], p["N0"], n_q, m)
+
+    def signal_formula(m):
+        """Signal loss of the clustered ions under a strong pump alone, eq. (29)."""
+        x = p["sigma_pa"]/(np.asarray(m, float)*p["sigma_pa"] + p["sigma_pe"])
+        return n_q*p["Gamma_s"]*p["N0"]*(p["sigma_sa"]*(1.0 - x) - p["sigma_se"]*x)
+
+    def model(m, phi=1e33):
+        """The same two losses from the model populations of clustered ions alone."""
+        prm = dict(p, n_cluster=1.0, m_cluster=m)
+        f1, f2, _ = core.level_fractions(np.array([p["sigma_pa"]*phi]),
+                                         np.array([p["sigma_pe"]*phi + 1.0/p["tau_2"]]),
+                                         np.zeros(1), np.zeros(1), prm)
+        return (n_q*p["Gamma_p"]*p["N0"]*(p["sigma_pa"]*f1[0] - p["sigma_pe"]*f2[0]),
+                n_q*p["Gamma_s"]*p["N0"]*(p["sigma_sa"]*f1[0] - p["sigma_se"]*f2[0]))
+
+    m_line = np.geomspace(2.0, 100.0, 200)
+    m_mark = np.array([2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 100], float)
+    marks = np.array([model(m) for m in m_mark])
+    gap = np.max(np.abs(marks - np.column_stack([pump_formula(m_mark), signal_formula(m_mark)])))
+
+    fig, (ax_l, ax_g), notes_ax = create_panels(2, axes_size=(2.9, 2.2), panel_size=1.75, side="bottom")
+    for formula, column, color, label, passive in (
+            (pump_formula, 0, COLORS["brown_accent"], "(a) pump absorption left, eq. (28)",
+             p["Gamma_p"]*p["sigma_pa"]),
+            (signal_formula, 1, COLORS["grey_accent"], "(a) signal loss, eq. (29)",
+             p["Gamma_s"]*p["sigma_sa"])):
+        ax_l.plot(m_line, to_db*formula(m_line), color=color, linewidth=LINEWIDTH["primary"], label=label)
+        ax_l.plot(m_mark, to_db*marks[:, column], "o", color=color, **OPEN)
+        ax_l.axhline(to_db*n_q*p["N0"]*passive, color=color, linewidth=1.0, linestyle=dotted)
+    ax_l.plot([], [], "o", color=COLORS["neutral"], label="(a) model populations", **OPEN)
+    ax_l.plot([], [], color=COLORS["neutral"], linewidth=1.0, linestyle=dotted,
+              label=r"(a) $m \to \infty$: inactive clusters")
+    ax_l.axhline(0.0, color=COLORS["annotation"], linewidth=0.8)
+    ax_l.set_xscale("log")
+    ax_l.set_xticks([2, 5, 10, 20, 50, 100])
+    ax_l.xaxis.set_major_formatter(ScalarFormatter())
+    ax_l.xaxis.set_minor_formatter(NullFormatter())
+    ax_l.set_xlim(2.0, 100.0)
+    ax_l.set_xlabel(r"Ions per cluster, $m$")
+    ax_l.set_ylabel("Loss under a strong pump (dB/m)")
+
+    pumps = np.geomspace(5e-3, 2.0, 50)
+    ideal = core.solve_z(p, np.zeros(1), pumps, 0.0)
+    ax_g.plot(1e3*pumps, core.db(ideal["G"][0]), color=COLORS["neutral"], linestyle=DASHED,
+              linewidth=LINEWIDTH["reference"], label="(b) no clusters")
+    gains = []
+    for m, color, label in [(2, COLORS["primary"], r"(b) $m$ = 2 (pairs)"),
+                            (3, COLORS["teal_accent"], r"(b) $m$ = 3"),
+                            (5, COLORS["cool_accent"], r"(b) $m$ = 5"),
+                            (10, COLORS["purple_accent"], r"(b) $m$ = 10"),
+                            (np.inf, COLORS["warm_accent"], r"(b) $m \to \infty$ (inactive)")]:
+        G0 = core.db(core.solve_z(dict(p, n_cluster=n_q, m_cluster=m), np.zeros(1), pumps, 0.0)["G"][0])
+        gains.append(G0[-1])
+        ax_g.plot(1e3*pumps, G0, color=color, linewidth=LINEWIDTH["primary"], label=label)
+    log_axis(ax_g, "x")
+    ax_g.set_xlabel(r"Launched pump, $P_{\rm p,\Sigma}$ (mW)")
+    ax_g.set_ylabel(r"Small-signal gain, $G_0$ (dB)")
+    lines = [rf"$n_{{\rm cluster}}$ = {n_q:g} of the ions, waveguide of Section 8.1",
+             "(a) strong 1480 nm pump; (b) co-pumped, lossless, no ASE",
+             rf"(b) $G_0$ at 2 W: {core.db(ideal['G'][0, -1]):.1f} dB without clusters;",
+             "     " + ", ".join(f"{g:.1f}" for g in gains) + r" dB for $m$ = 2, 3, 5, 10, $\infty$"]
+    label_panels([ax_l, ax_g])
+    add_notes(ax_l, notes_ax, lines, side="right", ncol=2,   # notes under the legend
+              handles_labels=shared_handles([ax_l, ax_g]))
+    print(f"  n_cluster = {n_q}, strong pump: pump loss {to_db*pump_formula(2.0):.3f} dB/m (m = 2), "
+          f"{to_db*pump_formula(np.inf):.3f} dB/m (m -> inf); signal loss {to_db*signal_formula(2.0):+.3f} dB/m "
+          f"(m = 2), {to_db*signal_formula(np.inf):.3f} dB/m (m -> inf); model against formulas "
+          f"{to_db*gap:.1e} dB/m; G0 at 2 W: {core.db(ideal['G'][0, -1]):.2f} dB without clusters, "
+          + ", ".join(f"{g:.2f}" for g in gains) + " dB", flush=True)
+    return fig
+
+
 def main():
     configure_plot_style()
     start = time.perf_counter()
@@ -473,7 +556,8 @@ def main():
                        ("saturation_scaling", figure_saturation_scaling),
                        ("universal_r", figure_universal_r),
                        ("passive_loss", lambda: figure_passive_loss(loss[0.150])),
-                       ("beyond_ideal", figure_beyond_ideal)]:
+                       ("beyond_ideal", figure_beyond_ideal),
+                       ("clusters", figure_clusters)]:
         t0 = time.perf_counter()
         export_figure(make(), OUT / f"replicate_note_{name}")
         print(f"replicate_note_{name}: {time.perf_counter() - t0:.1f} s", flush=True)

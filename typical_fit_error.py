@@ -9,10 +9,11 @@ Run with the Anaconda interpreter (about eight minutes on one core for all figur
 The device is the 17 cm waveguide of the scratch notebook ErbiumGain1D.ipynb (its cell 3),
 with the 1480/1550 nm cross sections of the note's Section 8: Gamma_p = Gamma_s = 0.30,
 N0 = 3.25e26 m^-3, A_N = 3 um^2, tau_2 = 3 ms, 6 dB/m background loss at both wavelengths,
-10 % of the ions in quenching pairs, 5 % in clusters, one 43 nm ASE band in both
-polarizations, and 250 mW of pump launched on chip from each end (350 mW in the fibre behind a
-1.5 dB facet). Gains and powers are on chip. Fibre-to-fibre values follow from Section 7.1 of
-the note: subtract both facet losses from the gain and add the input facet loss to P_s,sat.
+n_pairs = 0.10 of the ions in quenching pairs, n_cluster = 0.05 in optically inactive
+clusters (m_cluster = inf), one 43 nm ASE band in both polarizations, and 250 mW of pump
+launched on chip from each end (350 mW in the fibre behind a 1.5 dB facet). Gains and powers
+are on chip. Fibre-to-fibre values follow from Section 7.1 of the note: subtract both facet
+losses from the gain and add the input facet loss to P_s,sat.
 
 Two rational fits G0/(1 + P_s,in/P_s,sat) are compared with the z-resolved model at the same
 input power. The error is fit minus model in dB, the note's Delta_dB:
@@ -77,7 +78,7 @@ def device(loss_db_per_m=6.0, ions="typical", **changes):
     prm = core.note_example_params()
     prm.update(L=0.17, A_N=3.0e-12, Gamma_p=0.30, Gamma_s=0.30)
     if ions == "typical":
-        prm.update(k_pair=0.10, k_cluster=0.05)
+        prm.update(n_pairs=0.10, n_cluster=0.05)
     alpha = float(core.db_per_m_to_alpha(loss_db_per_m))
     prm.update(alpha_p=alpha, alpha_s=alpha)
     prm.update(changes)
@@ -468,7 +469,7 @@ MATERIAL_SWEEPS = [
      [0.5e26, 0.75e26, 1.0e26, 1.25e26, 1.5e26, 2.0e26, 2.5e26, 3.25e26, 4.0e26, 4.5e26, 5.0e26], 1e-26, 3.25e26,
      lambda x, loss: (device(loss, N0=x), P_TYP), False),
     ("Ions in pairs (%)", [0.0, 0.04, 0.07, 0.10, 0.14, 0.18, 0.24, 0.30], 1e2, 0.10,
-     lambda x, loss: (device(loss, k_pair=x), P_TYP), False),
+     lambda x, loss: (device(loss, n_pairs=x), P_TYP), False),
     (r"Pump overlap $\Gamma_{\rm p}$ ($\Gamma_{\rm s}$ = 0.30)", [0.10, 0.18, 0.24, 0.30, 0.40, 0.50, 0.62, 0.75],
      1.0, 0.30, lambda x, loss: (device(loss, Gamma_p=x), P_TYP), False)]
 

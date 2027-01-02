@@ -62,7 +62,7 @@ def case_ase(case, prm):
 def is_ideal_two_level(prm, ase):
     """True when the lumped reduction of the note applies: exactly without passive loss,
     and through the mean-profile closure with it."""
-    return (ase is None and prm["C_up"] == 0 and prm["k_pair"] == 0 and prm["k_cluster"] == 0
+    return (ase is None and prm["C_up"] == 0 and prm["n_pairs"] == 0 and prm["n_cluster"] == 0
             and prm["sigma_p_esa"] == 0 and (prm["pump_level"] == 2 or prm["tau_32"] == 0))
 
 
@@ -204,7 +204,7 @@ def figure_gain_vs_pump(case, prm):
         ax_g.plot(1e3*pumps[::3], core.db(ss["G0"]), "o", **marker)
         ax_r.plot(1e3*pumps[::3], ss["P_p_out_0"]/pumps[::3], "o", **marker)
         ax_g.axhline(core.db(np.exp(nc["g_inf"])), color=COLORS["annotation"], linestyle=DASHED,
-                     linewidth=LINEWIDTH["reference"], label=r"Bleaching limit, $g_\infty$")
+                     linewidth=LINEWIDTH["reference"], label=r"Bleaching limit, $\mathcal{G}_\infty$")
     for ax in (ax_g, ax_r):
         log_x(ax)
         ax.set_xlabel(r"Launched pump, $P_{\rm p,\Sigma}$ (mW)")
