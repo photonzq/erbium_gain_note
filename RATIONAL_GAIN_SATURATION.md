@@ -55,14 +55,14 @@ Throughout the note, subscript $\lambda \in \{\mathrm p, \mathrm s\}$ labels the
 |---|---|---|
 | $N_1(x,y,z,t)$, $N_2(x,y,z,t)$ | $\mathrm{m^{-3}}$ | Ground-manifold (${}^4I_{15/2}$) and upper-manifold (${}^4I_{13/2}$) $\mathrm{Er^{3+}}$ ion concentrations |
 | $N(x,y) = N_1 + N_2 = N_0 w(x,y)$ | $\mathrm{m^{-3}}$ | Total $\mathrm{Er^{3+}}$ concentration profile, with peak density $N_0$ and shape $0 \le w(x,y) \le 1$ ($\max w = 1$) |
-| $f_1(z,t) = 1 - f$, $f_2(z,t) \equiv f(z,t)$ | — | Cross-sectional ground and excited fractional populations ($f_1 + f_2 = 1$, $0 \le f \le 1$) |
+| $n_1(z,t) = 1 - n$, $n_2(z,t) \equiv n(z,t)$ | — | Cross-sectional ground and excited fractional populations ($n_1 + n_2 = 1$, $0 \le n \le 1$) |
 | $n_{\rm pairs}$, $n_{\rm cluster}$, $m$ | — | Fractions of all ions in pairs and in clusters, and the number of ions per cluster (Section 10); $m \to \infty$ makes the clustered ions optically inactive |
 | $N_{1,\rm s}$, $N_{2,\rm s}$; $N_{1,\rm p}$, $N_{2,\rm p}$; $N_{1,\rm c}$, $N_{2,\rm c}$ | $\mathrm{m^{-3}}$ | Isolated (single) ions in the ground and excited manifolds; pairs and clusters holding no and one excited ion (Section 10) |
-| $N_0' = (1 - n_{\rm cluster})N_0$ | $\mathrm{m^{-3}}$ | Concentration of optically active ions when the clustered ions are inactive ($m \to \infty$) |
-| $\bar f(t) = \dfrac{1}{L}\displaystyle\int_0^L f(z,t)\,\mathrm d z$ | — | Length-averaged excited-state fraction across the doped section ($0 \le \bar f \le 1$) |
+| $N_0' = (1 - n_{\rm cluster})N_0$ | $\mathrm{m^{-3}}$ | Concentration of optically active ions when the clustered ions are inactive ($m \to \infty$); the excited fraction of the active ions is then $n_2/(1 - n_{\rm cluster})$ |
+| $\bar n(t) = \dfrac{1}{L}\displaystyle\int_0^L n(z,t)\,\mathrm d z$ | — | Length-averaged excited-state fraction across the doped section ($0 \le \bar n \le 1$) |
 | $\langle v\rangle = \dfrac{1}{L}\displaystyle\int_0^L v(z)\,\mathrm d z$ | units of $v$ | Longitudinal spatial average of any axial profile $v(z)$ (e.g., $\langle P_{\rm p}\rangle$, $\langle P_{\rm s}^+\rangle$ in Section 7) |
 | $F(\xi) = \displaystyle\int_0^1 e^{\xi\zeta}\,\mathrm d\zeta = \dfrac{e^\xi - 1}{\xi}$ | — | Exponential spatial-average factor ($F(0) = 1$, $F'(\xi) = [e^\xi - F(\xi)]/\xi$, $F'(0) = 1/2$) |
-| $\mathcal N_2(t) = N_0 A_N L\bar f(t)$ | — | Total number of excited $\mathrm{Er^{3+}}$ ions in the entire doped volume |
+| $\mathcal N_2(t) = N_0 A_N L\bar n(t)$ | — | Total number of excited $\mathrm{Er^{3+}}$ ions in the entire doped volume |
 
 ### Geometry, modal profiles, spectroscopy, and rates
 
@@ -74,7 +74,7 @@ Throughout the note, subscript $\lambda \in \{\mathrm p, \mathrm s\}$ labels the
 | $\Gamma_\lambda = \iint \psi_\lambda(x,y)\,w(x,y)\,\mathrm d x\,\mathrm d y$ | — | **Transverse modal overlap (confinement) factor** with the dopant profile ($0 \le \Gamma_\lambda \le 1$; times $n_{\rm g}/n_{\rm A}$ in high-index-contrast waveguides, Section 1.3) |
 | $\nu_\lambda$; $\lambda_{\rm p}$, $\lambda_{\rm s}$; $q = \nu_{\rm s}/\nu_{\rm p} = \lambda_{\rm p}/\lambda_{\rm s}$ | $\mathrm{Hz}$; $\mathrm{m}$; — | Optical frequency of channel $\lambda$, vacuum wavelengths of pump and signal, and quantum-defect photon-energy ratio |
 | $\sigma_{\lambda,\rm a}$, $\sigma_{\lambda,\rm e}$, $\Sigma_\lambda = \sigma_{\lambda,\rm a} + \sigma_{\lambda,\rm e}$ | $\mathrm{m^2}$ | Effective absorption cross section, stimulated-emission cross section, and their sum |
-| $\phi_\lambda(z,t) = \Gamma_\lambda(P_\lambda^+ + P_\lambda^-)/(h\nu_\lambda A_N)$ | $\mathrm{m^{-2}\,s^{-1}}$ | Dopant-averaged photon flux density driving the cross-sectional population $f(z,t)$ |
+| $\phi_\lambda(z,t) = \Gamma_\lambda(P_\lambda^+ + P_\lambda^-)/(h\nu_\lambda A_N)$ | $\mathrm{m^{-2}\,s^{-1}}$ | Dopant-averaged photon flux density driving the cross-sectional population $n(z,t)$ |
 | $\tau_2$, $\tau_{\rm rec} = E_{\rm sat}/K_{\rm s,0}$ | $\mathrm{s}$ | Intrinsic pump-off upper-state lifetime and pump-accelerated small-signal gain recovery time |
 | $\Gamma_{21} = 1/\tau_2$ | $\mathrm{s^{-1}}$ | Spontaneous decay rate of the upper manifold (Section 10) |
 
@@ -82,7 +82,7 @@ Throughout the note, subscript $\lambda \in \{\mathrm p, \mathrm s\}$ labels the
 
 | Symbol | Units | Definition |
 |---|---|---|
-| $g_\lambda(z,t) = \Gamma_\lambda N_0[\Sigma_\lambda f(z,t) - \sigma_{\lambda,\rm a}]$ | $\mathrm{m^{-1}}$ | **Local active ($\mathrm{Er^{3+}}$-only) modal power gain coefficient** (Eq. (4); $g_{\rm p} < 0$ is active pump absorption) |
+| $g_\lambda(z,t) = \Gamma_\lambda N_0[\Sigma_\lambda n(z,t) - \sigma_{\lambda,\rm a}]$ | $\mathrm{m^{-1}}$ | **Local active ($\mathrm{Er^{3+}}$-only) modal power gain coefficient** (Eq. (4); $g_{\rm p} < 0$ is active pump absorption) |
 | $\alpha_{{\rm Er},\lambda} = \Gamma_\lambda N_0\sigma_{\lambda,\rm a}$, $g_\lambda^* = \Gamma_\lambda N_0\sigma_{\lambda,\rm e}$ | $\mathrm{m^{-1}}$ | Giles unpumped active absorption coefficient and full-inversion active gain coefficient |
 | $\alpha_\lambda$, $\ell_\lambda = \alpha_\lambda L$ | $\mathrm{m^{-1}}$, $\mathrm{Np}$ | **Passive** background power-attenuation coefficient and single-pass passive loss depth (Section 7) |
 | $a_\lambda = L\Gamma_\lambda N_0\sigma_{\lambda,\rm a}$, $b_\lambda = L\Gamma_\lambda N_0\Sigma_\lambda$ | $\mathrm{Np}$ (—) | Single-pass active ground-state absorption depth and summed cross-section depth |
@@ -115,12 +115,12 @@ Throughout the note, subscript $\lambda \in \{\mathrm p, \mathrm s\}$ labels the
 
 ### 1.1 Spectroscopic basis and waveguide versus fiber regimes
 
-Amplification of $1.53\text{--}1.60\ \mathrm{\mu m}$ light in $\mathrm{Er^{3+}}$-doped glasses and crystals occurs between the Stark-split sublevels of the metastable first excited manifold ${}^4I_{13/2}$ (upper-state lifetime $\tau_2 \sim 2\text{--}11\ \mathrm{ms}$) and the ground manifold ${}^4I_{15/2}$. At room temperature, fast (picosecond-scale) phonon-assisted intramanifold thermalization maintains a quasi-thermal Boltzmann distribution within each manifold. As established in the Giles–Desurvire model, the transition at each optical frequency $\nu_\lambda$ is then characterized by effective absorption and stimulated-emission cross sections $\sigma_{\lambda,\rm a}$ and $\sigma_{\lambda,\rm e}$ together with a single upper-manifold fractional population $f \in [0, 1]$.
+Amplification of $1.53\text{--}1.60\ \mathrm{\mu m}$ light in $\mathrm{Er^{3+}}$-doped glasses and crystals occurs between the Stark-split sublevels of the metastable first excited manifold ${}^4I_{13/2}$ (upper-state lifetime $\tau_2 \sim 2\text{--}11\ \mathrm{ms}$) and the ground manifold ${}^4I_{15/2}$. At room temperature, fast (picosecond-scale) phonon-assisted intramanifold thermalization maintains a quasi-thermal Boltzmann distribution within each manifold. As established in the Giles–Desurvire model, the transition at each optical frequency $\nu_\lambda$ is then characterized by effective absorption and stimulated-emission cross sections $\sigma_{\lambda,\rm a}$ and $\sigma_{\lambda,\rm e}$ together with a single upper-manifold fractional population $n \in [0, 1]$.
 
 Two standard pumping schemes fit directly into the same two-level framework:
 
-- **In-band 1480 nm pumping (${}^4I_{15/2} \to {}^4I_{13/2}$):** The pump excites the upper Stark sublevels of ${}^4I_{13/2}$ directly. Both pump absorption and stimulated pump emission are nonzero ($\sigma_{\rm p,a} > 0$, $\sigma_{\rm p,e} > 0$), which limits the maximum achievable local inversion fraction to $f_{\max} = \sigma_{\rm p,a}/(\sigma_{\rm p,a} + \sigma_{\rm p,e}) < 1$.
-- **980 nm pumping (${}^4I_{15/2} \to {}^4I_{11/2} \to {}^4I_{13/2}$):** All equations below apply verbatim on setting $\sigma_{\rm p,e} = 0$ (so $f_{\max} = 1$), provided the ${}^4I_{11/2}$ population stays negligible. That requires the pump excitation rate per ion to be much smaller than the ${}^4I_{11/2} \to {}^4I_{13/2}$ relaxation rate, and pump excited-state absorption from ${}^4I_{11/2}$ to be negligible. In high-phonon-energy hosts such as silica, multiphonon relaxation from ${}^4I_{11/2}$ takes microseconds, much faster than $\tau_2$ and typical stimulated rates. In hosts with lower phonon energies the ${}^4I_{11/2}$ level lives longer, so check the condition against the measured ${}^4I_{11/2}$ lifetime of the host (for example $\mathrm{Al_2O_3}$, $\mathrm{Ta_2O_5}$, $\mathrm{TeO_2}$, or $\mathrm{LiNbO_3}$) at the intended pump rate.
+- **In-band 1480 nm pumping (${}^4I_{15/2} \to {}^4I_{13/2}$):** The pump excites the upper Stark sublevels of ${}^4I_{13/2}$ directly. Both pump absorption and stimulated pump emission are nonzero ($\sigma_{\rm p,a} > 0$, $\sigma_{\rm p,e} > 0$), which limits the maximum achievable local inversion fraction to $n_{\max} = \sigma_{\rm p,a}/(\sigma_{\rm p,a} + \sigma_{\rm p,e}) < 1$.
+- **980 nm pumping (${}^4I_{15/2} \to {}^4I_{11/2} \to {}^4I_{13/2}$):** All equations below apply verbatim on setting $\sigma_{\rm p,e} = 0$ (so $n_{\max} = 1$), provided the ${}^4I_{11/2}$ population stays negligible. That requires the pump excitation rate per ion to be much smaller than the ${}^4I_{11/2} \to {}^4I_{13/2}$ relaxation rate, and pump excited-state absorption from ${}^4I_{11/2}$ to be negligible. In high-phonon-energy hosts such as silica, multiphonon relaxation from ${}^4I_{11/2}$ takes microseconds, much faster than $\tau_2$ and typical stimulated rates. In hosts with lower phonon energies the ${}^4I_{11/2}$ level lives longer, so check the condition against the measured ${}^4I_{11/2}$ lifetime of the host (for example $\mathrm{Al_2O_3}$, $\mathrm{Ta_2O_5}$, $\mathrm{TeO_2}$, or $\mathrm{LiNbO_3}$) at the intended pump rate.
 
 The one-dimensional rate-and-propagation model below applies equally to single-mode erbium-doped fibers and integrated waveguides, though their physical parameter scales differ substantially:
 
@@ -142,8 +142,8 @@ $$
 
 with no backward-injected signal ($P_{\rm s}^-(L) = 0$, hence $P_{\rm s}^-(z) = 0$ everywhere). The incident pump boundary powers $P_{\rm p}^+(0)$ and $P_{\rm p}^-(L)$ are held fixed. Three assumptions define the baseline analytical model:
 
-1. **Quasi-two-level ions without transverse spatial hole burning.** The active ions occupy two effective manifolds with cross-sectional ground fraction $f_1(z,t) = 1 - f(z,t)$ and excited fraction $f_2(z,t) \equiv f(z,t)$ ($f_1 + f_2 = 1$). Representing each cross section $z$ by a single $f(z,t)$ assumes the inversion is approximately uniform transversely across the doped region. This is exact when both modal intensities are nearly uniform over the doped region (e.g., dopant confined near the mode peak) and an approximation otherwise, because the local pump and signal rates, and hence $f$, then vary across the doped area. Crucially, **both $f(z,t)$ and the optical powers may vary arbitrarily strongly along $z$**.
-2. **Fast optical transit and incoherent counterpropagation.** The single-pass optical transit time $n_{\rm g} L/c$ (tens of picoseconds for centimeter-scale waveguides, up to $\sim 0.15\ \mathrm{\mu s}$ for $30\ \mathrm m$ of fiber) is negligible compared with population response times (microseconds to milliseconds), so at each instant $t$ the optical powers propagate quasi-statically through the instantaneous profile $f(z,t)$. Forward and backward pump waves add incoherently in driving the population.
+1. **Quasi-two-level ions without transverse spatial hole burning.** The active ions occupy two effective manifolds with cross-sectional ground fraction $n_1(z,t) = 1 - n(z,t)$ and excited fraction $n_2(z,t) \equiv n(z,t)$ ($n_1 + n_2 = 1$). Representing each cross section $z$ by a single $n(z,t)$ assumes the inversion is approximately uniform transversely across the doped region. This is exact when both modal intensities are nearly uniform over the doped region (e.g., dopant confined near the mode peak) and an approximation otherwise, because the local pump and signal rates, and hence $n$, then vary across the doped area. Crucially, **both $n(z,t)$ and the optical powers may vary arbitrarily strongly along $z$**.
+2. **Fast optical transit and incoherent counterpropagation.** The single-pass optical transit time $n_{\rm g} L/c$ (tens of picoseconds for centimeter-scale waveguides, up to $\sim 0.15\ \mathrm{\mu s}$ for $30\ \mathrm m$ of fiber) is negligible compared with population response times (microseconds to milliseconds), so at each instant $t$ the optical powers propagate quasi-statically through the instantaneous profile $n(z,t)$. Forward and backward pump waves add incoherently in driving the population.
 3. **Ideal two-level transitions in the baseline reduction.** The only population processes retained in Sections 2–6 are stimulated absorption, stimulated emission, and first-order upper-state relaxation at rate $1/\tau_2$ (spontaneous emission remains part of $1/\tau_2$). Passive background propagation loss is added in Section 7; ASE depletion, excited-state absorption, cooperative upconversion, and pair-induced quenching are omitted from the closed-form equations and summarized in Section 9; Section 10 states the pair and cluster model used in the simulations.
 
 ### 1.3 Transverse overlap, effective doping area, and photon conservation
@@ -156,7 +156,7 @@ A_N = \iint w(x,y)\,\mathrm d x\,\mathrm d y,
 \Gamma_\lambda = \iint \psi_\lambda(x,y)\,w(x,y)\,\mathrm d x\,\mathrm d y.
 $$
 
-With this convention, $N_0 A_N = \iint N(x,y)\,\mathrm d x\,\mathrm d y$ is the exact number of erbium ions per unit length (for uniform core doping, $A_N = A_{\rm core}$ and $\Gamma_\lambda$ is the fraction of mode $\lambda$'s power guided inside the doped core). In high-index-contrast waveguides, the same material gain produces a modal gain larger than this power overlap by the ratio $n_{\rm g}/n_{\rm A}$ of the modal group index to the refractive index of the doped material (Robinson *et al.*); the factor then multiplies $\Gamma_\lambda$ in both the rates and the propagation, so the photon balance below is unchanged. Averaging the local photon flux density $[(P_\lambda^+ + P_\lambda^-)/(h\nu_\lambda)]\psi_\lambda(x,y)$ over the dopant distribution $w(x,y)/A_N$ gives the effective photon flux density driving the cross-sectional population $f(z,t)$:
+With this convention, $N_0 A_N = \iint N(x,y)\,\mathrm d x\,\mathrm d y$ is the exact number of erbium ions per unit length (for uniform core doping, $A_N = A_{\rm core}$ and $\Gamma_\lambda$ is the fraction of mode $\lambda$'s power guided inside the doped core). In high-index-contrast waveguides, the same material gain produces a modal gain larger than this power overlap by the ratio $n_{\rm g}/n_{\rm A}$ of the modal group index to the refractive index of the doped material (Robinson *et al.*); the factor then multiplies $\Gamma_\lambda$ in both the rates and the propagation, so the photon balance below is unchanged. Averaging the local photon flux density $[(P_\lambda^+ + P_\lambda^-)/(h\nu_\lambda)]\psi_\lambda(x,y)$ over the dopant distribution $w(x,y)/A_N$ gives the effective photon flux density driving the cross-sectional population $n(z,t)$:
 
 $$
 \phi_\lambda(z,t) = \frac{P_\lambda^+(z,t) + P_\lambda^-(z,t)}{h\nu_\lambda}
@@ -164,25 +164,25 @@ $$
 = \frac{\Gamma_\lambda\big[P_\lambda^+(z,t) + P_\lambda^-(z,t)\big]}{h\nu_\lambda A_N},
 $$
 
-with $P_{\rm s}^- = 0$. Setting $\Sigma_\lambda = \sigma_{\lambda,\rm a} + \sigma_{\lambda,\rm e}$, stimulated absorption at rate $\sigma_{\lambda,\rm a}(1 - f)\phi_\lambda$ creates excitations while stimulated emission at rate $\sigma_{\lambda,\rm e} f\phi_\lambda$ removes them:
+with $P_{\rm s}^- = 0$. Setting $\Sigma_\lambda = \sigma_{\lambda,\rm a} + \sigma_{\lambda,\rm e}$, stimulated absorption at rate $\sigma_{\lambda,\rm a}(1 - n)\phi_\lambda$ creates excitations while stimulated emission at rate $\sigma_{\lambda,\rm e} n\phi_\lambda$ removes them:
 
 $$
 \begin{aligned}
-\partial_t f(z,t)
-&= -\frac{f(z,t)}{\tau_2}
+\partial_t n(z,t)
+&= -\frac{n(z,t)}{\tau_2}
  + \sum_{\lambda \in \{\mathrm p,\mathrm s\}}
-   \big[\sigma_{\lambda,\rm a}\big(1 - f(z,t)\big) - \sigma_{\lambda,\rm e} f(z,t)\big]\phi_\lambda(z,t)\\
-&= -\frac{f(z,t)}{\tau_2}
+   \big[\sigma_{\lambda,\rm a}\big(1 - n(z,t)\big) - \sigma_{\lambda,\rm e} n(z,t)\big]\phi_\lambda(z,t)\\
+&= -\frac{n(z,t)}{\tau_2}
  + \sum_{\lambda \in \{\mathrm p,\mathrm s\}}
-   \big[\sigma_{\lambda,\rm a} - \Sigma_\lambda f(z,t)\big]\phi_\lambda(z,t).
+   \big[\sigma_{\lambda,\rm a} - \Sigma_\lambda n(z,t)\big]\phi_\lambda(z,t).
 \end{aligned}
 \tag{3}
 $$
 
-Integrating the local active medium gain $N_0 w(x,y)[\Sigma_\lambda f(z,t) - \sigma_{\lambda,\rm a}] = \sigma_{\lambda,\rm e} N_2(x,y,z,t) - \sigma_{\lambda,\rm a} N_1(x,y,z,t)$ against the normalized mode intensity $\psi_\lambda(x,y)$ defines the **local active modal power gain coefficient** $g_\lambda(z,t)$ (in $\mathrm{m^{-1}}$) and the lossless directional power-propagation equations:
+Integrating the local active medium gain $N_0 w(x,y)[\Sigma_\lambda n(z,t) - \sigma_{\lambda,\rm a}] = \sigma_{\lambda,\rm e} N_2(x,y,z,t) - \sigma_{\lambda,\rm a} N_1(x,y,z,t)$ against the normalized mode intensity $\psi_\lambda(x,y)$ defines the **local active modal power gain coefficient** $g_\lambda(z,t)$ (in $\mathrm{m^{-1}}$) and the lossless directional power-propagation equations:
 
 $$
-g_\lambda(z,t) = \Gamma_\lambda N_0\big[\Sigma_\lambda f(z,t) - \sigma_{\lambda,\rm a}\big],
+g_\lambda(z,t) = \Gamma_\lambda N_0\big[\Sigma_\lambda n(z,t) - \sigma_{\lambda,\rm a}\big],
 \qquad
 \partial_z P_\lambda^+ = g_\lambda P_\lambda^+,
 \qquad
@@ -192,15 +192,15 @@ $$
 
 Two sign conventions in (4) are worth noting explicitly:
 
-- **Signal gain vs. pump absorption in $g_\lambda$:** Above signal transparency ($f > \sigma_{\rm s,a}/\Sigma_{\rm s}$), $g_{\rm s}(z,t) > 0$ gives local signal amplification per unit length. Below pump bleaching ($f < \sigma_{\rm p,a}/\Sigma_{\rm p}$), $g_{\rm p}(z,t) < 0$, so $-g_{\rm p}(z,t) > 0$ is the local active pump absorption coefficient (in $\mathrm{m^{-1}}$) due to $\mathrm{Er^{3+}}$. (The local coefficient $g_\lambda$ is in $\mathrm{m^{-1}}$; the calligraphic $\mathcal G$ and $\mathcal G_{\rm p}$ denote the dimensionless length-integrated log gains.)
+- **Signal gain vs. pump absorption in $g_\lambda$:** Above signal transparency ($n > \sigma_{\rm s,a}/\Sigma_{\rm s}$), $g_{\rm s}(z,t) > 0$ gives local signal amplification per unit length. Below pump bleaching ($n < \sigma_{\rm p,a}/\Sigma_{\rm p}$), $g_{\rm p}(z,t) < 0$, so $-g_{\rm p}(z,t) > 0$ is the local active pump absorption coefficient (in $\mathrm{m^{-1}}$) due to $\mathrm{Er^{3+}}$. (The local coefficient $g_\lambda$ is in $\mathrm{m^{-1}}$; the calligraphic $\mathcal G$ and $\mathcal G_{\rm p}$ denote the dimensionless length-integrated log gains.)
 - **Forward vs. backward propagation sign:** In $\partial_z P_\lambda^- = -g_\lambda P_\lambda^-$, a backward wave propagates toward decreasing $z$, so positive gain ($g_\lambda > 0$) makes $P_\lambda^-(z)$ grow as $z$ decreases ($\partial_z P_\lambda^- < 0$), while pump absorption ($g_{\rm p} < 0$) makes $P_{\rm p}^-(z)$ decay as $z$ decreases ($\partial_z P_{\rm p}^- > 0$).
 
-In standard fiber-characterization (Giles) notation, $\alpha_{{\rm Er},\lambda} = \Gamma_\lambda N_0 \sigma_{\lambda,\rm a}$ is the unpumped active absorption coefficient and $g_\lambda^* = \Gamma_\lambda N_0 \sigma_{\lambda,\rm e}$ is the full-inversion gain coefficient (both in $\mathrm{m^{-1}}$), so $g_\lambda = (\alpha_{{\rm Er},\lambda} + g_\lambda^*)f - \alpha_{{\rm Er},\lambda}$.
+In standard fiber-characterization (Giles) notation, $\alpha_{{\rm Er},\lambda} = \Gamma_\lambda N_0 \sigma_{\lambda,\rm a}$ is the unpumped active absorption coefficient and $g_\lambda^* = \Gamma_\lambda N_0 \sigma_{\lambda,\rm e}$ is the full-inversion gain coefficient (both in $\mathrm{m^{-1}}$), so $g_\lambda = (\alpha_{{\rm Er},\lambda} + g_\lambda^*)n - \alpha_{{\rm Er},\lambda}$.
 
 Equations (3) and (4) conserve photons locally at every $z$. Multiplying the $\lambda$-th stimulated term in (3) by the linear ion density $N_0 A_N$ cancels $A_N$ and gives
 
 $$
-N_0 A_N\big(\sigma_{\lambda,\rm a} - \Sigma_\lambda f\big)\frac{\Gamma_\lambda(P_\lambda^+ + P_\lambda^-)}{h\nu_\lambda A_N}
+N_0 A_N\big(\sigma_{\lambda,\rm a} - \Sigma_\lambda n\big)\frac{\Gamma_\lambda(P_\lambda^+ + P_\lambda^-)}{h\nu_\lambda A_N}
 = -g_\lambda\,\frac{P_\lambda^+ + P_\lambda^-}{h\nu_\lambda}
 $$
 
@@ -212,10 +212,10 @@ net excitations created per second per unit length—where $\Gamma_\lambda$ ente
 
 ### 2.1 Pump transmission as an explicit function of signal gain
 
-Define the length-averaged excited fraction $\bar f(t) \in [0, 1]$ and the dimensionless single-pass optical depths $a_\lambda, b_\lambda > 0$:
+Define the length-averaged excited fraction $\bar n(t) \in [0, 1]$ and the dimensionless single-pass optical depths $a_\lambda, b_\lambda > 0$:
 
 $$
-\bar f(t) = \frac{1}{L}\int_0^L f(z,t)\,\mathrm d z,
+\bar n(t) = \frac{1}{L}\int_0^L n(z,t)\,\mathrm d z,
 \qquad
 a_\lambda = L\Gamma_\lambda N_0 \sigma_{\lambda,\rm a},
 \qquad
@@ -225,14 +225,14 @@ $$
 In Giles parameters, $a_\lambda = \alpha_{{\rm Er},\lambda} L$ is the unpumped ground-state absorption depth (in nepers) and $b_\lambda - a_\lambda = g_\lambda^* L$ is the full-inversion gain depth. Integrating $g_\lambda(z,t)$ in (4) over $z \in [0, L]$ gives the accumulated natural-log power gains for signal and pump:
 
 $$
-\mathcal G(t) = \ln G(t) = \int_0^L g_{\rm s}(z,t)\,\mathrm d z = b_{\rm s}\bar f(t) - a_{\rm s},
+\mathcal G(t) = \ln G(t) = \int_0^L g_{\rm s}(z,t)\,\mathrm d z = b_{\rm s}\bar n(t) - a_{\rm s},
 \qquad
-\mathcal G_{\rm p}(t) = \int_0^L g_{\rm p}(z,t)\,\mathrm d z = b_{\rm p}\bar f(t) - a_{\rm p}.
+\mathcal G_{\rm p}(t) = \int_0^L g_{\rm p}(z,t)\,\mathrm d z = b_{\rm p}\bar n(t) - a_{\rm p}.
 $$
 
-Because $0 \le \bar f \le 1$, the signal log gain is physically bounded by $-a_{\rm s} \le \mathcal G \le b_{\rm s} - a_{\rm s}$. Signal transparency ($\mathcal G = 0$, $G = 1$) occurs at $\bar f = a_{\rm s}/b_{\rm s} = \sigma_{\rm s,a}/\Sigma_{\rm s}$.
+Because $0 \le \bar n \le 1$, the signal log gain is physically bounded by $-a_{\rm s} \le \mathcal G \le b_{\rm s} - a_{\rm s}$. Signal transparency ($\mathcal G = 0$, $G = 1$) occurs at $\bar n = a_{\rm s}/b_{\rm s} = \sigma_{\rm s,a}/\Sigma_{\rm s}$.
 
-Crucially, both $\mathcal G(t)$ and $\mathcal G_{\rm p}(t)$ depend on the spatial profile $f(z,t)$ *only* through the same spatial average $\bar f(t)$. Solving the signal relation for $\bar f = (\mathcal G + a_{\rm s})/b_{\rm s}$ and substituting into $\mathcal G_{\rm p}$ eliminates $\bar f$:
+Crucially, both $\mathcal G(t)$ and $\mathcal G_{\rm p}(t)$ depend on the spatial profile $n(z,t)$ *only* through the same spatial average $\bar n(t)$. Solving the signal relation for $\bar n = (\mathcal G + a_{\rm s})/b_{\rm s}$ and substituting into $\mathcal G_{\rm p}$ eliminates $\bar n$:
 
 $$
 \begin{aligned}
@@ -251,7 +251,7 @@ $$
 Two dimensionless parameters govern this coupling:
 
 - $r > 0$ measures how strongly the pump log transmission responds to a change in signal log gain. Notice that $L$ and $N_0$ cancel out of $r$: it depends only on cross sections and modal overlaps.
-- $\mathcal G_\infty$ is the signal log gain at **pump-bleaching transparency** ($\mathcal G_{\rm p} = 0$, corresponding to $\bar f = \sigma_{\rm p,a}/\Sigma_{\rm p}$). We consider an amplifying wavelength pair with $\mathcal G_\infty > 0$, which by (5) holds whenever $\sigma_{\rm p,e}/\sigma_{\rm p,a} < \sigma_{\rm s,e}/\sigma_{\rm s,a}$. For in-band pumping this is guaranteed by McCumber's relation whenever $\lambda_{\rm p} < \lambda_{\rm s}$; for 980 nm pumping ($\sigma_{\rm p,e} = 0$) it holds trivially. (For 980 nm pumping with $\sigma_{\rm p,e} = 0$, $\mathcal G_\infty$ coincides with the full-inversion gain $b_{\rm s} - a_{\rm s} = L\Gamma_{\rm s} N_0 \sigma_{\rm s,e}$; for 1480 nm in-band pumping with $\sigma_{\rm p,e} > 0$, stimulated pump emission caps the limiting gain at $\mathcal G_\infty < b_{\rm s} - a_{\rm s}$.)
+- $\mathcal G_\infty$ is the signal log gain at **pump-bleaching transparency** ($\mathcal G_{\rm p} = 0$, corresponding to $\bar n = \sigma_{\rm p,a}/\Sigma_{\rm p}$). We consider an amplifying wavelength pair with $\mathcal G_\infty > 0$, which by (5) holds whenever $\sigma_{\rm p,e}/\sigma_{\rm p,a} < \sigma_{\rm s,e}/\sigma_{\rm s,a}$. For in-band pumping this is guaranteed by McCumber's relation whenever $\lambda_{\rm p} < \lambda_{\rm s}$; for 980 nm pumping ($\sigma_{\rm p,e} = 0$) it holds trivially. (For 980 nm pumping with $\sigma_{\rm p,e} = 0$, $\mathcal G_\infty$ coincides with the full-inversion gain $b_{\rm s} - a_{\rm s} = L\Gamma_{\rm s} N_0 \sigma_{\rm s,e}$; for 1480 nm in-band pumping with $\sigma_{\rm p,e} > 0$, stimulated pump emission caps the limiting gain at $\mathcal G_\infty < b_{\rm s} - a_{\rm s}$.)
 
 Now integrate the propagation equations (4) across $0 \le z \le L$ at fixed $t$. For the forward waves, $\partial_z \ln P_\lambda^+ = g_\lambda$ integrates directly to $P_{\rm s}^+(L) = P_{\rm s}^+(0)e^{\mathcal G}$ and $P_{\rm p}^+(L) = P_{\rm p}^+(0)e^{\mathcal G_{\rm p}}$. For the backward pump, $\partial_z \ln P_{\rm p}^- = -g_{\rm p}$ gives
 
@@ -264,7 +264,7 @@ $$
 P_{\rm p}^-(0) = P_{\rm p}^-(L)e^{\mathcal G_{\rm p}}.
 $$
 
-Forward and backward pumps therefore experience the **identical single-pass transmission factor** $e^{\mathcal G_{\rm p}} = e^{r(\mathcal G - \mathcal G_\infty)}$, even when $f(z,t)$ is strongly asymmetric along $z$. Summing the exiting pump powers $P_{\rm p,out} = P_{\rm p}^+(L) + P_{\rm p}^-(0)$ yields
+Forward and backward pumps therefore experience the **identical single-pass transmission factor** $e^{\mathcal G_{\rm p}} = e^{r(\mathcal G - \mathcal G_\infty)}$, even when $n(z,t)$ is strongly asymmetric along $z$. Summing the exiting pump powers $P_{\rm p,out} = P_{\rm p}^+(L) + P_{\rm p}^-(0)$ yields
 
 $$
 \boxed{P_{\rm p,out}(\mathcal G) = P_{\rm p,\Sigma} e^{r(\mathcal G - \mathcal G_\infty)}},
@@ -273,15 +273,15 @@ P_{\rm s,out}(\mathcal G) = P_{\rm s,in} e^{\mathcal G}.
 \tag{6}
 $$
 
-Equation (6) retains arbitrarily strong longitudinal pump depletion and holds for any spatial inversion profile under Assumptions 1–3. An immediate physical corollary is that, in the lossless ASE-free two-level model, **co-pumping, counter-pumping, and bidirectional pumping with the same total launched power $P_{\rm p,\Sigma}$ yield the exact same terminal gain $G$ and total pump transmission**, despite producing different internal profiles $f(z)$.
+Equation (6) retains arbitrarily strong longitudinal pump depletion and holds for any spatial inversion profile under Assumptions 1–3. An immediate physical corollary is that, in the lossless ASE-free two-level model, **co-pumping, counter-pumping, and bidirectional pumping with the same total launched power $P_{\rm p,\Sigma}$ yield the exact same terminal gain $G$ and total pump transmission**, despite producing different internal profiles $n(z)$.
 
 <img src="figures/replicate_note_exact_reduction.png" alt="Upper-level profiles, gain curves and pump transmission for co-, counter- and bidirectional pumping, compared with the lumped reduction" width="100%">
 
-**Figure 1.** The exact reduction checked against the $z$-resolved model, for the lossless waveguide of Section 8.1 at $P_{\rm p,\Sigma} = 150\ \mathrm{mW}$. (a) Co-, counter- and bidirectional pumping give different upper-level profiles $f_2(z)$ at $P_{\rm s,in} = P_{\rm s,sat}^{1/2}$, but the same mean $\bar f$. (b) Their gain curves coincide with the lumped curve (11). (c) The pump transmission follows (6) at every signal gain. Drawn by `replicate_note.py` (Section 12).
+**Figure 1.** The exact reduction checked against the $z$-resolved model, for the lossless waveguide of Section 8.1 at $P_{\rm p,\Sigma} = 150\ \mathrm{mW}$. (a) Co-, counter- and bidirectional pumping give different upper-level profiles $n_2(z)$ at $P_{\rm s,in} = P_{\rm s,sat}^{1/2}$, but the same mean $\bar n$. (b) Their gain curves coincide with the lumped curve (11). (c) The pump transmission follows (6) at every signal gain. Drawn by `replicate_note.py` (Section 12).
 
 ### 2.2 Global photon conservation and the scalar gain ODE
 
-The total number of excited erbium ions in the fiber or waveguide is $\mathcal N_2(t) = N_0 A_N \int_0^L f(z,t)\,\mathrm d z = N_0 A_N L\bar f(t)$. Substituting $\bar f = (\mathcal G + a_{\rm s})/b_{\rm s}$ and $b_{\rm s} = L\Gamma_{\rm s} N_0 \Sigma_{\rm s}$, express this stored excitation in signal-photon energy units $h\nu_{\rm s}$:
+The total number of excited erbium ions in the fiber or waveguide is $\mathcal N_2(t) = N_0 A_N \int_0^L n(z,t)\,\mathrm d z = N_0 A_N L\bar n(t)$. Substituting $\bar n = (\mathcal G + a_{\rm s})/b_{\rm s}$ and $b_{\rm s} = L\Gamma_{\rm s} N_0 \Sigma_{\rm s}$, express this stored excitation in signal-photon energy units $h\nu_{\rm s}$:
 
 $$
 \begin{aligned}
@@ -301,7 +301,7 @@ Notice that $N_0$ and $L$ cancel out of both $E_{\rm sat}$ and $P'_{\rm s,sat}$:
 - $E_{\rm sat}$ is the stored energy (in signal-photon units) required per neper ($\Delta \mathcal G = 1$) of log-gain change. Because spontaneous decay acts on the *entire* upper-state population $\mathcal N_2$—including the excitations $E_{\rm sat}a_{\rm s}/(h\nu_{\rm s})$ needed just to bleach the ground-state absorption up to transparency ($\mathcal G = 0$)—the quantity multiplying $E_{\rm sat}$ in (7) is $\mathcal G + a_{\rm s}$, not $\mathcal G$ alone.
 - $P'_{\rm s,sat} = E_{\rm sat}/\tau_2$ is the **intrinsic (cross-sectional) saturation power** of the signal mode: it is the local optical power at which the stimulated transition rate $\Gamma_{\rm s}\Sigma_{\rm s} P'_{\rm s,sat}/(h\nu_{\rm s} A_N)$ equals the spontaneous decay rate $1/\tau_2$. Following standard amplifier notation, the prime distinguishes this local material/waveguide scale $P'_{\rm s,sat}$ (typically fractions of a milliwatt to a few milliwatts, independent of pump power and length) from the *amplifier input* saturation power $P_{\rm s,sat}$ in (1).
 
-To integrate the rate equation (3) over $z \in [0, L]$ without any spatial mean-field approximation (such as $\overline{f P_\lambda} \approx \bar f\,\overline{P_\lambda}$), observe that while the *sum* $P_\lambda^+ + P_\lambda^-$ drives the ions, subtracting the two propagation equations in (4) turns the stimulated product $g_\lambda(P_\lambda^+ + P_\lambda^-)$ into an **exact spatial derivative** of the net power flux $P_\lambda^+ - P_\lambda^-$:
+To integrate the rate equation (3) over $z \in [0, L]$ without any spatial mean-field approximation (such as $\overline{n P_\lambda} \approx \bar n\,\overline{P_\lambda}$), observe that while the *sum* $P_\lambda^+ + P_\lambda^-$ drives the ions, subtracting the two propagation equations in (4) turns the stimulated product $g_\lambda(P_\lambda^+ + P_\lambda^-)$ into an **exact spatial derivative** of the net power flux $P_\lambda^+ - P_\lambda^-$:
 
 $$
 \partial_z\big(P_\lambda^+ - P_\lambda^-\big)
@@ -433,7 +433,7 @@ P_{\rm s,in}(G - 1)
 \tag{10}
 $$
 
-Equation (10) has a transparent physical accounting: compressing the gain by $d$ nepers lowers the mean inversion $\bar f$ by $d/b_{\rm s}$, which simultaneously **(i)** causes the medium to absorb a fraction $1 - e^{-r d}$ of the pump power $P_{\rm p,out,0}$ that previously escaped unused, and **(ii)** saves power $P'_{\rm s,sat} d$ that was previously lost to spontaneous upper-state decay. Every watt freed from these two channels goes into added signal power $P_{\rm s,in}(G - 1)$.
+Equation (10) has a transparent physical accounting: compressing the gain by $d$ nepers lowers the mean inversion $\bar n$ by $d/b_{\rm s}$, which simultaneously **(i)** causes the medium to absorb a fraction $1 - e^{-r d}$ of the pump power $P_{\rm p,out,0}$ that previously escaped unused, and **(ii)** saves power $P'_{\rm s,sat} d$ that was previously lost to spontaneous upper-state decay. Every watt freed from these two channels goes into added signal power $P_{\rm s,in}(G - 1)$.
 
 *(Connection to the textbook Rigrod law: in an optically thin, undepleted pump section where $r \to 0^+$ while the pump drive $A_{\rm p} r$ remains finite, $A_{\rm p}(1 - e^{-r d}) \to A_{\rm p} r d$, and (10) reduces immediately to the classical uniform-pump Rigrod saturation equation $P_{\rm s,in}(G - 1) = (A_{\rm p} r + P'_{\rm s,sat})d = K_{\rm s,0}\ln(G_0/G)$.)*
 
@@ -776,7 +776,7 @@ $$
 Three parts of the lossless formalism continue to hold **with zero spatial approximation**:
 
 1. **Straight-line diagnostic and error identity:** Equations (2) and (19) depend only on the terminal definition $G(P_{\rm s,in}) = P_{\rm s,out}/P_{\rm s,in}$ and $\chi = 1 - G/G_0$, so they remain exact.
-2. **Pump transmission versus net signal gain:** Integrating $g_\lambda(z,t) - \alpha_\lambda$ across $[0, L]$ relates the **net** signal log gain $u(t) = \ln G(t) = \mathcal G(t) - \ell_{\rm s} = b_{\rm s}\bar f(t) - a_{\rm s} - \ell_{\rm s}$ and the **net** pump log transmission $u_{\rm p}(t) = \mathcal G_{\rm p}(t) - \ell_{\rm p}$ for *both* pump directions solely through $\bar f(t)$:
+2. **Pump transmission versus net signal gain:** Integrating $g_\lambda(z,t) - \alpha_\lambda$ across $[0, L]$ relates the **net** signal log gain $u(t) = \ln G(t) = \mathcal G(t) - \ell_{\rm s} = b_{\rm s}\bar n(t) - a_{\rm s} - \ell_{\rm s}$ and the **net** pump log transmission $u_{\rm p}(t) = \mathcal G_{\rm p}(t) - \ell_{\rm p}$ for *both* pump directions solely through $\bar n(t)$:
 
    $$
    u_{\rm p}(u) = r\big(u + \ell_{\rm s} - \mathcal G_\infty\big) - \ell_{\rm p},
@@ -787,7 +787,7 @@ Three parts of the lossless formalism continue to hold **with zero spatial appro
    $$
 
    Under any gain compression $d = u_0 - u = \mathcal G_0 - \mathcal G = \ln(G_0/G)$, the passive offsets cancel in the pump-transmission ratio, preserving $P_{\rm p,out}(u)/P_{\rm p,out,0} = e^{-r d} = (1 - \chi)^r$ identically. Stored excitation energy likewise remains an exact function of $u$: $h\nu_{\rm s}\mathcal N_2 = E_{\rm sat}(u + \ell_{\rm s} + a_{\rm s})$.
-3. **Co- versus counter-pumped small-signal gain symmetry:** At zero injected signal ($P_{\rm s,in} = 0$), reflecting the coordinate $z \leftrightarrow L - z$ maps pure co-pumping ($P_{\rm p}^-(L) = 0$) onto pure counter-pumping ($P_{\rm p}^+(0) = 0$) with the exact same spatial average $\bar f$, so **pure co-pumping and pure counter-pumping yield strictly identical small-signal gain $G_0$** even when $\alpha_{\rm p}, \alpha_{\rm s} > 0$.
+3. **Co- versus counter-pumped small-signal gain symmetry:** At zero injected signal ($P_{\rm s,in} = 0$), reflecting the coordinate $z \leftrightarrow L - z$ maps pure co-pumping ($P_{\rm p}^-(L) = 0$) onto pure counter-pumping ($P_{\rm p}^+(0) = 0$) with the exact same spatial average $\bar n$, so **pure co-pumping and pure counter-pumping yield strictly identical small-signal gain $G_0$** even when $\alpha_{\rm p}, \alpha_{\rm s} > 0$.
 
 **Where exact scalar closure breaks.** Subtracting the backward from the forward propagation equation now gives
 
@@ -1176,7 +1176,7 @@ for pump in (0.150, 0.500):
 - **Small-signal perturbations and transient recovery near $P_{\rm s,in} = 0$:** In low-loss fibers and waveguides, use $P_{\rm s,sat}^{\rm slope} = K_{\rm s,0}/(G_0 - 1)$ from (16) for the initial saturation slope and $\tau_{\rm rec} = E_{\rm sat}/K_{\rm s,0}$ for the pump-accelerated gain recovery time. A steady-state gain-versus-power curve separates $P'_{\rm s,sat}$ from the pump-restoring term $A_{\rm p} r$ only through the curvature terms of (12), so the separation is poorly conditioned in practice. An independent measurement, such as the pump-off lifetime $\tau_2$, the recovery time $\tau_{\rm rec}$, or the residual pump $P_{\rm p,out,0}$, is needed to pin down $P'_{\rm s,sat}$; obtaining $\tau_2$ from $P'_{\rm s,sat}$ also requires $E_{\rm sat}$.
 - **Steady-state gain over a specified compression window $[0, D_{\max}]$:** Use the endpoint-matched scale $P_{\rm s,sat}^{[X]}$ in (15) (or $P_{\rm s,sat}^{1/2}$ in (17) for a $3\ \mathrm{dB}$ window) and evaluate (19) or (21) to verify the interior accuracy. When distributed passive waveguide loss is appreciable ($\ell_\lambda = \alpha_\lambda L \gtrsim 0.1$), use (24) for bidirectionally pumped sections or a 1D spatial solve when distinguishing co- from counter-pumped saturation powers.
 - **Deep saturation ($G \to 1$ or $e^{-\ell_{\rm s}}$), pulse/comb amplification, or slow transients:** Do not extrapolate (1) toward active transparency, where $G_{\rm fit} \to 0$ whereas the physical gain approaches $1$ (or $e^{-\ell_{\rm s}}$ with passive loss). Instead, use the steady-state parameterizations (11) or (24), or integrate the reservoir ODE (8) (with multi-line photon extraction when amplifying WDM channels or electro-optic/Kerr combs).
-- **Real waveguides and fibers with passive loss, ASE, or concentration quenching:** Distributed background attenuation ($\alpha_\lambda$ in integrated waveguides), strong bidirectional ASE (in $>20\text{--}25\ \mathrm{dB}$ EDFAs and EDWAs, where signal injection redirects power previously consumed by ASE), and nonlinear ion-ion decay (cooperative upconversion, CUP, $\propto f^2$, and pair-induced quenching, PIQ, at high $N_0$; Section 10) break the exact spatial closure of (8) because the spatial integrals no longer depend solely on $\bar f$ and co- versus counter-pumping cease to be equivalent under saturation. **Even when the scalar two-level reduction fails, the straight-line diagnostic (2) and the exact error identity (19) remain completely valid:** measure or simulate $G(P_{\rm s,in})$ at fixed pump power with background ASE subtracted from the signal channel, determine $G_0 = \lim_{P_{\rm s,in}\to 0^+} G(P_{\rm s,in})$, plot $P_{\rm s,out}$ linearly against $\chi = 1 - G/G_0$, set $P_{\rm s,sat}^{[X]} = P_{\rm s,out}(X)/(G_0 X)$, and read off the exact dB fit error across $[0, X]$ directly from $\Delta_{\rm dB}(\chi) = -10\log_{10}[1 - \chi + P_{\rm s,out}(\chi)/(G_0 P_{\rm s,sat}^{[X]})]$.
+- **Real waveguides and fibers with passive loss, ASE, or concentration quenching:** Distributed background attenuation ($\alpha_\lambda$ in integrated waveguides), strong bidirectional ASE (in $>20\text{--}25\ \mathrm{dB}$ EDFAs and EDWAs, where signal injection redirects power previously consumed by ASE), and nonlinear ion-ion decay (cooperative upconversion, CUP, $\propto n^2$, and pair-induced quenching, PIQ, at high $N_0$; Section 10) break the exact spatial closure of (8) because the spatial integrals no longer depend solely on $\bar n$ and co- versus counter-pumping cease to be equivalent under saturation. **Even when the scalar two-level reduction fails, the straight-line diagnostic (2) and the exact error identity (19) remain completely valid:** measure or simulate $G(P_{\rm s,in})$ at fixed pump power with background ASE subtracted from the signal channel, determine $G_0 = \lim_{P_{\rm s,in}\to 0^+} G(P_{\rm s,in})$, plot $P_{\rm s,out}$ linearly against $\chi = 1 - G/G_0$, set $P_{\rm s,sat}^{[X]} = P_{\rm s,out}(X)/(G_0 X)$, and read off the exact dB fit error across $[0, X]$ directly from $\Delta_{\rm dB}(\chi) = -10\log_{10}[1 - \chi + P_{\rm s,out}(\chi)/(G_0 P_{\rm s,sat}^{[X]})]$.
 
 <img src="figures/replicate_note_beyond_ideal.png" alt="Straight-line diagnostic and half-gain fit errors with upconversion, paired ions or ASE" width="100%">
 
@@ -1207,7 +1207,7 @@ g_\lambda = \Gamma_\lambda\Big[\sigma_{\lambda,\rm e}\big(N_{2,\rm s} + N_{2,\rm
 \tag{26}
 $$
 
-This keeps the form of (4), with $N_0 f_2$ and $N_0 f_1$ now the densities of all excited and all ground-state ions. With the absorption and emission rates per ion $W_{\rm a} = \sum_\lambda \sigma_{\lambda,\rm a}\phi_\lambda$ and $W_{\rm e} = \sum_\lambda \sigma_{\lambda,\rm e}\phi_\lambda$, the steady state of (25) is
+This keeps the form of (4), with $N_0 n_2$ and $N_0 n_1$ now the densities of all excited and all ground-state ions. With the absorption and emission rates per ion $W_{\rm a} = \sum_\lambda \sigma_{\lambda,\rm a}\phi_\lambda$ and $W_{\rm e} = \sum_\lambda \sigma_{\lambda,\rm e}\phi_\lambda$, the steady state of (25) is
 
 $$
 N_{2,\rm s} = \frac{W_{\rm a}(1 - n_{\rm pairs} - n_{\rm cluster})N_0}{\Gamma_{21} + W_{\rm a} + W_{\rm e}},
@@ -1300,9 +1300,9 @@ Figure 9 sweeps a background loss, equal at both wavelengths, from 0 to 20 dB/m 
 **Co-pumping: a loss equal at pump and signal leaves $P_{\rm s,sat}^{1/2}$ and the fit error unchanged.** From 0 to 20 dB/m, the co-pumped $P_{\rm s,sat}^{1/2}$ moves only from 0.706 to 0.716 mW, and the half-gain error stays at $+0.111\ \mathrm{dB}$, or +2.6 % in output power (least squares: 0.53 dB, −11.5 %). This follows from an exact property of co-propagating light. Suppose every wave travels toward $+z$ and all of them see the same loss coefficient $\alpha$. The substitution $\tilde P_\lambda(z) = P_\lambda(z)e^{\alpha z}$ removes the loss from the propagation equations, $\partial_z\tilde P_\lambda = g_\lambda\tilde P_\lambda$, while the ions see the fluxes $\phi_\lambda = \tilde\phi_\lambda e^{-\alpha z}$. Multiplying the rate equation (3) by $e^{\alpha z}$ gives
 
 $$
-e^{\alpha z}\,\partial_t f
-= -\frac{f}{\tau_2 e^{-\alpha z}}
-+ \sum_{\lambda}\big(\sigma_{\lambda,\rm a} - \Sigma_\lambda f\big)\tilde\phi_\lambda.
+e^{\alpha z}\,\partial_t n
+= -\frac{n}{\tau_2 e^{-\alpha z}}
++ \sum_{\lambda}\big(\sigma_{\lambda,\rm a} - \Sigma_\lambda n\big)\tilde\phi_\lambda.
 \tag{30}
 $$
 
@@ -1345,7 +1345,7 @@ Figures 11 and 12 vary one parameter at a time around the typical device, for ba
 
 ## 12. Python code in this folder
 
-The scripts below reproduce every number of Section 8 and extend the model beyond the closed form. They need NumPy, SciPy and Matplotlib and use the symbols of this note, except that the code calls the local gain coefficient `gamma` and the integrated log gains `g`, `g0` and `g_inf` (here $g_\lambda$ and $\mathcal G$). They write each figure as a PNG (linked here) and a PDF to `figures/`.
+The scripts below reproduce every number of Section 8 and extend the model beyond the closed form. They need NumPy, SciPy and Matplotlib and use the symbols of this note: `g` is the local gain coefficient $g_\lambda$, `u` and `u0` are the net log gains, `lnG`, `lnG0` and `lnG_inf` stand for $\mathcal G$, $\mathcal G_0$ and $\mathcal G_\infty$, and `n1`, `n2`, `n3` are the level fractions, with the suffix `_s` (`n1_s`, …) for the isolated ions alone. They write each figure as a PNG (linked here) and a PDF to `figures/`.
 
 | File | Contents |
 |---|---|
@@ -1357,7 +1357,7 @@ The scripts below reproduce every number of Section 8 and extend the model beyon
 
 <img src="figures/run_amplifier_profiles.png" alt="Pump and signal power profiles and level fractions along the waveguide" width="100%">
 
-**Figure 13.** Longitudinal profiles from `run_amplifier.py` for the Section 8.1 waveguide (lossless, no ASE, 150 mW split equally between the two ends, $P_{\rm s,in} = 1\ \mathrm{\mu W}$). (a) Forward and backward pump, and signal. (b) Level fractions and the mean upper-level fraction $\bar f$.
+**Figure 13.** Longitudinal profiles from `run_amplifier.py` for the Section 8.1 waveguide (lossless, no ASE, 150 mW split equally between the two ends, $P_{\rm s,in} = 1\ \mathrm{\mu W}$). (a) Forward and backward pump, and signal. (b) Level fractions and the mean upper-level fraction $\bar n$.
 
 <img src="figures/run_amplifier_gain_vs_input.png" alt="Gain against signal input and signal output against gain reduction" width="100%">
 

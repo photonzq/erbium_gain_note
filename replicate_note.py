@@ -87,7 +87,7 @@ def sweep_with_half(prm, P_fwd, P_bwd, coarse, **kwargs):
 def print_section_81():
     print("Constants (note Section 8.1): "
           f"a_p = {NC['a_p']:.4f}, b_p = {NC['b_p']:.4f}, a_s = {NC['a_s']:.4f}, b_s = {NC['b_s']:.4f}, "
-          f"r = {NC['r']:.5f}, q = {NC['q']:.5f}, g_inf = {NC['g_inf']:.4f} ({core.db(np.exp(NC['g_inf'])):.3f} dB), "
+          f"r = {NC['r']:.5f}, q = {NC['q']:.5f}, lnG_inf = {NC['lnG_inf']:.4f} ({core.db(np.exp(NC['lnG_inf'])):.3f} dB), "
           f"E_sat = {NC['E_sat']*1e6:.3f} uJ, P'_s,sat = {NC['P_s_sat_prime']*1e3:.4f} mW, "
           f"P_p,th = {NC['P_p_th']*1e3:.3f} mW")
     rows = [("G0 (dB)", "G0", lambda ss: core.db(ss["G0"])),
@@ -130,35 +130,35 @@ def figure_exact_reduction(P_Sigma=0.150):
     P_grid = np.logspace(-11, -3, 33)
     fig, (ax_f, ax_g, ax_t), notes_ax = create_panels(3, axes_size=(2.35, 2.15), panel_size=1.1,
                                                       side="bottom")
-    max_dg, max_rel, max_ledger, f_bars = 0.0, 0.0, 0.0, []
-    g_line = np.linspace(0.0, ss["g0"], 200)
-    ax_t.plot(core.db(np.exp(g_line)), np.exp(NC["r"]*(g_line - NC["g_inf"])), color=COLORS["neutral"],
+    max_dg, max_rel, max_ledger, n_bars = 0.0, 0.0, 0.0, []
+    lnG_line = np.linspace(0.0, ss["lnG0"], 200)
+    ax_t.plot(core.db(np.exp(lnG_line)), np.exp(NC["r"]*(lnG_line - NC["lnG_inf"])), color=COLORS["neutral"],
               linewidth=LINEWIDTH["reference"], label="Lumped reduction, eqs. (6), (11)")
     P_dense = np.logspace(-11, -3, 200)
     ax_g.plot(P_dense, core.db(np.exp(core.lumped_gain(P_dense, P_Sigma, NC))), color=COLORS["neutral"],
               linewidth=LINEWIDTH["reference"], label="Lumped reduction, eqs. (6), (11)")
-    g_lumped = core.lumped_gain(P_grid, P_Sigma, NC)
+    lnG_lumped = core.lumped_gain(P_grid, P_Sigma, NC)
     for name, share, color, marker in SPLITS:
         fwd, bwd = share*P_Sigma, (1.0 - share)*P_Sigma
         sol = core.solve_z(PRM, P_half, fwd, bwd)
-        ax_f.plot(100*sol["z"], sol["f2"][0], color=color, linewidth=LINEWIDTH["primary"],
+        ax_f.plot(100*sol["z"], sol["n2"][0], color=color, linewidth=LINEWIDTH["primary"],
                   label=name.capitalize() if name == "bidirectional" else f"{name.capitalize()}-pumped")
-        f_bars.append(sol["f_bar"][0])
+        n_bars.append(sol["n_bar"][0])
         sweep_sol = core.solve_z(PRM, np.concatenate([[0.0], P_grid]), fwd, bwd)
-        g = sweep_sol["g_s"][0]
-        max_dg = max(max_dg, np.max(np.abs(core.db(np.exp(g[1:] - g_lumped)))))
-        rel = np.log(sweep_sol["P_p_out"]/P_Sigma) - NC["r"]*(g - NC["g_inf"])
+        u = sweep_sol["u_s"][0]
+        max_dg = max(max_dg, np.max(np.abs(core.db(np.exp(u[1:] - lnG_lumped)))))
+        rel = np.log(sweep_sol["P_p_out"]/P_Sigma) - NC["r"]*(u - NC["lnG_inf"])
         max_rel = max(max_rel, np.max(np.abs(rel)))
         max_ledger = max(max_ledger, np.max(np.abs(core.ion_ledger_residual(sweep_sol, PRM))))
-        ax_g.plot(P_grid, core.db(np.exp(g[1:])), marker, color=color, linestyle="none",
+        ax_g.plot(P_grid, core.db(np.exp(u[1:])), marker, color=color, linestyle="none",
                   label="_nolegend_", **OPEN)
-        ax_t.plot(core.db(np.exp(g)), sweep_sol["P_p_out"]/P_Sigma, marker, color=color,
+        ax_t.plot(core.db(np.exp(u)), sweep_sol["P_p_out"]/P_Sigma, marker, color=color,
                   linestyle="none", label="_nolegend_", **OPEN)
-    f_bar_lumped = (np.log(0.5*ss["G0"]) + NC["a_s"])/NC["b_s"]
-    ax_f.axhline(f_bar_lumped, color=COLORS["neutral"], linestyle=DASHED, linewidth=LINEWIDTH["reference"],
-                 label=r"Mean $\bar f$, the same for all")
+    n_bar_lumped = (np.log(0.5*ss["G0"]) + NC["a_s"])/NC["b_s"]
+    ax_f.axhline(n_bar_lumped, color=COLORS["neutral"], linestyle=DASHED, linewidth=LINEWIDTH["reference"],
+                 label=r"Mean $\bar n$, the same for all")
     ax_f.set_xlabel(r"Position, $z$ (cm)")
-    ax_f.set_ylabel(r"Upper-level fraction, $f_2$")
+    ax_f.set_ylabel(r"Upper-level fraction, $n_2$")
     log_axis(ax_g)
     ax_g.set_xlabel(r"Signal input, $P_{\rm s,in}$ (W)")
     ax_g.set_ylabel(r"Gain, $G$ (dB)")
@@ -171,7 +171,7 @@ def figure_exact_reduction(P_Sigma=0.150):
              rf"Largest gain difference to eq. (11): {fmt_scientific(max_dg)} dB",
              rf"Relation (6), largest residual: {fmt_scientific(max_rel)} Np",
              rf"Ion ledger, largest residual: {fmt_scientific(max_ledger)} W",
-             rf"$\bar f$ = {f_bars[0]:.6f}, {f_bars[1]:.6f}, {f_bars[2]:.6f} (co, counter, bidir.)"]
+             rf"$\bar n$ = {n_bars[0]:.6f}, {n_bars[1]:.6f}, {n_bars[2]:.6f} (co, counter, bidir.)"]
     add_notes(ax_g, notes_ax, lines, side="bottom", handles_labels=shared_handles([ax_f, ax_g, ax_t]))
     return fig
 
@@ -253,7 +253,7 @@ def figure_saturation_scaling():
     mW = 1e3*pumps
     ax_g.plot(mW, core.db(ss["G0"]), color=COLORS["primary"], linewidth=LINEWIDTH["primary"],
               label=r"(a) $G_0$")
-    ax_g.axhline(core.db(np.exp(NC["g_inf"])), color=COLORS["annotation"], linestyle=DASHED,
+    ax_g.axhline(core.db(np.exp(NC["lnG_inf"])), color=COLORS["annotation"], linestyle=DASHED,
                  linewidth=LINEWIDTH["reference"], label=r"(a) $e^{\mathcal{G}_\infty}$, bleaching limit")
     ax_o.plot(mW, 1e3*ss["K_s0"], color=COLORS["primary"], linewidth=LINEWIDTH["primary"],
               label=r"(b) $K_{\rm s,0}$, restoring slope")
@@ -481,11 +481,11 @@ def figure_clusters(n_q=0.1):
     def model(m, phi=1e33):
         """The same two losses from the model populations of clustered ions alone."""
         prm = dict(p, n_cluster=1.0, m_cluster=m)
-        f1, f2, _ = core.level_fractions(np.array([p["sigma_pa"]*phi]),
+        n1, n2, _ = core.level_fractions(np.array([p["sigma_pa"]*phi]),
                                          np.array([p["sigma_pe"]*phi + 1.0/p["tau_2"]]),
                                          np.zeros(1), np.zeros(1), prm)
-        return (n_q*p["Gamma_p"]*p["N0"]*(p["sigma_pa"]*f1[0] - p["sigma_pe"]*f2[0]),
-                n_q*p["Gamma_s"]*p["N0"]*(p["sigma_sa"]*f1[0] - p["sigma_se"]*f2[0]))
+        return (n_q*p["Gamma_p"]*p["N0"]*(p["sigma_pa"]*n1[0] - p["sigma_pe"]*n2[0]),
+                n_q*p["Gamma_s"]*p["N0"]*(p["sigma_sa"]*n1[0] - p["sigma_se"]*n2[0]))
 
     m_line = np.geomspace(2.0, 100.0, 200)
     m_mark = np.array([2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 100], float)
@@ -532,7 +532,7 @@ def figure_clusters(n_q=0.1):
     lines = [rf"$n_{{\rm cluster}}$ = {n_q:g} of the ions, waveguide of Section 8.1",
              "(a) strong 1480 nm pump; (b) co-pumped, lossless, no ASE",
              rf"(b) $G_0$ at 2 W: {core.db(ideal['G'][0, -1]):.1f} dB without clusters;",
-             "     " + ", ".join(f"{g:.1f}" for g in gains) + r" dB for $m$ = 2, 3, 5, 10, $\infty$"]
+             "     " + ", ".join(f"{value:.1f}" for value in gains) + r" dB for $m$ = 2, 3, 5, 10, $\infty$"]
     label_panels([ax_l, ax_g])
     add_notes(ax_l, notes_ax, lines, side="right", ncol=2,   # notes under the legend
               handles_labels=shared_handles([ax_l, ax_g]))
@@ -540,7 +540,7 @@ def figure_clusters(n_q=0.1):
           f"{to_db*pump_formula(np.inf):.3f} dB/m (m -> inf); signal loss {to_db*signal_formula(2.0):+.3f} dB/m "
           f"(m = 2), {to_db*signal_formula(np.inf):.3f} dB/m (m -> inf); model against formulas "
           f"{to_db*gap:.1e} dB/m; G0 at 2 W: {core.db(ideal['G'][0, -1]):.2f} dB without clusters, "
-          + ", ".join(f"{g:.2f}" for g in gains) + " dB", flush=True)
+          + ", ".join(f"{value:.2f}" for value in gains) + " dB", flush=True)
     return fig
 
 

@@ -3,8 +3,10 @@ and the lumped reservoir of RATIONAL_GAIN_SATURATION.md.
 
 Symbols follow that note. Every optical power carries its channel as the first
 subscript, s for signal and p for pump (P_s_in, P_s_out, P_p_Sigma, P_p_out, ...).
-The local gain coefficient, g_lambda(z) in the note, is called gamma here, and the
-length-integrated log gains, calligraphic G in the note, are called g, g0 and g_inf.
+Names follow the note: g is the local gain coefficient g_lambda(z) (1/m), u and u0 the
+net log gains, lnG, lnG0 and lnG_inf the active log gains (calligraphic G, G_0 and G_inf),
+and n1, n2, n3 the level fractions, with n_bar their length average. Fractions of the
+isolated ions alone carry the suffix _s (n1_s, n2_s, n3_s), as N_{1,s} in the note.
 SI units throughout (W, m, s, m^2, m^-3).
 
 Sections
@@ -164,12 +166,12 @@ def single_ion_fractions(W12, W21, W13, W31, prm):
     Level 3 relaxes to 2 with lifetime tau_32. Upconversion takes two ions in level 2,
     returns one to level 1 and lifts the other, which relaxes back through level 3.
 
-        dn3/dt = W13 n1 - (W31 + 1/tau_32) n3 + C n2^2
-        dn2/dt = W12 n1 - W21 n2 + n3/tau_32 - 2 C n2^2,     C = C_up N0
-        n1 + n2 + n3 = 1
+        dn3/dt = W13 n1_s - (W31 + 1/tau_32) n3_s + C n2_s^2
+        dn2/dt = W12 n1_s - W21 n2_s + n3_s/tau_32 - 2 C n2_s^2,     C = C_up N0
+        n1_s + n2_s + n3_s = 1
 
     With tau_32 = 0 this is the quasi-two-level ion of the note, where upconversion removes
-    one excitation per event. Returns (n1, n2, n3).
+    one excitation per event. Returns (n1_s, n2_s, n3_s).
     """
     t32 = prm["tau_32"]
     C = prm["C_up"]*prm["N0"]
@@ -178,10 +180,10 @@ def single_ion_fractions(W12, W21, W13, W31, prm):
     U = W12 + beta*W13                      # effective excitation rate into level 2
     a = C*(V*(2.0 - beta) + beta*U*t32)
     b = V*W21 + U
-    n2 = 2.0*U/(b + np.sqrt(b*b + 4.0*a*U))  # root of a n2^2 + b n2 - U = 0, stable for a -> 0
-    n1 = (1.0 - n2 - beta*C*t32*n2*n2)/V
-    n3 = 1.0 - n1 - n2
-    return n1, n2, n3
+    n2_s = 2.0*U/(b + np.sqrt(b*b + 4.0*a*U))  # root of a n2_s^2 + b n2_s - U = 0, stable for a -> 0
+    n1_s = (1.0 - n2_s - beta*C*t32*n2_s*n2_s)/V
+    n3_s = 1.0 - n1_s - n2_s
+    return n1_s, n2_s, n3_s
 
 
 def quenched_excited_fraction(W_a, W21, m):
@@ -197,7 +199,7 @@ def quenched_excited_fraction(W_a, W21, m):
 
 
 def level_fractions(W12, W21, W13, W31, prm):
-    """Level fractions f1, f2, f3 averaged over isolated, paired and clustered ions.
+    """Level fractions n1, n2, n3 averaged over isolated, paired and clustered ions.
 
     Isolated ions (fraction 1 - n_pairs - n_cluster) follow single_ion_fractions. Ions in pairs
     (fraction n_pairs) and in clusters of m_cluster ions (fraction n_cluster) hold at most one
@@ -205,16 +207,16 @@ def level_fractions(W12, W21, W13, W31, prm):
     level 1 and absorb. Pumping into level 3 of a paired or clustered ion relaxes to level 2
     at once.
     """
-    n1, n2, n3 = single_ion_fractions(W12, W21, W13, W31, prm)
+    n1_s, n2_s, n3_s = single_ion_fractions(W12, W21, W13, W31, prm)
     n_pairs, n_cluster = prm["n_pairs"], prm["n_cluster"]
     n_single = 1.0 - n_pairs - n_cluster
     W_a = W12 + W13
     x_pair = quenched_excited_fraction(W_a, W21, 2.0)
     x_cluster = quenched_excited_fraction(W_a, W21, prm["m_cluster"])
-    f1 = n_single*n1 + n_pairs*(1.0 - x_pair) + n_cluster*(1.0 - x_cluster)
-    f2 = n_single*n2 + n_pairs*x_pair + n_cluster*x_cluster
-    f3 = n_single*n3
-    return f1, f2, f3
+    n1 = n_single*n1_s + n_pairs*(1.0 - x_pair) + n_cluster*(1.0 - x_cluster)
+    n2 = n_single*n2_s + n_pairs*x_pair + n_cluster*x_cluster
+    n3 = n_single*n3_s
+    return n1, n2, n3
 
 
 def quenched_residual_loss(sigma_a, sigma_e, Gamma, N0, n_q, m):
@@ -309,36 +311,36 @@ def make_channels(prm, signals=None, ase=None):
 
 def local_fractions(P_fwd, P_bwd, ch_fwd, ch_bwd, prm):
     """Level fractions at a set of points. P_fwd: (n_fwd, M), P_bwd: (n_bwd, M) powers;
-    M counts z nodes, batch members or both. Returns f1, f2, f3, each of shape (M,)."""
+    M counts z nodes, batch members or both. Returns n1, n2, n3, each of shape (M,)."""
     W = (ch_fwd["Wcoef"] @ (ch_fwd["flux_per_W"][:, None]*P_fwd)
          + ch_bwd["Wcoef"] @ (ch_bwd["flux_per_W"][:, None]*P_bwd))
     return level_fractions(W[0], W[1] + 1.0/prm["tau_2"], W[2], W[3], prm)
 
 
-def net_gain(f1, f2, f3, ch, prm):
-    """Net coefficient k = gamma - alpha (1/m), ASE source (W/m) and active gain gamma (1/m)
+def net_gain(n1, n2, n3, ch, prm):
+    """Net coefficient k = g - alpha (1/m), ASE source (W/m) and active gain g (1/m)
     for every channel of table ch.
 
-        gamma = Gamma N0 (sigma_e f_upper - sigma_a f1) - Gamma N0 sigma_esa f_esa
+        g = Gamma N0 (sigma_e n_upper - sigma_a n1) - Gamma N0 sigma_esa n_esa
 
-    The first term is the note's g_lambda(z), eq. (4). f_upper is f2, or f3 for a three-level pump.
+    The first term is the note's g_lambda(z), eq. (4). n_upper is n2, or n3 for a three-level pump.
     ESA is a pure pump loss: the excited ion relaxes back to the level it started from.
     """
     GN = (ch["Gamma"]*prm["N0"])[:, None]
-    f_upper = np.where(ch["upper"][:, None] == 3, f3, f2)
-    f_esa = f3 if prm["esa_level"] == 3 else f2
-    gamma = GN*(ch["sigma_e"][:, None]*f_upper - ch["sigma_a"][:, None]*f1) \
-        - GN*ch["esa"][:, None]*f_esa
-    source = (ch["src"]*ch["Gamma"]*prm["N0"]*ch["sigma_e"])[:, None]*f2
-    return gamma - ch["alpha"][:, None], source, gamma
+    n_upper = np.where(ch["upper"][:, None] == 3, n3, n2)
+    n_esa = n3 if prm["esa_level"] == 3 else n2
+    g = GN*(ch["sigma_e"][:, None]*n_upper - ch["sigma_a"][:, None]*n1) \
+        - GN*ch["esa"][:, None]*n_esa
+    source = (ch["src"]*ch["Gamma"]*prm["N0"]*ch["sigma_e"])[:, None]*n2
+    return g - ch["alpha"][:, None], source, g
 
 
 def z_derivatives(P_fwd, P_bwd, ch_fwd, ch_bwd, prm):
     """dP+/dz = k P+ + s and dP-/dz = -(k P- + s) for every channel: eq. (4) of the note
     with passive loss and the ASE source. Arrays are (channel, M)."""
-    f1, f2, f3 = local_fractions(P_fwd, P_bwd, ch_fwd, ch_bwd, prm)
-    k_fwd, s_fwd, _ = net_gain(f1, f2, f3, ch_fwd, prm)
-    k_bwd, s_bwd, _ = net_gain(f1, f2, f3, ch_bwd, prm)
+    n1, n2, n3 = local_fractions(P_fwd, P_bwd, ch_fwd, ch_bwd, prm)
+    k_fwd, s_fwd, _ = net_gain(n1, n2, n3, ch_fwd, prm)
+    k_bwd, s_bwd, _ = net_gain(n1, n2, n3, ch_bwd, prm)
     return k_fwd*P_fwd + s_fwd, -(k_bwd*P_bwd + s_bwd)
 
 
@@ -397,9 +399,10 @@ def solve_z(prm, P_s_in, P_p_fwd=0.0, P_p_bwd=0.0, *, signals=None, ase=None, n_
     integrates all batch members at once. Otherwise each batch member is a two-point
     boundary-value problem for solve_bvp, started from two solve_ivp passes (forward with
     the backward channels frozen at their launch values, then backward). A zero signal
-    input is replaced by a 1e-20 W probe, so g_s is then the small-signal log gain.
-    Returns a dict; arrays are (channel, batch, z) or (batch, z), and G, g_s, P_s_out are
-    (n_signal, batch).
+    input is replaced by a 1e-20 W probe, so u_s is then the small-signal log gain.
+    Returns a dict; arrays are (channel, batch, z) or (batch, z), and G, u_s, P_s_out are
+    (n_signal, batch). Local gain coefficients are g_fwd, g_bwd, g_p and g_s (1/m); level
+    fractions n1, n2, n3 and their length average n_bar.
     """
     ch_fwd, ch_bwd, n_sig, n_ase = make_channels(prm, signals, ase)
     P_s_in = np.asarray(P_s_in, float).reshape(n_sig, -1)
@@ -451,21 +454,21 @@ def solve_z(prm, P_s_in, P_p_fwd=0.0, P_p_bwd=0.0, *, signals=None, ase=None, n_
 
     # Local quantities on the output grid, in one vectorised call.
     flat = lambda P: P.reshape(P.shape[0], -1)
-    f1, f2, f3 = local_fractions(flat(P_fwd), flat(P_bwd), ch_fwd, ch_bwd, prm)
-    _, _, gamma_fwd = net_gain(f1, f2, f3, ch_fwd, prm)
-    _, _, gamma_bwd = net_gain(f1, f2, f3, ch_bwd, prm)
+    n1, n2, n3 = local_fractions(flat(P_fwd), flat(P_bwd), ch_fwd, ch_bwd, prm)
+    _, _, g_fwd = net_gain(n1, n2, n3, ch_fwd, prm)
+    _, _, g_bwd = net_gain(n1, n2, n3, ch_bwd, prm)
     shape = (B, n_z)
     P_s = P_fwd[1:1 + n_sig]
-    g_s = np.log(P_s[:, :, -1]/P_s[:, :, 0])
+    u_s = np.log(P_s[:, :, -1]/P_s[:, :, 0])
     return dict(z=z, P_p_fwd=P_fwd[0], P_p_bwd=P_bwd[0], P_s=P_s,
                 P_ase_fwd=P_fwd[1 + n_sig:], P_ase_bwd=P_bwd[1:],
                 P_fwd_all=P_fwd, P_bwd_all=P_bwd,
-                gamma_fwd=gamma_fwd.reshape(P_fwd.shape), gamma_bwd=gamma_bwd.reshape(P_bwd.shape),
-                f1=f1.reshape(shape), f2=f2.reshape(shape), f3=f3.reshape(shape),
-                f_bar=np.trapezoid(f2.reshape(shape), z, axis=-1)/prm["L"],
-                gamma_p=gamma_fwd.reshape(P_fwd.shape)[0],
-                gamma_s=gamma_fwd.reshape(P_fwd.shape)[1:1 + n_sig],
-                g_s=g_s, G=np.exp(g_s), P_s_in=np.array(P_s_in), P_s_out=P_s[:, :, -1],
+                g_fwd=g_fwd.reshape(P_fwd.shape), g_bwd=g_bwd.reshape(P_bwd.shape),
+                n1=n1.reshape(shape), n2=n2.reshape(shape), n3=n3.reshape(shape),
+                n_bar=np.trapezoid(n2.reshape(shape), z, axis=-1)/prm["L"],
+                g_p=g_fwd.reshape(P_fwd.shape)[0],
+                g_s=g_fwd.reshape(P_fwd.shape)[1:1 + n_sig],
+                u_s=u_s, G=np.exp(u_s), P_s_in=np.array(P_s_in), P_s_out=P_s[:, :, -1],
                 P_p_Sigma=P_p_fwd + P_p_bwd, P_p_out=P_fwd[0, :, -1] + P_bwd[0, :, 0],
                 channels=(ch_fwd, ch_bwd), nodes=nodes)
 
@@ -474,7 +477,7 @@ def ion_ledger_residual(sol, prm):
     """Steady-state ion balance of a z-resolved solution, in watts of signal photons.
 
     Sums, over the doped section, the net stimulated transitions of every channel
-    (integral of gamma P/(h nu)) and the spontaneous decay N0 A_N f2/tau_2. For the ideal
+    (integral of g P/(h nu)) and the spontaneous decay N0 A_N n2/tau_2. For the ideal
     quasi-two-level ion (no upconversion, pairs, clusters or ESA, tau_32 = 0) the two
     cancel (note eq. (8) at steady state, and eq. (23) with passive loss), so the result
     measures the numerical error. With those processes switched on it is the power they
@@ -482,24 +485,24 @@ def ion_ledger_residual(sol, prm):
     """
     ch_fwd, ch_bwd = sol["channels"]
     z = sol["z"]
-    stimulated = (np.trapezoid(sol["gamma_fwd"]*sol["P_fwd_all"]/ch_fwd["nu"][:, None, None], z,
+    stimulated = (np.trapezoid(sol["g_fwd"]*sol["P_fwd_all"]/ch_fwd["nu"][:, None, None], z,
                                axis=-1).sum(axis=0)
-                  + np.trapezoid(sol["gamma_bwd"]*sol["P_bwd_all"]/ch_bwd["nu"][:, None, None], z,
+                  + np.trapezoid(sol["g_bwd"]*sol["P_bwd_all"]/ch_bwd["nu"][:, None, None], z,
                                  axis=-1).sum(axis=0))/h
-    decay = prm["N0"]*prm["A_N"]*np.trapezoid(sol["f2"], z, axis=-1)/prm["tau_2"]
+    decay = prm["N0"]*prm["A_N"]*np.trapezoid(sol["n2"], z, axis=-1)/prm["tau_2"]
     return (stimulated + decay)*h*c/prm["lambda_s"]
 
 
 def input_sweep(prm, P_s_in, P_p_fwd=0.0, P_p_bwd=0.0, *, ase=None, **kwargs):
     """Gain against signal input power from solve_z, with the small-signal point solved in
     the same batch. P_s_in is a 1-D array (W, increasing); the pumps are scalars. Returns
-    P_s_in, g, G, g0, G0, d = ln(G0/G), chi = 1 - G/G0, W_s = P_s,out (note eq. (2)) and
-    P_p_out, for the single signal channel."""
+    P_s_in, the net log gain u = ln G and G, u0 and G0, d = u0 - u = ln(G0/G),
+    chi = 1 - G/G0, W_s = P_s,out (note eq. (2)) and P_p_out, for the single signal channel."""
     P = np.concatenate([[0.0], np.atleast_1d(np.asarray(P_s_in, float))])
     sol = solve_z(prm, P, P_p_fwd, P_p_bwd, ase=ase, **kwargs)
-    g0, g = sol["g_s"][0, 0], sol["g_s"][0, 1:]
-    return dict(P_s_in=P[1:], g=g, G=np.exp(g), g0=g0, G0=np.exp(g0), d=g0 - g,
-                chi=-np.expm1(g - g0), W_s=sol["P_s_out"][0, 1:], P_p_out=sol["P_p_out"][1:])
+    u0, u = sol["u_s"][0, 0], sol["u_s"][0, 1:]
+    return dict(P_s_in=P[1:], u=u, G=np.exp(u), u0=u0, G0=np.exp(u0), d=u0 - u,
+                chi=-np.expm1(u - u0), W_s=sol["P_s_out"][0, 1:], P_p_out=sol["P_p_out"][1:])
 
 
 def input_at_chi(sweep, X=0.5):
@@ -575,9 +578,10 @@ def fit_rational_lsq(P_s_in, G_dB, G0_dB_guess, P_s_sat_guess):
 def note_constants(prm):
     """Optical depths and saturation scales of the ideal quasi-two-level reduction.
 
-    a_j = L Gamma_j N0 sigma_ja, b_j = L Gamma_j N0 Sigma_j, r = b_p/b_s, q = nu_s/nu_p,
-    g_inf = a_p/r - a_s (eq. (5)), E_sat = h nu_s A_N/(Gamma_s Sigma_s) and
-    P'_s,sat = E_sat/tau_2 (eq. (7)), ell_j = alpha_j L, and the lossless transparency
+    a_lambda = L Gamma_lambda N0 sigma_lambda,a and b_lambda = L Gamma_lambda N0 Sigma_lambda
+    for lambda = p, s, r = b_p/b_s, q = nu_s/nu_p, lnG_inf = a_p/r - a_s (calligraphic G_inf,
+    eq. (5)), E_sat = h nu_s A_N/(Gamma_s Sigma_s) and P'_s,sat = E_sat/tau_2 (eq. (7)),
+    ell_lambda = alpha_lambda L, and the lossless transparency
     threshold P_p,th. For pump_level 3 the pump emission is ignored, which is the
     tau_32 -> 0 limit of the three-level ion.
     """
@@ -589,42 +593,44 @@ def note_constants(prm):
     a_s, b_s = depth*prm["Gamma_s"]*prm["sigma_sa"], depth*prm["Gamma_s"]*Sigma_s
     r = b_p/b_s
     q = prm["lambda_p"]/prm["lambda_s"]
-    g_inf = a_p/r - a_s
+    lnG_inf = a_p/r - a_s
     E_sat = h*c/prm["lambda_s"]*prm["A_N"]/(prm["Gamma_s"]*Sigma_s)
     P_s_sat_prime = E_sat/prm["tau_2"]
-    return dict(a_p=a_p, b_p=b_p, a_s=a_s, b_s=b_s, r=r, q=q, g_inf=g_inf, E_sat=E_sat,
+    return dict(a_p=a_p, b_p=b_p, a_s=a_s, b_s=b_s, r=r, q=q, lnG_inf=lnG_inf, E_sat=E_sat,
                 P_s_sat_prime=P_s_sat_prime, ell_p=prm["alpha_p"]*prm["L"],
                 ell_s=prm["alpha_s"]*prm["L"],
-                P_p_th=P_s_sat_prime*a_s/(q*(-np.expm1(-r*g_inf))))
+                P_p_th=P_s_sat_prime*a_s/(q*(-np.expm1(-r*lnG_inf))))
 
 
-def supply(g, P_p_Sigma, nc):
-    """Net pump supply minus spontaneous decay, S(g), in signal-photon watts (eq. (8))."""
-    return -nc["q"]*P_p_Sigma*np.expm1(nc["r"]*(g - nc["g_inf"])) \
-        - nc["P_s_sat_prime"]*(g + nc["a_s"])
+def supply(lnG, P_p_Sigma, nc):
+    """Net pump supply minus spontaneous decay, S(lnG), in signal-photon watts (eq. (8)), with
+    lnG the active log gain (calligraphic G in the note)."""
+    return -nc["q"]*P_p_Sigma*np.expm1(nc["r"]*(lnG - nc["lnG_inf"])) \
+        - nc["P_s_sat_prime"]*(lnG + nc["a_s"])
 
 
 def lumped_gain(P_s_in, P_p_Sigma, nc):
-    """Steady log gain g from S(g) = P_s_in (e^g - 1) on (0, g_inf) (eqs. (8)-(9), lossless)."""
+    """Steady active log gain lnG from S(lnG) = P_s_in (e^lnG - 1) on (0, lnG_inf) (eqs. (8)-(9),
+    lossless)."""
     P_s_in, P_p_Sigma = np.broadcast_arrays(np.asarray(P_s_in, float), np.asarray(P_p_Sigma, float))
-    g = np.empty(P_s_in.shape)
+    lnG = np.empty(P_s_in.shape)
     for idx in np.ndindex(P_s_in.shape):
         residual = lambda x: supply(x, P_p_Sigma[idx], nc) - P_s_in[idx]*np.expm1(x)
         if residual(0.0) <= 0.0:
             raise ValueError("Pump below the signal transparency threshold P_p,th")
-        g[idx] = brentq(residual, 0.0, nc["g_inf"], xtol=1e-14, rtol=1e-14)
-    return g
+        lnG[idx] = brentq(residual, 0.0, nc["lnG_inf"], xtol=1e-14, rtol=1e-14)
+    return lnG
 
 
 def small_signal(P_p_Sigma, nc):
     """Signal-free operating point and the scales built on it (eq. (9), Section 3.1):
-    g0, G0, the residual pump P_p,out,0, A_p = q P_p,out,0, K_s,0 = A_p r + P'_s,sat and
+    lnG0, G0, the residual pump P_p,out,0, A_p = q P_p,out,0, K_s,0 = A_p r + P'_s,sat and
     tau_rec = E_sat/K_s,0."""
-    g0 = lumped_gain(0.0, P_p_Sigma, nc)
-    P_p_out_0 = P_p_Sigma*np.exp(nc["r"]*(g0 - nc["g_inf"]))
+    lnG0 = lumped_gain(0.0, P_p_Sigma, nc)
+    P_p_out_0 = P_p_Sigma*np.exp(nc["r"]*(lnG0 - nc["lnG_inf"]))
     A_p = nc["q"]*P_p_out_0
     K_s0 = A_p*nc["r"] + nc["P_s_sat_prime"]
-    return dict(g0=g0, G0=np.exp(g0), P_p_out_0=P_p_out_0, A_p=A_p, K_s0=K_s0,
+    return dict(lnG0=lnG0, G0=np.exp(lnG0), P_p_out_0=P_p_out_0, A_p=A_p, K_s0=K_s0,
                 tau_rec=nc["E_sat"]/K_s0)
 
 
@@ -709,8 +715,8 @@ def peak_error_limit(r, X=0.5):
 
 def supply_loss(u, P_p_Sigma, nc):
     """Mean-profile supply S_loss(u) with distributed passive loss (eq. (24)); u = ln G."""
-    g_p = nc["r"]*(u + nc["ell_s"] - nc["g_inf"])
-    return -nc["q"]*P_p_Sigma*g_p*F(g_p - nc["ell_p"]) \
+    lnG_p = nc["r"]*(u + nc["ell_s"] - nc["lnG_inf"])
+    return -nc["q"]*P_p_Sigma*lnG_p*F(lnG_p - nc["ell_p"]) \
         - nc["P_s_sat_prime"]*(u + nc["ell_s"] + nc["a_s"])
 
 
@@ -723,7 +729,7 @@ def lumped_gain_loss(P_s_in, P_p_Sigma, nc):
     """Net log gain u = ln G of the mean-profile closure (eq. (24)) for given inputs."""
     P_s_in, P_p_Sigma = np.broadcast_arrays(np.asarray(P_s_in, float), np.asarray(P_p_Sigma, float))
     u = np.empty(P_s_in.shape)
-    lo, hi = -nc["ell_s"] + 1e-12, nc["g_inf"] - nc["ell_s"]
+    lo, hi = -nc["ell_s"] + 1e-12, nc["lnG_inf"] - nc["ell_s"]
     for idx in np.ndindex(P_s_in.shape):
         residual = lambda x: supply_loss(x, P_p_Sigma[idx], nc) - (x + nc["ell_s"])*F(x)*P_s_in[idx]
         u[idx] = brentq(residual, lo, hi, xtol=1e-14, rtol=1e-14)
@@ -734,9 +740,9 @@ def small_signal_loss(P_p_Sigma, nc):
     """Small-signal point of the mean-profile closure and its initial-slope scale:
     P_s,sat^slope = -S'_loss(u0)/((u0 + ell_s) F(u0)) (Section 7.3)."""
     u0 = lumped_gain_loss(0.0, P_p_Sigma, nc)
-    g_p0 = nc["r"]*(u0 + nc["ell_s"] - nc["g_inf"])
-    u_p0 = g_p0 - nc["ell_p"]
-    minus_dS = nc["q"]*nc["r"]*P_p_Sigma*(F(u_p0) + g_p0*F_prime(u_p0)) + nc["P_s_sat_prime"]
+    lnG_p0 = nc["r"]*(u0 + nc["ell_s"] - nc["lnG_inf"])
+    u_p0 = lnG_p0 - nc["ell_p"]
+    minus_dS = nc["q"]*nc["r"]*P_p_Sigma*(F(u_p0) + lnG_p0*F_prime(u_p0)) + nc["P_s_sat_prime"]
     return dict(u0=u0, G0=np.exp(u0), P_p_out_0=P_p_Sigma*np.exp(u_p0),
                 P_s_sat_slope=minus_dS/((u0 + nc["ell_s"])*F(u0)))
 
@@ -745,14 +751,14 @@ def small_signal_loss(P_p_Sigma, nc):
 # 6. Reservoir dynamics
 # ----------------------------------------------------------------------------------------
 
-def reservoir_rate(g, P_s_in, P_p_Sigma, nc):
-    """dg/dt of the lumped reservoir, E_sat dg/dt = S(g) - P_s,in (e^g - 1) (eq. (8))."""
-    return (supply(g, P_p_Sigma, nc) - P_s_in*np.expm1(g))/nc["E_sat"]
+def reservoir_rate(lnG, P_s_in, P_p_Sigma, nc):
+    """d lnG/dt of the lumped reservoir, E_sat d lnG/dt = S(lnG) - P_s,in (e^lnG - 1) (eq. (8))."""
+    return (supply(lnG, P_p_Sigma, nc) - P_s_in*np.expm1(lnG))/nc["E_sat"]
 
 
-def run_reservoir(t, P_s_in_of_t, P_p_Sigma_of_t, g_start, nc, rtol=1e-9, atol=1e-12):
+def run_reservoir(t, P_s_in_of_t, P_p_Sigma_of_t, lnG_start, nc, rtol=1e-9, atol=1e-12):
     """Integrate eq. (8) for time-dependent inputs given as functions of t (s).
-    Returns g(t) on the grid t."""
+    Returns lnG(t) on the grid t."""
     sol = solve_ivp(lambda tt, y: [reservoir_rate(y[0], P_s_in_of_t(tt), P_p_Sigma_of_t(tt), nc)],
-                    (t[0], t[-1]), [g_start], t_eval=t, method="LSODA", rtol=rtol, atol=atol)
+                    (t[0], t[-1]), [lnG_start], t_eval=t, method="LSODA", rtol=rtol, atol=atol)
     return sol.y[0]

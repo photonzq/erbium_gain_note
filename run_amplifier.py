@@ -108,15 +108,15 @@ def figure_profiles(case, prm):
                       linewidth=LINEWIDTH["primary"], label=label)
     ax_p.set_xlabel(r"Position, $z$ (cm)")
     ax_p.set_ylabel("Power (dBm)")
-    ax_f.plot(z_cm, sol["f2"][0], color=COLORS["purple_accent"], linewidth=LINEWIDTH["primary"],
-              label=r"Upper level, $f_2$")
-    ax_f.plot(z_cm, sol["f1"][0], color=COLORS["neutral"], linewidth=LINEWIDTH["primary"],
-              label=r"Ground level, $f_1$")
-    if np.max(sol["f3"]) > 1e-6:
-        ax_f.plot(z_cm, sol["f3"][0], color=COLORS["cool_accent"], linewidth=LINEWIDTH["primary"],
-                  label=r"Pump level, $f_3$")
-    ax_f.axhline(sol["f_bar"][0], color=COLORS["purple_accent"], linestyle=DASHED,
-                 linewidth=LINEWIDTH["reference"], label=r"Mean upper level, $\bar f$")
+    ax_f.plot(z_cm, sol["n2"][0], color=COLORS["purple_accent"], linewidth=LINEWIDTH["primary"],
+              label=r"Upper level, $n_2$")
+    ax_f.plot(z_cm, sol["n1"][0], color=COLORS["neutral"], linewidth=LINEWIDTH["primary"],
+              label=r"Ground level, $n_1$")
+    if np.max(sol["n3"]) > 1e-6:
+        ax_f.plot(z_cm, sol["n3"][0], color=COLORS["cool_accent"], linewidth=LINEWIDTH["primary"],
+                  label=r"Pump level, $n_3$")
+    ax_f.axhline(sol["n_bar"][0], color=COLORS["purple_accent"], linestyle=DASHED,
+                 linewidth=LINEWIDTH["reference"], label=r"Mean upper level, $\bar n$")
     ax_f.set_xlabel(r"Position, $z$ (cm)")
     ax_f.set_ylabel("Level fraction")
     ax_f.set_ylim(0.0, 1.0)
@@ -127,7 +127,7 @@ def figure_profiles(case, prm):
         rf"$P_{{\rm s,in}}$ = {case['P_s_in']*1e6:g} µW: $G$ = {core.db(sol['G'][0, 0]):.2f} dB",
         rf"$P_{{\rm s,out}}$ = {sol['P_s_out'][0, 0]*1e3:.2f} mW, "
         rf"$P_{{\rm p,out}}$ = {sol['P_p_out'][0]*1e3:.1f} mW",
-        rf"$\bar f$ = {sol['f_bar'][0]:.4f}; {solver}"]
+        rf"$\bar n$ = {sol['n_bar'][0]:.4f}; {solver}"]
     add_notes(ax_p, notes_ax, lines, side="bottom", ncol=2,
               handles_labels=shared_handles([ax_p, ax_f]))
     return fig
@@ -151,9 +151,9 @@ def figure_gain_vs_input(case, prm):
     if is_ideal_two_level(prm, ase):
         nc = core.note_constants(prm)
         lossless = nc["ell_p"] == 0 and nc["ell_s"] == 0
-        g_lumped = core.lumped_gain(P, case["P_p_Sigma"], nc) if lossless \
+        u_lumped = core.lumped_gain(P, case["P_p_Sigma"], nc) if lossless \
             else core.lumped_gain_loss(P, case["P_p_Sigma"], nc)
-        ax_g.plot(P[::3], core.db(np.exp(g_lumped[::3])), "o", markersize=3.5, markerfacecolor="none",
+        ax_g.plot(P[::3], core.db(np.exp(u_lumped[::3])), "o", markersize=3.5, markerfacecolor="none",
                   markeredgewidth=0.8, color=COLORS["neutral"],
                   label="Lumped, eq. (11)" if lossless else "Mean profile, eq. (24)")
     ax_g.plot(P, core.db(sweep["G0"]/(1.0 + P/P_half)), color=COLORS["warm_accent"],
@@ -203,7 +203,7 @@ def figure_gain_vs_pump(case, prm):
                       color=COLORS["neutral"], label="Lumped, eq. (9)")
         ax_g.plot(1e3*pumps[::3], core.db(ss["G0"]), "o", **marker)
         ax_r.plot(1e3*pumps[::3], ss["P_p_out_0"]/pumps[::3], "o", **marker)
-        ax_g.axhline(core.db(np.exp(nc["g_inf"])), color=COLORS["annotation"], linestyle=DASHED,
+        ax_g.axhline(core.db(np.exp(nc["lnG_inf"])), color=COLORS["annotation"], linestyle=DASHED,
                      linewidth=LINEWIDTH["reference"], label=r"Bleaching limit, $\mathcal{G}_\infty$")
     for ax in (ax_g, ax_r):
         log_x(ax)
@@ -235,7 +235,7 @@ def figure_pump_schemes(L=0.10):
         ax_g.plot(1e3*pumps, core.db(sol["G"][0]), color=color, linestyle=style,
                   linewidth=LINEWIDTH["primary"], label=label)
         if prm["pump_level"] == 3 and prm["tau_32"] > 0:
-            ax_3.plot(1e3*pumps, sol["f3"][:, 0], color=color, linestyle=style,
+            ax_3.plot(1e3*pumps, sol["n3"][:, 0], color=color, linestyle=style,
                       linewidth=LINEWIDTH["primary"], label=label)
     for ax in (ax_g, ax_3):
         log_x(ax)
@@ -244,7 +244,7 @@ def figure_pump_schemes(L=0.10):
     ax_3.set_yscale("log")
     ax_3.set_ylim(1e-3, 1e-1)
     ax_3.yaxis.set_major_formatter(LogFormatterMathtext())
-    ax_3.set_ylabel(r"Level-3 fraction at $z = 0$, $f_3$")
+    ax_3.set_ylabel(r"Level-3 fraction at $z = 0$, $n_3$")
     label_panels([ax_g, ax_3])
     lines = [rf"$L$ = {L*100:g} cm, co-pumped, no signal",
              r"980 nm: $\sigma_{\rm pa} = 1.8 \times 10^{-25}$ m$^2$ (placeholder)",
