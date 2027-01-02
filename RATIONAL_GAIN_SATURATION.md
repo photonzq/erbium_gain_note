@@ -271,6 +271,10 @@ $$
 
 Equation (6) retains arbitrarily strong longitudinal pump depletion and holds for any spatial inversion profile under Assumptions 1–3. An immediate physical corollary is that, in the lossless ASE-free two-level model, **co-pumping, counter-pumping, and bidirectional pumping with the same total launched power $P_{\rm p,\Sigma}$ yield the exact same terminal gain $G$ and total pump transmission**, despite producing different internal profiles $f(z)$.
 
+<img src="figures/replicate_note_exact_reduction.png" alt="Upper-level profiles, gain curves and pump transmission for co-, counter- and bidirectional pumping, compared with the lumped reduction" width="100%">
+
+**Figure 1.** The exact reduction checked against the $z$-resolved model, for the lossless waveguide of Section 8.1 at $P_{\rm p,\Sigma} = 150\ \mathrm{mW}$. (a) Co-, counter- and bidirectional pumping give different upper-level profiles $f_2(z)$ at $P_{\rm s,in} = P_{\rm s,sat}^{1/2}$, but the same mean $\bar f$. (b) Their gain curves coincide with the lumped curve (11). (c) The pump transmission follows (6) at every signal gain. Drawn by `replicate_note.py` (Section 11).
+
 ### 2.2 Global photon conservation and the scalar gain ODE
 
 The total number of excited erbium ions in the fiber or waveguide is $\mathcal N_2(t) = N_0 A_N \int_0^L f(z,t)\,\mathrm d z = N_0 A_N L\bar f(t)$. Substituting $\bar f = (g + a_{\rm s})/b_{\rm s}$ and $b_{\rm s} = L\Gamma_{\rm s} N_0 \Sigma_{\rm s}$, express this stored excitation in signal-photon energy units $h\nu_{\rm s}$:
@@ -624,6 +628,10 @@ $$
 
 In the uniform-pump Rigrod limit ($r \to 0^+$), this ratio is $2\ln 2 \simeq 1.39$ ($1.42\ \mathrm{dB}$). At $r = 0.41$ (typical 1480 nm/1550 nm erbium cross sections), it is $1.21$ ($0.82\ \mathrm{dB}$): even under arbitrarily strong pumping, matching the initial slope at $P_{\rm s,in} = 0$ underestimates the input power required to halve the gain by $(1.21 - 1)/1.21 \simeq 17\%$. In this limit the two scales coincide only at $r = 1$ ($r > 1$ reverses the ordering, making $P_{\rm s,sat}^{1/2} < P_{\rm s,sat}^{\rm slope}$).
 
+<img src="figures/replicate_note_saturation_scaling.png" alt="Small-signal gain, output-side and input saturation scales, and recovery time against launched pump power" width="100%">
+
+**Figure 2.** The saturation scales of this section against launched pump power, for the lossless waveguide of Section 8.1 (vertical grey lines: 150 and 500 mW). (a) $G_0$ approaches the bleaching limit $e^{g_\infty}$. (b) Output-side scales: the restoring slope $K_{\rm s,0}$, the 3 dB output saturation power $P_{\rm s,out}^{1/2}$ and the signal-equivalent residual pump $A_{\rm p}$, against the intrinsic $P'_{\rm s,sat}$. (c) The input saturation powers $P_{\rm s,sat}^{1/2}$ and $P_{\rm s,sat}^{\rm slope}$, the heuristic $A_{\rm p}/G_0$ of (14), and $z$-resolved values of $P_{\rm s,sat}^{1/2}$ (circles). (d) The recovery time $\tau_{\rm rec}$ falls below $\tau_2$ as the residual pump grows. Half-gain quantities require $G_0 > 2$, so they are drawn only above that point.
+
 ---
 
 ## 6. Exact gain error at fixed signal input power
@@ -705,6 +713,10 @@ A_{\rm p} r(1 - \chi_{\rm peak})^{r - 1}
 $$
 
 Notice that the pump power scale $A_{\rm p} = q P_{\rm p,out,0}$ **cancels completely**: both $\chi_{\rm peak}$ and the resulting peak dB error depend almost solely on $r$ and $X$. This explains why the maximum dB error of the rational fit is nearly invariant to pump power even as $P_{\rm s,sat}$ itself changes by orders of magnitude! For example, up to half gain ($X = 1/2$), this analytical limit gives $+0.191\ \mathrm{dB}$ peak error in the Rigrod limit ($r \to 0^+$, at $1.42\ \mathrm{dB}$ compression), $+0.1115\ \mathrm{dB}$ at $r = 0.4097$ (at $1.383\ \mathrm{dB}$ compression), and $0\ \mathrm{dB}$ at $r = 1$.
+
+<img src="figures/replicate_note_universal_r.png" alt="Ratio of half-gain to initial-slope saturation power and peak half-gain fit error against r" width="100%">
+
+**Figure 3.** The dependence on $r$ alone, with $r$ varied through $\Gamma_{\rm p}$ in the waveguide of Section 8.1. (a) $P_{\rm s,sat}^{1/2}/P_{\rm s,sat}^{\rm slope}$ against the limit (18). (b) The peak error of the half-gain fit on $[0, 3.01\ \mathrm{dB}]$ against the closed-form limit of this section. Markers: the full lumped model at 150 and 500 mW. The dashed line marks this waveguide, $r = 0.410$.
 
 ### 6.2 Closed-form error bound over the entire interval (valid for all $r > 0$)
 
@@ -895,6 +907,10 @@ Solving the signal-free balance (9) once at each pump power, then evaluating (16
 | $10\log_{10} 2\ \mathrm{dB}$ | $-0.430\ \mathrm{dB}$ | $0$ | $-0.428\ \mathrm{dB}$ | $0$ |
 | $6.000\ \mathrm{dB}$ | $-1.168\ \mathrm{dB}$ | $-0.517\ \mathrm{dB}$ | $-1.162\ \mathrm{dB}$ | $-0.514\ \mathrm{dB}$ |
 
+<img src="figures/replicate_note_straight_line.png" alt="Signal output against gain reduction, normalized curve shapes for several r, and fit errors against compression" width="100%">
+
+**Figure 4.** The straight-line diagnostic (2) for the lossless example. (a) $P_{\rm s,out}$ against $\chi$ from (12) at 150 and 500 mW, with the chord of the half-gain fit and $z$-resolved points. (b) Curve shapes normalized at $\chi = 1/2$ in the high-gain, pump-dominated limit, for several $r$. (c) Error (19) of the half-gain and initial-slope fits against true compression, with the values of the table above (markers); the 150 and 500 mW curves overlap. Shading marks the fitted range $\chi \le 1/2$.
+
 ### 8.2 Effect of distributed passive waveguide loss ($10\ \mathrm{dB/m}$, or $3.6\ \mathrm{dB}$ per pass)
 
 Now turn on distributed background loss of $10\ \mathrm{dB/m}$ at both wavelengths ($\ell_{\rm p} = \ell_{\rm s} = 0.82893\ \mathrm{Np}$, or $3.600\ \mathrm{dB}$ over $L = 0.36\ \mathrm{m}$), comparing the closed-form mean-profile model (24) against exact $z$-resolved steady-state propagation solves for co-pumping ($P_{\rm p}^+(0) = P_{\rm p,\Sigma}$), symmetric bidirectional pumping ($P_{\rm p}^+(0) = P_{\rm p}^-(L) = P_{\rm p,\Sigma}/2$), and counter-pumping ($P_{\rm p}^-(L) = P_{\rm p,\Sigma}$):
@@ -915,6 +931,10 @@ Three physical lessons stand out from this comparison:
 1. **Co- versus counter-pumping split in $P_{\rm s,sat}$ at identical $G_0$:** As predicted in Section 7.2, co-pumping and counter-pumping have *identical* small-signal gains ($52.031\ \mathrm{dB}$ at $150\ \mathrm{mW}$; $53.015\ \mathrm{dB}$ at $500\ \mathrm{mW}$), yet counter-pumping nearly **doubles** $P_{\rm s,sat}^{1/2}$ ($0.330$ vs. $0.173\ \mathrm{\mu W}$, and $0.955$ vs. $0.498\ \mathrm{\mu W}$) because saturated ions near $z \approx L$ harvest the counter-launched pump before passive waveguide loss $\alpha_{\rm p}$ can attenuate it.
 2. **Accuracy of the closed-form mean-profile reduction (24):** Equation (24) reproduces the exact bidirectionally pumped $G_0$ to about $0.002\ \mathrm{dB}$ and $P_{\rm s,sat}^{1/2}$ within $0.4\%$ without a spatial ODE solve. Its initial-slope scale is less accurate ($3.5\%$ low at $150\ \mathrm{mW}$ and $3.3\%$ low at $500\ \mathrm{mW}$), and its peak fit error exceeds the exact bidirectional value by about $0.02\ \mathrm{dB}$ ($+0.122$ versus $+0.101\ \mathrm{dB}$ at $150\ \mathrm{mW}$).
 3. **Robustness of the rational gain law (1) under passive loss:** Across all three exact spatial pump configurations, the half-gain rational fit keeps the maximum gain error over $[0, 3.01\ \mathrm{dB}]$ at or below **$0.113\ \mathrm{dB}$** (and down to **$0.088\ \mathrm{dB}$** for counter-pumping).
+
+<img src="figures/replicate_note_passive_loss.png" alt="Gain curves and half-gain fit errors with 10 dB/m loss for three pumping schemes and the mean-profile closure" width="100%">
+
+**Figure 5.** Distributed loss of $10\ \mathrm{dB/m}$ at $P_{\rm p,\Sigma} = 150\ \mathrm{mW}$. (a) Gain curves for co-, counter- and bidirectional pumping, with their half-gain points (open markers); co- and counter-pumping share $G_0$ but not $P_{\rm s,sat}^{1/2}$. (b) Error of each half-gain fit against true compression, with the mean-profile closure (24).
 
 *(Remark on ASE and ion quenching in long, high-gain waveguides:)* Even with $3.6\ \mathrm{dB}$ passive loss, a $52\text{--}53\ \mathrm{dB}$ small-signal gain remains high enough that, in an actual $36\ \mathrm{cm}$ heavily doped waveguide, bidirectional ASE self-saturation and pair-induced quenching would further reduce the realized small-signal gain and raise $P_{\rm s,sat}$. Indicatively, expect $\sim 35\text{--}40\ \mathrm{dB}$ and $P_{\rm s,sat}$ in the $5\text{--}25\ \mathrm{\mu W}$ range; these figures are not computed by the models here. In moderate-gain ($15\text{--}25\ \mathrm{dB}$) EDFAs or shorter waveguides, where ASE depletion is minor, the models above apply directly.
 
@@ -1153,6 +1173,139 @@ for pump in (0.150, 0.500):
 - **Steady-state gain over a specified compression window $[0, D_{\max}]$:** Use the endpoint-matched scale $P_{\rm s,sat}^{[X]}$ in (15) (or $P_{\rm s,sat}^{1/2}$ in (17) for a $3\ \mathrm{dB}$ window) and evaluate (19) or (21) to verify the interior accuracy. When distributed passive waveguide loss is appreciable ($\ell_j = \alpha_j L \gtrsim 0.1$), use (24) for bidirectionally pumped sections or a 1D spatial solve when distinguishing co- from counter-pumped saturation powers.
 - **Deep saturation ($G \to 1$ or $e^{-\ell_{\rm s}}$), pulse/comb amplification, or slow transients:** Do not extrapolate (1) toward active transparency, where $G_{\rm fit} \to 0$ whereas the physical gain approaches $1$ (or $e^{-\ell_{\rm s}}$ with passive loss). Instead, use the steady-state parameterizations (11) or (24), or integrate the reservoir ODE (8) (with multi-line photon extraction when amplifying WDM channels or electro-optic/Kerr combs).
 - **Real waveguides and fibers with passive loss, ASE, or concentration quenching:** Distributed background attenuation ($\alpha_j$ in integrated waveguides), strong bidirectional ASE (in $>20\text{--}25\ \mathrm{dB}$ EDFAs and EDWAs, where signal injection redirects power previously consumed by ASE), and nonlinear ion-ion decay (cooperative upconversion $\propto f^2$ and pair-induced quenching at high $N_0$) break the exact spatial closure of (8) because the spatial integrals no longer depend solely on $\bar f$ and co- versus counter-pumping cease to be equivalent under saturation. **Even when the scalar two-level reduction fails, the straight-line diagnostic (2) and the exact error identity (19) remain completely valid:** measure or simulate $G(P_{\rm s,in})$ at fixed pump power with background ASE subtracted from the signal channel, determine $G_0 = \lim_{P_{\rm s,in}\to 0^+} G(P_{\rm s,in})$, plot $P_{\rm s,out}$ linearly against $\chi = 1 - G/G_0$, set $P_{\rm s,sat}^{[X]} = P_{\rm s,out}(X)/(G_0 X)$, and read off the exact dB fit error across $[0, X]$ directly from $\Delta_{\rm dB}(\chi) = -10\log_{10}[1 - \chi + P_{\rm s,out}(\chi)/(G_0 P_{\rm s,sat}^{[X]})]$.
+
+<img src="figures/replicate_note_beyond_ideal.png" alt="Straight-line diagnostic and half-gain fit errors with upconversion, paired ions or ASE" width="100%">
+
+**Figure 6.** Processes outside the closed form, switched on one at a time in the Section 8.1 waveguide (co-pumped, lossless, 150 mW): cooperative upconversion ($C_{\rm up} = 3\times 10^{-24}\ \mathrm{m^3/s}$), 10 % of the ions in quenching pairs, or ASE in one 40 nm band. (a) The straight-line diagnostic, normalized to $P_{\rm s,out}^{1/2}$. (b) Error (19) of each half-gain fit. The scalar reduction no longer holds, but the diagnostic and (19) apply unchanged to the computed curves. ASE lowers $G_0$ from 56.1 to 43.0 dB and the peak error from 0.112 to 0.048 dB.
+
+---
+
+## 10. Fit error in a typical integrated amplifier, and the role of background loss
+
+Sections 6–8 quantify the error of the rational law for an ideal two-level section with 52–57 dB of gain. Integrated erbium amplifiers usually run at 15–30 dB of gain, with quenched ions, ASE and several dB of background loss. This section fits (1) in the two usual ways to the $z$-resolved model of such a device (`typical_fit_error.py`, Section 11) and plots the fit errors directly against its physical parameters, with the background loss as the main variable.
+
+### 10.1 Device and fitting procedures
+
+| Parameter | Value |
+|---|---:|
+| Length $L$; pump and signal wavelengths | $17\ \mathrm{cm}$; $1480\ \mathrm{nm}$ and $1550\ \mathrm{nm}$ |
+| $N_0$, $A_N$, $\tau_2$ | $3.25\times 10^{26}\ \mathrm{m^{-3}}$, $3.0\ \mathrm{\mu m^2}$, $3.0\ \mathrm{ms}$ |
+| $\Gamma_{\rm p} = \Gamma_{\rm s}$; cross sections | $0.30$ ($r = 0.410$); as in Section 8.1 |
+| Background loss, $\alpha_{\rm p} = \alpha_{\rm s}$ | $6\ \mathrm{dB/m}$ |
+| Ions in quenching pairs; ions in clusters | $10\ \%$; $5\ \%$ |
+| ASE | one $43\ \mathrm{nm}$ band centred on the signal, both polarizations |
+| Pump | $250\ \mathrm{mW}$ launched on chip from each end |
+
+These values follow an earlier scratch simulation (`ErbiumGain1D.ipynb`, not included here), in which 350 mW per fibre port passes a 1.5 dB facet; the cross sections of Section 8.1 replace its measured spectra. All gains and powers are internal to the doped section. By Section 7.1, the fibre-to-fibre gain is 3 dB lower and the fibre-referred $P_{\rm s,sat}$ is 1.5 dB higher. An ion pair holds at most one excitation, and a second excitation is lost at once. Clustered ions absorb but never emit.
+
+**Clustered ions act as a passive loss.** Because they absorb without emitting, a fraction $k_{\rm cl}$ of clustered ions is exactly equivalent to an additional background loss $\alpha_{{\rm cl},j} = k_{\rm cl}\Gamma_j N_0\sigma_{j,\rm a}$ on the remaining ions; the two descriptions give the same gain to $10^{-14}\ \mathrm{Np}$ in the model. Here that is $10.1\ \mathrm{dB/m}$ at 1550 nm and $7.6\ \mathrm{dB/m}$ at 1480 nm, more than the waveguide loss itself. The typical device is therefore lossy even at zero background loss, and more so at the signal than at the pump.
+
+Two fits of (1) are compared with the model at equal input power, with $\Delta_{\rm dB}$ = fit minus model as in (19):
+
+- **Half-gain fit** (Section 5): $G_0$ of the model and $P_{\rm s,sat} = P_{\rm s,sat}^{1/2}$, exact at 0 and at 3.01 dB of compression. Its error is the peak of $\Delta_{\rm dB}$ on that interval.
+- **Least-squares fit:** $G_0$ and $P_{\rm s,sat}$ both free, fitted in dB to 61 inputs evenly spaced in dBm (about 0.5 dB apart) from 20 dB below $P_{\rm s,sat}^{1/2}$ up to 10 dB of compression, the way a measured gain sweep is usually fitted. Its error is the largest residual on those inputs.
+
+Every error panel also carries a right-hand scale that reads the same error as the relative error of the output power at equal input, $100\,(10^{\Delta_{\rm dB}/10} - 1)$ %, about 23 % per dB (0.1 dB is 2.3 %). The largest least-squares residual is negative in every case studied here, because the fit falls short of the model at the top of its window. A negative error is slightly smaller in percent than a positive one of the same size: $-0.45\ \mathrm{dB}$ is −9.9 %, whereas the right-hand scale, which converts the size of the error, shows 10.9 %.
+
+The dash-dot lines of Figures 8, 10 and 11 give both errors in the high-gain, pump-dominated limit of Section 6.1, where $W_{\rm s}(\chi) \propto 1 - (1 - \chi)^r$ and only $r$ matters. At $r = 0.410$ these are $+0.1115\ \mathrm{dB}$ (+2.6 %) and $0.500\ \mathrm{dB}$ (a residual of $-0.500\ \mathrm{dB}$, or −10.9 %).
+
+### 10.2 The typical operating point
+
+<img src="figures/typical_fit_error_gain_curve.png" alt="Gain against input with two rational fits, their errors, and the secant saturation power against compression" width="100%">
+
+**Figure 7.** The typical device of Section 10.1 (bidirectional pumping, 250 + 250 mW, 6 dB/m). (a) Gain against signal input from the $z$-resolved model, with the half-gain fit and the free least-squares fit. Shading marks the least-squares window; the dotted line marks 3.01 dB of compression. (b) The error $\Delta_{\rm dB}$ of both fits at equal input power, with its output-power equivalent on the right-hand scale. (c) The secant saturation power $P_{\rm s,sat}^{[X]}$ of (15) against compression, with the initial-slope value (circle) and the two fitted values (dashed).
+
+At the typical operating point, $G_0 = 21.76\ \mathrm{dB}$, $P_{\rm s,sat}^{1/2} = 0.913\ \mathrm{mW}$ ($-0.40\ \mathrm{dBm}$) and $P_{\rm s,out}^{1/2} = 68.4\ \mathrm{mW}$. The half-gain fit follows the model to within $+0.090\ \mathrm{dB}$ (+2.1 % in output power) between 0 and 3.01 dB of compression, below the ideal limit of $0.1115\ \mathrm{dB}$. The least-squares fit gives $G_0 = 21.59\ \mathrm{dB}$, 0.16 dB below the true value, and $P_{\rm s,sat} = 1.115\ \mathrm{mW}$, 22 % above $P_{\rm s,sat}^{1/2}$. Its largest residual, $-0.45\ \mathrm{dB}$ (−9.9 % in output power), sits at the top of the window.
+
+Panel (c) shows why no single $P_{\rm s,sat}$ can do better. For an exact rational law, the secant saturation power $P_{\rm s,sat}^{[X]} = P_{\rm s,in}(X)(1 - X)/X$ of (15) would be constant. Here it grows steadily with compression: $0.786\ \mathrm{mW}$ at the origin ($P_{\rm s,sat}^{\rm slope}$), $0.913\ \mathrm{mW}$ at 3.01 dB and $1.20\ \mathrm{mW}$ at 10 dB. A fit can only choose where along this drift to be exact. The half-gain fit is exact at 3.01 dB and accurate below it. The least-squares fit settles near the middle of its window and spreads the error across all of it.
+
+### 10.3 Background loss
+
+<img src="figures/typical_fit_error_background_loss.png" alt="Small-signal gain, half-gain saturation power and both fit errors against background loss for three pumping schemes" width="100%">
+
+**Figure 8.** Background loss, equal at 1480 and 1550 nm, for co-, bidirectional and counter-pumping (17 cm, 500 mW in total on chip). Solid lines: typical ions (pairs, clusters, ASE). Dashed lines: ideal two-level ions. (a) $G_0$; the three schemes overlap. (b) $P_{\rm s,sat}^{1/2}$. (c) Peak error of the half-gain fit on $[0, 3.01\ \mathrm{dB}]$. (d) Largest error of the least-squares fit on $[0, 10\ \mathrm{dB}]$. Right-hand scales in (c) and (d): the same errors in percent of the output power (Section 10.1). Dash-dot lines: the high-gain, pump-dominated limit at $r = 0.410$. Dotted line: the typical 6 dB/m.
+
+<img src="figures/typical_fit_error_loss_wavelength.png" alt="Small-signal gain, half-gain saturation power and half-gain fit error against a loss placed on the pump only or on the signal only" width="100%">
+
+**Figure 9.** The loss placed on one wavelength only, in the otherwise typical device. Top row: loss on the 1480 nm pump. Bottom row: loss on the 1550 nm signal. (a, d) $G_0$. (b, e) $P_{\rm s,sat}^{1/2}$. (c, f) Peak error of the half-gain fit, with a percent scale on the right. Each column shares its vertical scale.
+
+Figure 8 sweeps a background loss, equal at both wavelengths, from 0 to 20 dB/m (up to 3.4 dB per pass) at fixed length and total pump. Solid lines use the typical ions. Dashed lines use ideal two-level ions, without pairs, clusters or ASE.
+
+**$G_0$ falls by about the single-pass loss, whatever the pumping direction.** From 0 to 20 dB/m, $G_0$ drops by 3.48 dB with the typical ions and 3.47 dB with ideal ions, against 3.40 dB of single-pass loss. Co- and counter-pumping share $G_0$ exactly (Section 7.2; the reflection argument also holds with ASE, pairs and clusters), and bidirectional pumping lies within 0.03 dB of them.
+
+**Co-pumping: a loss equal at pump and signal leaves $P_{\rm s,sat}^{1/2}$ and the fit error unchanged.** From 0 to 20 dB/m, the co-pumped $P_{\rm s,sat}^{1/2}$ moves only from 0.706 to 0.716 mW, and the half-gain error stays at $+0.111\ \mathrm{dB}$, or +2.6 % in output power (least squares: 0.53 dB, −11.5 %). This follows from an exact property of co-propagating light. Suppose every wave travels toward $+z$ and all of them see the same loss coefficient $\alpha$. The substitution $\tilde P_j(z) = P_j(z)e^{\alpha z}$ removes the loss from the propagation equations, $\partial_z\tilde P_j = \gamma_j\tilde P_j$, while the ions see the fluxes $\phi_j = \tilde\phi_j e^{-\alpha z}$. Multiplying the rate equation (3) by $e^{\alpha z}$ gives
+
+$$
+e^{\alpha z}\,\partial_t f
+= -\frac{f}{\tau_2 e^{-\alpha z}}
++ \sum_{j}\big(\sigma_{j,\rm a} - \Sigma_j f\big)\tilde\phi_j.
+\tag{25}
+$$
+
+In steady state, the lossy co-pumped section therefore behaves exactly like the same section without the background loss, with two differences. Its upper-state lifetime shortens along the guide as $\tau_2 e^{-\alpha z}$, and it is followed by a lumped output loss $e^{-\alpha L}$, since $P_{\rm s,in} = \tilde P_{\rm s}(0)$ and $P_{\rm s,out} = \tilde P_{\rm s}(L)e^{-\alpha L}$. Where stimulated transitions dominate spontaneous decay (and upconversion, which scales the same way), the lifetime drops out and $G(P_{\rm s,in}) = e^{-\alpha L}G_{\alpha = 0}(P_{\rm s,in})$. By Section 7.1, the gain curve then shifts down by the single-pass loss while $P_{\rm s,sat}$ and every fit error stay the same. Paired ions obey the same scaling. Clustered ions only add their own wavelength-dependent loss, which is present with or without the background loss. In the model, raising $\tau_2$ to 3 s makes the shifted lossy and lossless curves agree to $2\times 10^{-5}\ \mathrm{Np}$ (without ASE). At $\tau_2 = 3\ \mathrm{ms}$, the residual decay leaves 0.08 dB in $G_0$ and 1.4 % in $P_{\rm s,sat}^{1/2}$ at 20 dB/m. ASE is the only other departure: its spontaneous source does not scale this way, and its backward half travels against the pump.
+
+**Counter- and bidirectional pumping: loss raises $P_{\rm s,sat}^{1/2}$ and lowers the fit error.** From 0 to 20 dB/m, the counter-pumped $P_{\rm s,sat}^{1/2}$ rises from 0.945 to 1.349 mW and its half-gain error falls from 0.078 to 0.039 dB, or from 1.8 % to 0.9 % in output power (least squares: 0.40 to 0.30 dB, or −8.9 % to −6.6 %). Bidirectional pumping lies in between: 0.840 to 1.120 mW, and 0.097 to 0.075 dB, or 2.2 % to 1.7 % (least squares: 0.48 to 0.41 dB). In the counter-pumped case, pump enters at the output end, where the amplified signal saturates the ions. Pump absorbed there no longer travels back through the guide, where a fraction $1 - e^{-\alpha_{\rm p}z}$ of it would have been scattered. This harvest, the term $q\ell_{\rm p}[\langle P_{\rm p}\rangle_0 - \langle P_{\rm p}\rangle]$ of (23), adds to the restoring power and raises $P_{\rm s,sat}$, as Section 7.2 anticipated. It also grows more slowly than the compression, because the saturated region spreads backward toward $z = 0$, where less pump arrives and less of it would have been lost. That concave contribution offsets part of the convexity (20) and straightens $W_{\rm s}(\chi)$. At equal $G_0$, the counter- to co-pumped ratio of $P_{\rm s,sat}^{1/2}$ is 1.34 at 0 dB/m, where only the quenched ions cause loss, then 1.50 at 6 dB/m and 1.88 at 20 dB/m.
+
+**Which wavelength carries the loss matters (Figure 9).** With loss on the pump only, the co-pumped $P_{\rm s,sat}^{1/2}$ falls from 0.706 to 0.392 mW at 20 dB/m and the half-gain error rises from 0.111 to 0.139 dB (2.6 % to 3.3 %). With loss on the signal only, $P_{\rm s,sat}^{1/2}$ rises to 1.277 mW and the error falls to 0.083 dB (1.9 %). Equal losses on both cancel, as (25) requires. Two mechanisms account for the signs:
+
+- *Signal loss.* The ions must also feed the scattered signal, $\ell_{\rm s}\langle P_{\rm s}^+\rangle$ in (23). In the mean-profile form (24), $P_{\rm s,out} = \mathcal S_{\rm loss}(u)\,[G/(G - 1)]\,[u/(u + \ell_{\rm s})]$. The extra factor $u/(u + \ell_{\rm s})$ decreases and is concave as the gain compresses, which straightens $W_{\rm s}(\chi)$ and lowers the error for every pumping direction. $P_{\rm s,sat}^{1/2}$ rises because $G_0$ falls by the single-pass loss while the output saturation power changes much less.
+- *Pump loss.* This brings in the harvest term of (23). Under co-pumping, pump absorbed at $z$ would otherwise have been scattered over the remaining length $L - z$. As the saturated region spreads backward, it reaches points with more pump and a longer remaining path. The harvest then grows faster than the compression, a convex contribution that raises the error. Because less pump reaches the output end, the residual pump $A_{\rm p}$, and with it $P_{\rm s,sat}^{1/2}$, falls while $G_0$ hardly changes. Counter-pumping gives the opposite, concave contribution described above.
+
+**Ideal and typical ions.** With ideal ions (dashed), the three schemes coincide at zero background loss, as Section 2.1 requires: peak error $+0.113\ \mathrm{dB}$, $P_{\rm s,sat}^{1/2} = 0.314\ \mathrm{mW}$ and $G_0 = 28.7\ \mathrm{dB}$. As the loss grows they show the same trends as the typical device. The typical ions already separate the schemes at 0 dB/m (+0.111, +0.097 and +0.078 dB for co-, bidirectional and counter-pumping), because the clustered ions supply 7.6–10.1 dB/m of unsaturable loss. Together, pairs and clusters cost about 6 dB of $G_0$ and more than double $P_{\rm s,sat}^{1/2}$.
+
+### 10.4 Other physical parameters
+
+<img src="figures/typical_fit_error_device.png" alt="Small-signal gain, half-gain saturation power and both fit errors against total pump power, length and doping area" width="100%">
+
+**Figure 10.** Device parameters, one at a time around the typical device, for background losses of 0, 6 and 15 dB/m (bidirectional pumping, typical ions). Columns: total pump on chip, length, and doping area $A_N$ at fixed pump power. Rows: $G_0$, $P_{\rm s,sat}^{1/2}$, the peak error of the half-gain fit and the largest error of the least-squares fit; the right-hand column reads each error row in percent of the output power. Dotted lines: the typical device. Dash-dot lines: the high-gain, pump-dominated limit. Curves stop where the gain cannot be compressed by 3 or 10 dB, and errors beyond the vertical range leave the panel.
+
+<img src="figures/typical_fit_error_material.png" alt="Small-signal gain, half-gain saturation power and both fit errors against erbium concentration, ion-pair fraction and pump overlap" width="100%">
+
+**Figure 11.** Material parameters, as in Figure 10. Columns: Er concentration $N_0$ (pair fraction held at 10 %), fraction of ions in quenching pairs, and pump overlap $\Gamma_{\rm p}$ at $\Gamma_{\rm s} = 0.30$, which sets $r = 0.410\,\Gamma_{\rm p}/0.30$; in that column the dash-dot limit follows $r$.
+
+Figures 10 and 11 vary one parameter at a time around the typical device, for background losses of 0, 6 and 15 dB/m with bidirectional pumping.
+
+- **Pump power and doping area** change $P_{\rm s,sat}^{1/2}$, which grows with the residual pump, but hardly change the error. From 100 mW to 1 W in total, the half-gain error stays at 0.096, 0.090 and 0.080 dB (2.2, 2.1 and 1.9 % in output power) for 0, 6 and 15 dB/m, as Section 6.1 predicts. The device is strongly pumped throughout, so $G_0$ changes by less than 1 dB over this range. Only at the largest doping area (30 µm²), where the pump intensity is lowest, do $G_0$ and the errors start to move.
+- **Length and Er concentration** act mainly through $G_0$, which ranges from a few dB to 45 dB. Below about 15 dB of gain the error grows quickly: at 8 cm ($G_0$ = 9.5–10.7 dB) the half-gain error reaches 0.15 dB (3.5 %). The 0–10 dB least-squares window then extends to within about 1 dB of transparency, where the pass-through factor $G/(G - 1)$ of (12) dominates, and the largest residual reaches $-2.1\ \mathrm{dB}$, or −39 % in output power ($-1.1\ \mathrm{dB}$ and −22 % at 10 cm). Toward high gain the error falls, and it crosses zero near 40 cm ($G_0$ = 41–45 dB). This drop comes from ASE. Without ASE, the 40 cm section would reach 51.1 dB with a $+0.076\ \mathrm{dB}$ half-gain error. With ASE, its signal-free ASE output (111 mW) exceeds the residual pump (35 mW), $G_0$ is clamped at 43.2 dB and the error falls to $-0.012\ \mathrm{dB}$. An injected signal then grows partly at the expense of the ASE, whose output is roughly proportional to the gain. The power it releases, about $P_{\rm ASE,0}\chi$, is linear in $\chi$, which is the straight line of (2), so it dilutes the curvature of the pump term. This regime rests on the one-band ASE model; a spectrally resolved ASE would shift the numbers.
+- **Ion pairs** lower $G_0$ by about 8 dB from 0 to 30 % of the ions, and lower the half-gain error slightly, from 0.102 to 0.085 dB (2.4 % to 2.0 %) at 0 dB/m.
+- **Pump overlap** $\Gamma_{\rm p}$ changes $r$ and follows the limit of Section 6.1. The half-gain error falls from 0.146 dB (3.4 %) at $\Gamma_{\rm p} = 0.10$ ($r = 0.14$) to zero near $r = 1$ ($\Gamma_{\rm p} \approx 0.75$), while $G_0$ changes by less than 0.5 dB. Of the parameters varied here, $r$ sets the error once the gain is moderate or high. Background loss, clustering, ASE and counter-pumping lower it; only low gain, and a co-pumped section with its loss mainly on the pump, raise it.
+
+### 10.5 Consequences for fitted gain curves
+
+- For integrated amplifiers with roughly 15–30 dB of gain, the half-gain fit of (1) reproduces the gain to about 0.1 dB, about 2 % in output power, up to 3 dB of compression. This holds whatever the pump power, doping area, quenching or background loss. The error is set mainly by $r$ and stays near or below the ideal limit of Section 6.1. It exceeds that limit only below about 15 dB of gain, or in a co-pumped section whose loss falls mainly on the pump (0.14 dB, or 3.3 %, at 20 dB/m).
+- A free least-squares fit over 0–10 dB leaves residuals of 0.30–0.53 dB. Its largest residual, at the top of the window, puts the output power 6.6–11.5 % low. It returns $G_0$ 0.08–0.20 dB low and $P_{\rm s,sat}$ 11–28 % above $P_{\rm s,sat}^{1/2}$ (Figure 8 and Section 10.2). A fitted $P_{\rm s,sat}$ therefore means little without the compression window it was fitted over (Figure 7(c)).
+- Background loss does not degrade the rational law, but it shifts $P_{\rm s,sat}$, and how depends on the pumping direction. With a loss equal at pump and signal, a co-pumped section keeps the $P_{\rm s,sat}$ of the same section without the loss. Counter-pumping raises it above the co-pumped value at the same $G_0$, here by a factor of up to 1.9 (3.4 dB of single-pass loss). A $P_{\rm s,sat}$ measured in one pumping configuration therefore does not carry over to another. Unsaturable absorption by clustered ions counts as loss here.
+- Below about 15 dB of gain, or in windows that approach transparency, use the curves (11) and (24) or the $z$-resolved model instead of (1).
+
+---
+
+## 11. Python code in this folder
+
+The scripts below reproduce every number of Section 8 and extend the model beyond the closed form. They need NumPy, SciPy and Matplotlib, use the symbols of this note, and write each figure as a PNG (linked here) and a PDF to `figures/`.
+
+| File | Contents |
+|---|---|
+| `erbium_gain_core.py` | Plain functions on parameter dictionaries: steady-state level populations of two- and three-level ions, with cooperative upconversion, paired and clustered ions and pump excited-state absorption; the $z$-resolved steady state with SciPy (`solve_ivp` when every input enters at $z = 0$, `solve_bvp` with a counter-propagating pump or ASE); the lumped formulas (5)–(24); rational-law fits; and the reservoir dynamics (8). |
+| `run_amplifier.py` | Driver for one operating point, set in the `CASE` dictionary at its top (Figures 12–15). Under half a minute. |
+| `replicate_note.py` | Prints the tables of Sections 8.1 and 8.2 next to the values quoted here and draws Figures 1–6. Under a minute. |
+| `typical_fit_error.py` | The typical-device study of Section 10 (Figures 7–11). About 8 min on one core; `python typical_fit_error.py device material` draws only the named figures. |
+| `plot_style.py` | Shared figure style. |
+
+<img src="figures/run_amplifier_profiles.png" alt="Pump and signal power profiles and level fractions along the waveguide" width="100%">
+
+**Figure 12.** Longitudinal profiles from `run_amplifier.py` for the Section 8.1 waveguide (lossless, no ASE, 150 mW split equally between the two ends, $P_{\rm s,in} = 1\ \mathrm{\mu W}$). (a) Forward and backward pump, and signal. (b) Level fractions and the mean upper-level fraction $\bar f$.
+
+<img src="figures/run_amplifier_gain_vs_input.png" alt="Gain against signal input and signal output against gain reduction" width="100%">
+
+**Figure 13.** The same operating point against signal input. (a) Gain from the $z$-resolved model, the lumped curve (11) and the half-gain rational law. (b) The straight-line diagnostic (2), shaded up to $\chi = 1/2$.
+
+<img src="figures/run_amplifier_gain_vs_pump.png" alt="Small-signal gain and residual pump fraction against launched pump power" width="100%">
+
+**Figure 14.** Small-signal operation against launched pump power. (a) $G_0$ from the $z$-resolved model and from (9), with the bleaching limit $e^{g_\infty}$. (b) Fraction of the pump left at the outputs.
+
+<img src="figures/run_amplifier_pump_schemes.png" alt="Small-signal gain for 1480 nm and 980 nm pumping and the level-3 fraction" width="100%">
+
+**Figure 15.** In-band 1480 nm pumping against three-level 980 nm pumping of a 10 cm section (co-pumped, no signal). (a) Small-signal gain for level-3 lifetimes $\tau_{32} \to 0$, 20 µs and 200 µs. (b) Level-3 fraction at the input. The 980 nm absorption cross section is a placeholder, to be replaced by measured values for the host.
 
 ---
 
